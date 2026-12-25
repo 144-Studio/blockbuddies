@@ -61,6 +61,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24.22.2
+      - name: the genome and names copies match the package
+        run: |
+          cmp packages/blockbuddies/src/genome.js apps/site/public/vendor/genome.js
+          cmp packages/blockbuddies/src/names.js apps/site/public/vendor/names.js
+          cmp packages/blockbuddies/src/names.js apps/names/names.js
+          cmp packages/blockbuddies/src/names.js apps/fn-card/card/vendor/names.js
       - run: npm ci --ignore-scripts --prefix apps/claim-api
       - run: node apps/claim-api/test.mjs --pure
       - run: node apps/site/build.mjs --changed

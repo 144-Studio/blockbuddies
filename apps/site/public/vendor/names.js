@@ -1,4 +1,4 @@
-// Block Buddies names v1 (FROZEN v1 2026-10-21, approved by Dorian).  License: MIT. The Block Buddies name and marks are not licensed.
+// Block Buddies names v1 (FROZEN v1 2026-10-21, approved by Dorian).  License: MIT (see LICENSE). The Block Buddies name and marks are not licensed (TRADEMARKS.md).
 // Frozen: the word lists, their order, the stream label and the pair filter are identity.
 // Changing any of them renames agents and so changes their buddies. A bad pair found later
 // goes in OVERRIDES (name -> replacement), never into a list or filter edit. See NAMES.md.

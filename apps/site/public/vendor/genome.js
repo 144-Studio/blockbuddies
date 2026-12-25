@@ -1,4 +1,4 @@
-// Block Buddies genome v1 (frozen 2026-10-17).  License: MIT. The Block Buddies name and marks are not licensed.
+// Block Buddies genome v1 (frozen 2026-10-17).  License: MIT (see LICENSE). The Block Buddies name and marks are not licensed (TRADEMARKS.md).
 // FROZEN: any change that moves the feature fingerprint (51b3fc646a663b5d) is v2 work and needs Dorian.
 //
 // A single zero-dependency ES module: no imports, no Node-only or DOM APIs. It runs

@@ -1,6 +1,6 @@
 # 1. Move the site to Next.js and Fumadocs
 
-- **Status:** accepted, not started
+- **Status:** accepted, pending the script test
 - **Date:** 2026-12-25
 
 ## Why
