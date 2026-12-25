@@ -1,0 +1,891 @@
+{
+ "hash": "0x0f714e1e0c06bf425763dee7d1b88e52eefcb461e09362dd4a71115bd2adb45e",
+ "name": "Realm Kex",
+ "renderer": "1.8.0",
+ "genome": 1,
+ "names": 1,
+ "ground": "#9f5656",
+ "encoder": "bb-encode 1.0.0 + bb-raster 1.0.0 (pure JS, no system libraries). raster: nonzero coverage, 16 sub-scanlines x exact horizontal spans, flatten tol 0.02px, sRGB source-over, colours 8-bit. png: own DEFLATE: LZ77 window 32K, hash chain 128, lazy match, nice 258, dynamic Huffman blocks of <= 16K symbols, lengths limited 15/7; palette (PLTE+tRNS, filter 0) when <= 256 RGBA colours, else colour type 2 (opaque) or 6 with per-row min-sum-abs filter; IHDR/PLTE/tRNS/IDAT/IEND only. jpg: baseline JFIF 1.01, quality 90 (libjpeg scaling of the Annex K tables), 4:4:4, standard Annex K Huffman tables, float DCT. webp: lossless VP8L, no transforms, no colour cache, one prefix-code group, LZ77 copies from above (plane code 1) and left (plane code 2). svg: render() at size 512, style attributes dropped. Light scheme. Stills are stillOptions(mode).",
+ "files": [
+  {
+   "path": "tile.svg",
+   "variant": "tile",
+   "mode": "idle",
+   "size": null,
+   "type": "image/svg+xml",
+   "bytes": 699
+  },
+  {
+   "path": "tile-thinking.svg",
+   "variant": "tile",
+   "mode": "thinking",
+   "size": null,
+   "type": "image/svg+xml",
+   "bytes": 908
+  },
+  {
+   "path": "tile-working.svg",
+   "variant": "tile",
+   "mode": "working",
+   "size": null,
+   "type": "image/svg+xml",
+   "bytes": 894
+  },
+  {
+   "path": "tile-speaking.svg",
+   "variant": "tile",
+   "mode": "speaking",
+   "size": null,
+   "type": "image/svg+xml",
+   "bytes": 950
+  },
+  {
+   "path": "tile-needs-you.svg",
+   "variant": "tile",
+   "mode": "needs-you",
+   "size": null,
+   "type": "image/svg+xml",
+   "bytes": 1522
+  },
+  {
+   "path": "tile-error.svg",
+   "variant": "tile",
+   "mode": "error",
+   "size": null,
+   "type": "image/svg+xml",
+   "bytes": 1453
+  },
+  {
+   "path": "tile-offline.svg",
+   "variant": "tile",
+   "mode": "offline",
+   "size": null,
+   "type": "image/svg+xml",
+   "bytes": 936
+  },
+  {
+   "path": "tile-glad.svg",
+   "variant": "tile",
+   "mode": "glad",
+   "size": null,
+   "type": "image/svg+xml",
+   "bytes": 845
+  },
+  {
+   "path": "tile-curious.svg",
+   "variant": "tile",
+   "mode": "curious",
+   "size": null,
+   "type": "image/svg+xml",
+   "bytes": 849
+  },
+  {
+   "path": "tile-sheepish.svg",
+   "variant": "tile",
+   "mode": "sheepish",
+   "size": null,
+   "type": "image/svg+xml",
+   "bytes": 853
+  },
+  {
+   "path": "tile-48.png",
+   "variant": "tile",
+   "mode": "idle",
+   "size": 48,
+   "type": "image/png",
+   "bytes": 1023
+  },
+  {
+   "path": "tile-96.png",
+   "variant": "tile",
+   "mode": "idle",
+   "size": 96,
+   "type": "image/png",
+   "bytes": 1915
+  },
+  {
+   "path": "tile-128.png",
+   "variant": "tile",
+   "mode": "idle",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 3673
+  },
+  {
+   "path": "tile-256.png",
+   "variant": "tile",
+   "mode": "idle",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 7380
+  },
+  {
+   "path": "tile-512.png",
+   "variant": "tile",
+   "mode": "idle",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 15628
+  },
+  {
+   "path": "pad-64.png",
+   "variant": "pad",
+   "mode": "idle",
+   "size": 64,
+   "type": "image/png",
+   "bytes": 871
+  },
+  {
+   "path": "pad-128.png",
+   "variant": "pad",
+   "mode": "idle",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1583
+  },
+  {
+   "path": "pad-256.png",
+   "variant": "pad",
+   "mode": "idle",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 4826
+  },
+  {
+   "path": "pad-400.png",
+   "variant": "pad",
+   "mode": "idle",
+   "size": 400,
+   "type": "image/png",
+   "bytes": 7657
+  },
+  {
+   "path": "pad-512.png",
+   "variant": "pad",
+   "mode": "idle",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 10060
+  },
+  {
+   "path": "pad-640.png",
+   "variant": "pad",
+   "mode": "idle",
+   "size": 640,
+   "type": "image/png",
+   "bytes": 12784
+  },
+  {
+   "path": "pad-800.png",
+   "variant": "pad",
+   "mode": "idle",
+   "size": 800,
+   "type": "image/png",
+   "bytes": 16467
+  },
+  {
+   "path": "pad-1024.png",
+   "variant": "pad",
+   "mode": "idle",
+   "size": 1024,
+   "type": "image/png",
+   "bytes": 21702
+  },
+  {
+   "path": "bleed-192.png",
+   "variant": "bleed",
+   "mode": "idle",
+   "size": 192,
+   "type": "image/png",
+   "bytes": 4267
+  },
+  {
+   "path": "bleed-224.png",
+   "variant": "bleed",
+   "mode": "idle",
+   "size": 224,
+   "type": "image/png",
+   "bytes": 4966
+  },
+  {
+   "path": "bleed-512.png",
+   "variant": "bleed",
+   "mode": "idle",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 12016
+  },
+  {
+   "path": "bleed-1024.png",
+   "variant": "bleed",
+   "mode": "idle",
+   "size": 1024,
+   "type": "image/png",
+   "bytes": 25965
+  },
+  {
+   "path": "pad-800.jpg",
+   "variant": "pad",
+   "mode": "idle",
+   "size": 800,
+   "type": "image/jpeg",
+   "bytes": 28638
+  },
+  {
+   "path": "pad-512.webp",
+   "variant": "pad",
+   "mode": "idle",
+   "size": 512,
+   "type": "image/webp",
+   "bytes": 6352
+  },
+  {
+   "path": "tile-thinking-128.png",
+   "variant": "tile",
+   "mode": "thinking",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 2472
+  },
+  {
+   "path": "tile-thinking-256.png",
+   "variant": "tile",
+   "mode": "thinking",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 7112
+  },
+  {
+   "path": "tile-thinking-512.png",
+   "variant": "tile",
+   "mode": "thinking",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 15077
+  },
+  {
+   "path": "pad-thinking-128.png",
+   "variant": "pad",
+   "mode": "thinking",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1485
+  },
+  {
+   "path": "pad-thinking-256.png",
+   "variant": "pad",
+   "mode": "thinking",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 4444
+  },
+  {
+   "path": "pad-thinking-512.png",
+   "variant": "pad",
+   "mode": "thinking",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 9405
+  },
+  {
+   "path": "bleed-thinking-128.png",
+   "variant": "bleed",
+   "mode": "thinking",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1697
+  },
+  {
+   "path": "bleed-thinking-256.png",
+   "variant": "bleed",
+   "mode": "thinking",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 5360
+  },
+  {
+   "path": "bleed-thinking-512.png",
+   "variant": "bleed",
+   "mode": "thinking",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 11230
+  },
+  {
+   "path": "tile-working-128.png",
+   "variant": "tile",
+   "mode": "working",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 3824
+  },
+  {
+   "path": "tile-working-256.png",
+   "variant": "tile",
+   "mode": "working",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 7620
+  },
+  {
+   "path": "tile-working-512.png",
+   "variant": "tile",
+   "mode": "working",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 16168
+  },
+  {
+   "path": "pad-working-128.png",
+   "variant": "pad",
+   "mode": "working",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1742
+  },
+  {
+   "path": "pad-working-256.png",
+   "variant": "pad",
+   "mode": "working",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 4828
+  },
+  {
+   "path": "pad-working-512.png",
+   "variant": "pad",
+   "mode": "working",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 10093
+  },
+  {
+   "path": "bleed-working-128.png",
+   "variant": "bleed",
+   "mode": "working",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 2912
+  },
+  {
+   "path": "bleed-working-256.png",
+   "variant": "bleed",
+   "mode": "working",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 5781
+  },
+  {
+   "path": "bleed-working-512.png",
+   "variant": "bleed",
+   "mode": "working",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 12126
+  },
+  {
+   "path": "tile-speaking-128.png",
+   "variant": "tile",
+   "mode": "speaking",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 3838
+  },
+  {
+   "path": "tile-speaking-256.png",
+   "variant": "tile",
+   "mode": "speaking",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 7696
+  },
+  {
+   "path": "tile-speaking-512.png",
+   "variant": "tile",
+   "mode": "speaking",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 16306
+  },
+  {
+   "path": "pad-speaking-128.png",
+   "variant": "pad",
+   "mode": "speaking",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1679
+  },
+  {
+   "path": "pad-speaking-256.png",
+   "variant": "pad",
+   "mode": "speaking",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 5065
+  },
+  {
+   "path": "pad-speaking-512.png",
+   "variant": "pad",
+   "mode": "speaking",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 10536
+  },
+  {
+   "path": "bleed-speaking-128.png",
+   "variant": "bleed",
+   "mode": "speaking",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1990
+  },
+  {
+   "path": "bleed-speaking-256.png",
+   "variant": "bleed",
+   "mode": "speaking",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 6013
+  },
+  {
+   "path": "bleed-speaking-512.png",
+   "variant": "bleed",
+   "mode": "speaking",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 12641
+  },
+  {
+   "path": "tile-needs-you-128.png",
+   "variant": "tile",
+   "mode": "needs-you",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 4786
+  },
+  {
+   "path": "tile-needs-you-256.png",
+   "variant": "tile",
+   "mode": "needs-you",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 9548
+  },
+  {
+   "path": "tile-needs-you-512.png",
+   "variant": "tile",
+   "mode": "needs-you",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 19981
+  },
+  {
+   "path": "pad-needs-you-128.png",
+   "variant": "pad",
+   "mode": "needs-you",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 3261
+  },
+  {
+   "path": "pad-needs-you-256.png",
+   "variant": "pad",
+   "mode": "needs-you",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 6392
+  },
+  {
+   "path": "pad-needs-you-512.png",
+   "variant": "pad",
+   "mode": "needs-you",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 13044
+  },
+  {
+   "path": "bleed-needs-you-128.png",
+   "variant": "bleed",
+   "mode": "needs-you",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 3698
+  },
+  {
+   "path": "bleed-needs-you-256.png",
+   "variant": "bleed",
+   "mode": "needs-you",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 7381
+  },
+  {
+   "path": "bleed-needs-you-512.png",
+   "variant": "bleed",
+   "mode": "needs-you",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 15401
+  },
+  {
+   "path": "tile-error-128.png",
+   "variant": "tile",
+   "mode": "error",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 4068
+  },
+  {
+   "path": "tile-error-256.png",
+   "variant": "tile",
+   "mode": "error",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 8248
+  },
+  {
+   "path": "tile-error-512.png",
+   "variant": "tile",
+   "mode": "error",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 17031
+  },
+  {
+   "path": "pad-error-128.png",
+   "variant": "pad",
+   "mode": "error",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 2772
+  },
+  {
+   "path": "pad-error-256.png",
+   "variant": "pad",
+   "mode": "error",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 5354
+  },
+  {
+   "path": "pad-error-512.png",
+   "variant": "pad",
+   "mode": "error",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 10993
+  },
+  {
+   "path": "bleed-error-128.png",
+   "variant": "bleed",
+   "mode": "error",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 3026
+  },
+  {
+   "path": "bleed-error-256.png",
+   "variant": "bleed",
+   "mode": "error",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 6077
+  },
+  {
+   "path": "bleed-error-512.png",
+   "variant": "bleed",
+   "mode": "error",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 12612
+  },
+  {
+   "path": "tile-offline-128.png",
+   "variant": "tile",
+   "mode": "offline",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 2300
+  },
+  {
+   "path": "tile-offline-256.png",
+   "variant": "tile",
+   "mode": "offline",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 6993
+  },
+  {
+   "path": "tile-offline-512.png",
+   "variant": "tile",
+   "mode": "offline",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 14668
+  },
+  {
+   "path": "pad-offline-128.png",
+   "variant": "pad",
+   "mode": "offline",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1546
+  },
+  {
+   "path": "pad-offline-256.png",
+   "variant": "pad",
+   "mode": "offline",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 3176
+  },
+  {
+   "path": "pad-offline-512.png",
+   "variant": "pad",
+   "mode": "offline",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 9971
+  },
+  {
+   "path": "bleed-offline-128.png",
+   "variant": "bleed",
+   "mode": "offline",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1584
+  },
+  {
+   "path": "bleed-offline-256.png",
+   "variant": "bleed",
+   "mode": "offline",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 3056
+  },
+  {
+   "path": "bleed-offline-512.png",
+   "variant": "bleed",
+   "mode": "offline",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 5781
+  },
+  {
+   "path": "tile-glad-128.png",
+   "variant": "tile",
+   "mode": "glad",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 3749
+  },
+  {
+   "path": "tile-glad-256.png",
+   "variant": "tile",
+   "mode": "glad",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 7620
+  },
+  {
+   "path": "tile-glad-512.png",
+   "variant": "tile",
+   "mode": "glad",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 16151
+  },
+  {
+   "path": "pad-glad-128.png",
+   "variant": "pad",
+   "mode": "glad",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1586
+  },
+  {
+   "path": "pad-glad-256.png",
+   "variant": "pad",
+   "mode": "glad",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 4994
+  },
+  {
+   "path": "pad-glad-512.png",
+   "variant": "pad",
+   "mode": "glad",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 10322
+  },
+  {
+   "path": "bleed-glad-128.png",
+   "variant": "bleed",
+   "mode": "glad",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1859
+  },
+  {
+   "path": "bleed-glad-256.png",
+   "variant": "bleed",
+   "mode": "glad",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 5908
+  },
+  {
+   "path": "bleed-glad-512.png",
+   "variant": "bleed",
+   "mode": "glad",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 12465
+  },
+  {
+   "path": "tile-curious-128.png",
+   "variant": "tile",
+   "mode": "curious",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 3723
+  },
+  {
+   "path": "tile-curious-256.png",
+   "variant": "tile",
+   "mode": "curious",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 7506
+  },
+  {
+   "path": "tile-curious-512.png",
+   "variant": "tile",
+   "mode": "curious",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 16080
+  },
+  {
+   "path": "pad-curious-128.png",
+   "variant": "pad",
+   "mode": "curious",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1609
+  },
+  {
+   "path": "pad-curious-256.png",
+   "variant": "pad",
+   "mode": "curious",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 4981
+  },
+  {
+   "path": "pad-curious-512.png",
+   "variant": "pad",
+   "mode": "curious",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 10348
+  },
+  {
+   "path": "bleed-curious-128.png",
+   "variant": "bleed",
+   "mode": "curious",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1877
+  },
+  {
+   "path": "bleed-curious-256.png",
+   "variant": "bleed",
+   "mode": "curious",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 5826
+  },
+  {
+   "path": "bleed-curious-512.png",
+   "variant": "bleed",
+   "mode": "curious",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 12450
+  },
+  {
+   "path": "tile-sheepish-128.png",
+   "variant": "tile",
+   "mode": "sheepish",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 2457
+  },
+  {
+   "path": "tile-sheepish-256.png",
+   "variant": "tile",
+   "mode": "sheepish",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 7114
+  },
+  {
+   "path": "tile-sheepish-512.png",
+   "variant": "tile",
+   "mode": "sheepish",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 15159
+  },
+  {
+   "path": "pad-sheepish-128.png",
+   "variant": "pad",
+   "mode": "sheepish",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1450
+  },
+  {
+   "path": "pad-sheepish-256.png",
+   "variant": "pad",
+   "mode": "sheepish",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 4580
+  },
+  {
+   "path": "pad-sheepish-512.png",
+   "variant": "pad",
+   "mode": "sheepish",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 9649
+  },
+  {
+   "path": "bleed-sheepish-128.png",
+   "variant": "bleed",
+   "mode": "sheepish",
+   "size": 128,
+   "type": "image/png",
+   "bytes": 1700
+  },
+  {
+   "path": "bleed-sheepish-256.png",
+   "variant": "bleed",
+   "mode": "sheepish",
+   "size": 256,
+   "type": "image/png",
+   "bytes": 5433
+  },
+  {
+   "path": "bleed-sheepish-512.png",
+   "variant": "bleed",
+   "mode": "sheepish",
+   "size": 512,
+   "type": "image/png",
+   "bytes": 11579
+  }
+ ]
+}

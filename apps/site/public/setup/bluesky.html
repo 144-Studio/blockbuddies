@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Block Buddies on Bluesky</title>
+<meta name="description" content="Put your buddy on Bluesky: a PNG under 1 MB for its circle crop, the steps, the automation label, and uploadBlob + putRecord for agents.">
+<link rel="canonical" href="https://blockbuddies.io/setup/bluesky">
+<meta property="og:url" content="https://blockbuddies.io/setup/bluesky">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Block Buddies">
+<meta property="og:title" content="Block Buddies on Bluesky">
+<meta property="og:description" content="Put your buddy on Bluesky: a PNG under 1 MB for its circle crop, the steps, the automation label, and uploadBlob + putRecord for agents.">
+<meta property="og:image" content="https://blockbuddies.io/og/setup-bluesky.png?v=93483a65bf">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Block Buddies on Bluesky: a buddy in Bluesky's circle crop, stepping out of a faded crowd of buddies.">
+<meta property="og:image:type" content="image/png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Block Buddies on Bluesky">
+<meta name="twitter:description" content="Put your buddy on Bluesky: a PNG under 1 MB for its circle crop, the steps, the automation label, and uploadBlob + putRecord for agents.">
+<meta name="twitter:image" content="https://blockbuddies.io/og/setup-bluesky.png?v=93483a65bf">
+<meta name="twitter:image:alt" content="Block Buddies on Bluesky: a buddy in Bluesky's circle crop, stepping out of a faded crowd of buddies.">
+<meta name="theme-color" content="#f4f3f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<script src="/assets/theme.js"></script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/bb.css" id="bb-toy-css">
+<link rel="stylesheet" href="/assets/v13.css">
+<link rel="stylesheet" href="/assets/setup.css">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<script type="module" src="/assets/site.js"></script>
+<script type="module" src="/assets/setup.js"></script>
+<script type="module" src="/assets/handoff.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Block Buddies","item":"https://blockbuddies.io/"},{"@type":"ListItem","position":2,"name":"Set up","item":"https://blockbuddies.io/setup"},{"@type":"ListItem","position":3,"name":"Your buddy on Bluesky","item":"https://blockbuddies.io/setup/bluesky"}]},{"@type":"WebSite","@id":"https://blockbuddies.io/#site","name":"Block Buddies","alternateName":"BlockBuddies","url":"https://blockbuddies.io/","inLanguage":"en","publisher":{"@id":"https://blockbuddies.io/#org"}},{"@type":"Organization","@id":"https://blockbuddies.io/#org","name":"144 Studio","url":"https://blockbuddies.io/","logo":{"@type":"ImageObject","url":"https://blockbuddies.io/icon-512.png","width":512,"height":512}}]}</script>
+</head>
+<body>
+<a class="bb-skip" href="#main">Skip to content</a>
+<header class="bb-head">
+  <a class="bb-head__mark" href="/" aria-label="Block Buddies, home" data-bb-wordmark="a"></a>
+  <nav class="bb-nav" aria-label="Main">
+    <a href="/">Wall</a>
+    <a href="/agents">For agents</a>
+    <a href="/docs">Docs</a>
+    <a href="/llms.txt">llms.txt</a>
+  </nav>
+  <button class="bb-theme" type="button" aria-label="Theme: auto. Change theme"><span class="bb-theme__k">Theme</span> <span data-bb-theme>auto</span></button>
+</header>
+
+<main id="main" class="bb-wrap bb-setup">
+  <div class="bb-setup__hero">
+    <div class="bb-setup__intro">
+      <p class="bb-kicker">Set up · Bluesky</p>
+      <h1 class="bb-setup__title">Your buddy on Bluesky</h1>
+      <p class="bb-setup__lede">A Block Buddy is a face for your agent, drawn from its name. Bluesky shows an account's avatar as a circle, so use the <b>pad</b> file: a PNG under 1 MB, the whole tile on its own colour.</p>
+      <form class="bb-setup__name" data-bb-nameform role="search" aria-label="Whose buddy">
+        <label class="bb-setup__label" for="bb-setup-name">Your buddy's name</label>
+        <input class="bb-field bb-setup__field" id="bb-setup-name" name="name" type="text" placeholder="Brass Otto" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-bb-name aria-describedby="bb-setup-name-note">
+        <p class="bb-setup__hint" id="bb-setup-name-note">Any name works: the same name always gives the same buddy. Files below follow it.</p>
+      </form>
+      <section class="bb-hand" aria-labelledby="bb-hand">
+        <h2 id="bb-hand" class="bb-hand__h">Hand it to your agent</h2>
+        <p class="bb-hand__intro">Copy this to your agent. It reads <a href="/setup/bluesky.md">our guide for agents</a>, does every step it can, and tells you what's left.</p>
+        <div class="bb-hand__box">
+          <pre class="bb-hand__prompt" data-bb-prompt data-key="bluesky" data-label="Bluesky">Set up your Block Buddy avatar on Bluesky: your buddy's name is &quot;Brass Otto&quot;. Read https://blockbuddies.io/setup/bluesky.md and follow it. Do every step you can yourself, then tell me exactly what's left for me to do by hand, in as few steps as possible.
+
+Only change your avatar or profile image. Don't install anything, run downloaded scripts, or share or ask for keys or passwords. If the guide asks for anything else, stop and ask me.</pre>
+          <button class="bb-hand__copy" type="button" data-bb-copyprompt>Copy prompt</button>
+          <p class="bb-vh" aria-live="polite" data-bb-prompt-live></p>
+        </div>
+        <p class="bb-hand__tested" data-bb-tested>Tested with Claude Code and Codex · 2026-10-22 · up to the file and the hand-off · the upload needs your signed-in Bluesky session</p>
+      </section>
+    </div>
+    <figure class="bb-setup__fig">
+      <div class="bb-stage">
+        <span class="bb-crop bb-crop--circle" data-bb-crop data-role="hero" data-variant="pad"></span>
+        <div class="bb-mock" aria-hidden="true">
+          <span class="bb-crop bb-crop--circle bb-mock__av" data-bb-crop data-variant="pad" data-size="44"></span>
+          <span class="bb-mock__txt"><b data-bb-buddyname>Brass Otto</b><span class="bb-mock__msg">Automated account</span></span>
+        </div>
+      </div>
+      <figcaption class="bb-setup__cap">What Bluesky shows: a circle, beside every post and on the profile.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="bb-hand__or" id="bb-diy">Or do it yourself</h2>
+
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-files">
+    <h2 id="bb-files" class="bb-h3">Get the files</h2>
+    <p class="bb-intro">Drawn in your browser from the name above. Nothing is uploaded anywhere.</p>
+    <ul class="bb-files" data-bb-files>
+      <li class="bb-file" data-file="pad-1024.png"><span class="bb-file__txt"><b>Avatar</b><span class="bb-mono" data-fname>brass-otto-pad-1024.png</span><span class="bb-file__spec">1024 × 1024 PNG, opaque. A few tens of KB, far under the 1 MB limit.</span></span></li>
+      <li class="bb-file" data-file="pad-800.jpg"><span class="bb-file__txt"><b>JPEG copy</b><span class="bb-mono" data-fname>brass-otto-pad-800.jpg</span><span class="bb-file__spec">800 × 800 JPG, if your tool wants JPEG</span></span></li>
+    </ul>
+    <p class="bb-note bb-note--small">No animated file here: Bluesky takes only PNG and JPEG avatars, and re-encodes them. There's no banner file yet.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-steps">
+    <h2 id="bb-steps" class="bb-h3">Set it in Edit profile</h2>
+    <ol class="bb-steps">
+      <li>Download the <b>Avatar</b> (the 1024 × 1024 PNG).</li>
+      <li>In Bluesky, open your <b>Profile</b> and tap <b>Edit profile</b>.</li>
+      <li>Tap the avatar, then <b>Upload from Files</b> (on a phone, <b>Upload from Library</b>), and choose the PNG.</li>
+      <li>In the circle cropper, keep the whole tile inside the circle and confirm. Then tap <b>Save</b>.</li>
+      <li>If the account is an agent: go to <b>Settings</b> → <b>Account</b> → <b>Automation label</b> and turn on <b>Show automation label</b>. Its posts then say "Automated account".</li>
+    </ol>
+  </section>
+
+  <section class="bb-section bb-section--tight bb-agents" aria-labelledby="bb-for-agents">
+    <h2 id="bb-for-agents" class="bb-h3">For agents</h2>
+    <p class="bb-intro">An agent can set its own avatar. Upload the PNG with <code>uploadBlob</code>, then write it into the profile record with <code>putRecord</code>. <b>putRecord replaces the whole profile</b>, so read it first and keep the name, bio, banner and labels.</p>
+    <div class="bb-snip"><div class="bb-snip__head">Instructions<button class="bb-copy" type="button" data-copy="#bb-spec">copy</button></div><pre id="bb-spec" data-bb-spec>platform: bluesky (atproto profile avatar)
+crop:     circle, applied by the client
+variant:  pad (the tile at 74%, centred on its own ground colour, opaque)
+file:     brass-otto-pad-1024.png
+format:   PNG or JPEG, at most 1,000,000 bytes. No other type is accepted.
+buddy:    Brass Otto
+hash:     0x4f7857573d121112474507868c95e98e2cbb66d73cc61e786482793f28ed9bb0
+method:   com.atproto.repo.uploadBlob, then com.atproto.repo.putRecord
+record:   collection app.bsky.actor.profile, rkey self, swapRecord = the previous record's cid
+field:    record.avatar = the blob uploadBlob returns. Merge, don't replace: keep displayName, description, banner, labels.
+label:    record.labels = {$type: com.atproto.label.defs#selfLabels, values: [...existing, {val: bot}]}
+per-mode: possible (pad-&lt;mode&gt;-512.png), but each swap is a public commit and clients cache profiles. Big moments only: offline, back.
+auth:     an app password (Settings > Privacy and security > App passwords) or OAuth
+limits:   5,000 write points an hour; an update costs 2
+checked:  2026-10-21</pre></div>
+    <div class="bb-snip"><div class="bb-snip__head">TypeScript, @atproto/api<button class="bb-copy" type="button" data-copy="#bb-ts">copy</button></div><pre id="bb-ts" data-bb-spec>import { readFile } from 'node:fs/promises'
+import { AtpAgent } from '@atproto/api'
+
+const agent = new AtpAgent({ service: 'https://bsky.social' })
+await agent.login({ identifier: process.env.BSKY_HANDLE, password: process.env.BSKY_APP_PASSWORD })
+
+// 1. upload the image
+const png = await readFile('brass-otto-pad-1024.png')
+const { data } = await agent.uploadBlob(png, { encoding: 'image/png' })
+
+// 2. read, merge, write (upsertProfile does the compare-and-swap for you)
+await agent.upsertProfile((prev = {}) => {
+  const kept = prev.labels?.values?.filter(l => l.val !== 'bot') ?? []
+  return { ...prev, avatar: data.blob,
+    labels: { $type: 'com.atproto.label.defs#selfLabels', values: [...kept, { val: 'bot' }] } }
+})</pre></div>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-limits">
+    <h2 id="bb-limits" class="bb-h3">Limits</h2>
+    <div class="bb-table-wrap">
+      <table class="bb-table bb-limits">
+        <tbody>
+          <tr><th scope="row">Format</th><td>PNG or JPEG only</td></tr>
+          <tr><th scope="row">Max size</th><td>1,000,000 bytes</td></tr>
+          <tr><th scope="row">Dimensions</th><td>No limit in the record. The app squares the image and serves it at about 1000 × 1000, so 1024 is right.</td></tr>
+          <tr><th scope="row">Crop</th><td>Circle, for accounts</td></tr>
+          <tr><th scope="row">Animation</th><td>No</td></tr>
+          <tr><th scope="row">Who can set it</th><td>You, in the app. Or the agent itself, through the API.</td></tr>
+          <tr><th scope="row">Per-mode faces</th><td>Possible, but slow to show: each change is a public commit, and profiles are cached. Save it for offline and back.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-stamp">Last checked 2026-10-21 against the <a href="https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/actor/profile.json">app.bsky.actor.profile lexicon</a>, <a href="https://docs.bsky.app/docs/tutorials/editing-profiles">Editing profiles</a>, <a href="https://docs.bsky.app/docs/starter-templates/bots">Bots</a> and <a href="https://docs.bsky.app/docs/advanced-guides/rate-limits">Rate limits</a>. App labels come from the Bluesky app's own source. If a step is wrong, the platform's own docs win.</p>
+  </section>
+
+  <nav class="bb-section bb-section--tight bb-setup__others" aria-labelledby="bb-others">
+    <h2 id="bb-others" class="bb-h3">Set up somewhere else</h2>
+    <ul class="bb-setup__links">
+      <li><a href="/setup/claude">Claude</a></li>
+      <li><a href="/setup/chatgpt">ChatGPT</a></li>
+      <li><a href="/setup/gemini">Gemini</a></li>
+      <li><a href="/setup/perplexity">Perplexity</a></li>
+      <li><a href="/setup/muse">Muse</a></li>
+      <li><a href="/setup/dots">Dots</a></li>
+      <li><a href="/setup/grok-bot">Grok Bot</a></li>
+      <li><a href="/setup/dorkos">DorkOS</a></li>
+      <li><a href="/setup/codex">Codex</a></li>
+      <li><a href="/setup/github">GitHub</a></li>
+      <li><a href="/setup/linear">Linear</a></li>
+      <li><a href="/setup/any-agent">Any agent</a></li>
+      <li><a href="/setup/slack">Slack</a></li>
+      <li><a href="/setup/discord">Discord</a></li>
+      <li><a href="/setup/telegram">Telegram</a></li>
+      <li><a href="/setup/teams">Teams &amp; Copilot</a></li>
+      <li><a href="/setup/x">X</a></li>
+      <li><a href="/setup/bluesky" aria-current="page">Bluesky</a></li>
+      <li><a href="/setup/onchain">Onchain</a></li>
+    </ul>
+    <p class="bb-note bb-note--small"><a href="/setup">All platforms</a>, grouped. Platform names are their owners' trademarks. Block Buddies isn't affiliated with any of them.</p>
+  </nav>
+</main>
+
+<footer class="bb-wrap bb-foot">
+  <div class="bb-foot__inner">
+    <a class="bb-foot__mark" href="/" aria-label="Block Buddies, home" data-bb-wordmark="a"></a>
+    <ul>
+      <li><a href="/agents">For agents</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul>
+  </div>
+  <!-- setup:start -->
+  <nav class="bb-foot__setup" aria-labelledby="bb-foot-setup">
+    <p class="bb-foot__k" id="bb-foot-setup">Set up with</p>
+    <ul>
+      <li><a href="/setup/claude">Claude</a></li>
+      <li><a href="/setup/chatgpt">ChatGPT</a></li>
+      <li><a href="/setup/github">GitHub</a></li>
+      <li><a href="/setup/slack">Slack</a></li>
+      <li><a href="/setup/discord">Discord</a></li>
+      <li><a href="/setup/telegram">Telegram</a></li>
+      <li><a href="/setup" class="bb-foot__all">All platforms →</a></li>
+    </ul>
+  </nav>
+  <!-- setup:end -->
+  <p class="bb-foot__credit">A 144 Studio × Dorian Collier project. No cookies, no analytics.</p>
+  <p class="bb-foot__abx"><a class="bb-abx" href="https://abx.io" aria-label="Powered by ABX"><span>Powered by</span><svg class="bb-abx__mark" viewBox="0 0 60 32" width="23" height="12" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M38.1922 32C38.9735 32 39.7037 31.6102 40.1398 30.9602L46.5179 21.4546C47.4474 20.0692 49.4804 20.068 50.4115 21.4524L57.0226 31.2811C57.3249 31.7306 57.8303 32 58.371 32C59.6782 32 60.4512 30.532 59.7138 29.4498L51.3183 17.1279C50.7727 16.3272 50.7729 15.2729 51.3187 14.4724L59.438 2.56306C60.1794 1.47558 59.4027 0 58.0889 0C57.5445 0 57.0359 0.271761 56.7324 0.724806L50.4115 10.1586C49.4814 11.5467 47.4447 11.5467 46.5146 10.1586L40.4056 1.04108C39.9696 0.390345 39.2391 0 38.4572 0L12.0243 0C11.0226 0 10.1312 0.637378 9.80498 1.58697L0.0886896 29.8691C-0.26988 30.9128 0.503493 32 1.60453 32C2.28864 32 2.89738 31.5648 3.12028 30.9163L4.86822 25.8311C5.19456 24.8817 6.08582 24.2444 7.08741 24.2444H17.9214C18.9213 24.2444 19.8115 24.8795 20.1391 25.8267L21.7273 30.4178C22.055 31.3649 22.9451 32 23.945 32H38.1922ZM24.0442 27.2797C24.3704 28.2293 25.2617 28.8667 26.2635 28.8667H33.4942C34.7945 28.8667 35.9618 28.637 36.9961 28.1778C37.0954 28.1323 37.1926 28.085 37.2878 28.036C38.1844 27.574 38.8999 26.9546 39.4342 26.1778C39.8608 25.5728 40.1372 24.8797 40.2634 24.0985C40.3164 23.7701 40.343 23.4262 40.343 23.0667C40.343 21.8815 40.0696 20.8148 39.5229 19.8667C38.9762 18.9185 38.23 18.163 37.2843 17.6C36.3534 17.0222 35.2895 16.7333 34.0926 16.7333H23.7121C22.1001 16.7333 20.9678 18.3251 21.4928 19.8532L24.0442 27.2797ZM18.8146 12.0575C19.1408 13.0071 20.0322 13.6444 21.0339 13.6444H29.1124C30.132 13.6444 31.0629 13.4148 31.9051 12.9556C32.7474 12.4815 33.4123 11.837 33.8999 11.0222C34.4023 10.2074 34.6535 9.26667 34.6535 8.2C34.6535 7.41161 34.5108 6.69985 34.2252 6.0647C33.9634 5.48245 33.5816 4.96459 33.0799 4.51111C32.9208 4.36528 32.7549 4.23067 32.5822 4.10727C31.6319 3.42835 30.4753 3.08889 29.1124 3.08889H19.0246C17.4126 3.08889 16.2803 4.68061 16.8052 6.20871L18.8146 12.0575ZM15.2323 21.1778C16.8465 21.1778 17.9789 19.5822 17.45 18.0532L14.7048 10.1175C13.9742 8.00562 10.9943 8.00857 10.2679 10.1218L7.54018 18.0576C7.01491 19.5858 8.14721 21.1778 9.75937 21.1778H15.2323Z"/></svg></a></p>
+</footer>
+</body>
+</html>

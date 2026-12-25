@@ -1,0 +1,20 @@
+node_modules/
+.DS_Store
+*.log
+*.tgz
+
+# secrets
+.env
+.env.*
+.abx-self-host/
+
+# build output
+/apps/site/dist/
+/apps/claim-api/.deploy/
+.vercel/
+
+# local agent files and scratch
+/.dork/
+/.claude/
+/.agents/
+/.temp/

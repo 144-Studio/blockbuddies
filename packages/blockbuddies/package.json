@@ -1,0 +1,43 @@
+{
+  "name": "blockbuddies",
+  "version": "1.11.0",
+  "description": "Block Buddies: a deterministic genome, a zero-dependency SVG renderer and the frozen v1 names for little block avatars. bb-render 1.10.2, genome v1, names v1.",
+  "license": "MIT",
+  "author": "144 Studio, LLC",
+  "homepage": "https://blockbuddies.io",
+  "keywords": [
+    "avatar",
+    "svg",
+    "generative",
+    "identicon",
+    "block-buddies"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./genome": "./src/genome.js",
+    "./render": "./src/render.js",
+    "./mouth": "./src/mouth.js",
+    "./names": "./src/names.js",
+    "./toy": "./src/toy-entry.js",
+    "./avatar.json": "./avatar.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "avatar.json",
+    "TRADEMARKS.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test/render.test.mjs && node test/mouth.test.mjs && node test/toy.test.mjs && node test/names/names.test.mjs && node test/names/site.test.mjs && node test/avatar.test.mjs",
+    "test:toy": "node test/toy.test.mjs",
+    "check": "node scripts/check-package.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test:names": "node test/names/names.test.mjs && node test/names/site.test.mjs"
+  }
+}

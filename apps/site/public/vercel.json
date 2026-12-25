@@ -1,0 +1,7520 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/((?!r/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/r/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/r/(.*)/kit.zip",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
+      ]
+    },
+    {
+      "source": "/r/(.*)\\.svg",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+        }
+      ]
+    },
+    {
+      "source": "/r/(.*)\\.mp4",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "video/mp4"
+        }
+      ]
+    },
+    {
+      "source": "/r/(.*)\\.webm",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "video/webm"
+        }
+      ]
+    },
+    {
+      "source": "/r/(.*)\\.gif",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/gif"
+        }
+      ]
+    },
+    {
+      "source": "/r/(.*)\\.webp",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/webp"
+        }
+      ]
+    },
+    {
+      "source": "/setup/(.*)\\.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.blockbuddies.io"
+        }
+      ],
+      "destination": "https://blockbuddies.io/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][hH][eE][eE][rR](?: |\\+|%20|-)[cC][hH][uU][rR][rR][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/sheer-churro",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x0a7be687e50a18907d2f65d58053832a118931179b1ec2075e1ce3e15dedce6d$"
+        }
+      ],
+      "destination": "/b/sheer-churro",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0$"
+        }
+      ],
+      "destination": "/b/sheer-churro",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][oO][bB][uU][sS][tT](?: |\\+|%20|-)[tT][rR][iI][kK][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/robust-trike",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5d5b87ffff5c98ba2eadbe1867b8bfcf8944656c7c1c1375541d551067062109$"
+        }
+      ],
+      "destination": "/b/robust-trike",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^1$"
+        }
+      ],
+      "destination": "/b/robust-trike",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[iI][sS][lL][aA][nN][dD](?: |\\+|%20|-)[fF][aA][dD][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/island-fader",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x00dff7d2438721a1f28ef55fe4cb41668792d2ff7465a31706615f37bcb4f3e9$"
+        }
+      ],
+      "destination": "/b/island-fader",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^2$"
+        }
+      ],
+      "destination": "/b/island-fader",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[wW][eE][dD][gG][eE](?: |\\+|%20|-)[jJ][iI][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/wedge-jix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x6bfcf08c702c5067276779529255a31efbd8beba2b31739b8bb15a33a4b9cd66$"
+        }
+      ],
+      "destination": "/b/wedge-jix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^3$"
+        }
+      ],
+      "destination": "/b/wedge-jix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][eE][aA][lL][mM](?: |\\+|%20|-)[kK][eE][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/realm-kex",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x0f714e1e0c06bf425763dee7d1b88e52eefcb461e09362dd4a71115bd2adb45e$"
+        }
+      ],
+      "destination": "/b/realm-kex",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^4$"
+        }
+      ],
+      "destination": "/b/realm-kex",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][rR][iI][tT][tT][yY](?: |\\+|%20|-)[sS][pP][hH][iI][nN][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/gritty-sphinx",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x03d6d9012baa15f868e7f44cb6d4f2a04339288c9b96423b430835efd96a176d$"
+        }
+      ],
+      "destination": "/b/gritty-sphinx",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^5$"
+        }
+      ],
+      "destination": "/b/gritty-sphinx",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][aA][pP][pP][eE][rR](?: |\\+|%20|-)[lL][eE][sS][aA][tT][hH]\\s*$"
+        }
+      ],
+      "destination": "/b/dapper-lesath",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xfa18c393176a4f9b37636a0ced68698ce48af1828340bfe51dfa5a9a6be37099$"
+        }
+      ],
+      "destination": "/b/dapper-lesath",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^6$"
+        }
+      ],
+      "destination": "/b/dapper-lesath",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[eE][lL][lL][iI][pP][sS][eE](?: |\\+|%20|-)[zZ][oO][oO][kK]\\s*$"
+        }
+      ],
+      "destination": "/b/ellipse-zook",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x774a98d57048e2ed63cc9be81ff16a305ba3e49068ecd17dc80c4996913f6cbb$"
+        }
+      ],
+      "destination": "/b/ellipse-zook",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^7$"
+        }
+      ],
+      "destination": "/b/ellipse-zook",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][tT][oO][rR][mM](?: |\\+|%20|-)[tT][aA][nN][gG][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/storm-tango",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x0c3780954e1a49ce29f44bdbed1745eec8f58d6592fa3a0af0ab31f2d64148e2$"
+        }
+      ],
+      "destination": "/b/storm-tango",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^8$"
+        }
+      ],
+      "destination": "/b/storm-tango",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][oO][lL][kK](?: |\\+|%20|-)[lL][oO][bB][bB][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/folk-lobbit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x592afe68e5e130b3fbc9c93e4ff6003121c288b4ae8c190dd5cf1e57f780d812$"
+        }
+      ],
+      "destination": "/b/folk-lobbit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^9$"
+        }
+      ],
+      "destination": "/b/folk-lobbit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][aA][cC][kK][uU][pP](?: |\\+|%20|-)[sS][cC][aA][rR][aA][bB]\\s*$"
+        }
+      ],
+      "destination": "/b/backup-scarab",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x157a31ad169779484e851bd1e07ecf7bd04a0d42eb8545f05bff3710b8d23ac5$"
+        }
+      ],
+      "destination": "/b/backup-scarab",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^10$"
+        }
+      ],
+      "destination": "/b/backup-scarab",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][pP][iI][fF][fF][yY](?: |\\+|%20|-)[cC][oO][gG][kK][iI][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/spiffy-cogkin",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa5227d935c769616daa473e3f6cc3e368868ab7c214b01f7c03c071275144755$"
+        }
+      ],
+      "destination": "/b/spiffy-cogkin",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^11$"
+        }
+      ],
+      "destination": "/b/spiffy-cogkin",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][rR][eE][nN][cC][hH](?: |\\+|%20|-)[tT][rR][aA][wW][lL][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/trench-trawler",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc142dbcccf64a86e52a8db0cf89b652705037cccee2b6087338ea15496d51720$"
+        }
+      ],
+      "destination": "/b/trench-trawler",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^12$"
+        }
+      ],
+      "destination": "/b/trench-trawler",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][oO][rR][eE](?: |\\+|%20|-)[sS][lL][oO][tT][hH]\\s*$"
+        }
+      ],
+      "destination": "/b/core-sloth",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x4bb60ab1981e877bf9be54273deae56389d033b25a39af6b9875c91d144949af$"
+        }
+      ],
+      "destination": "/b/core-sloth",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^13$"
+        }
+      ],
+      "destination": "/b/core-sloth",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[pP][oO][lL][aA][rR](?: |\\+|%20|-)[sS][aA][rR][gG][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/polar-sarge",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x36fb132b2d59488ad63794a7b6f8e11278ab36a6769210c3b171e08c13f4511d$"
+        }
+      ],
+      "destination": "/b/polar-sarge",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^14$"
+        }
+      ],
+      "destination": "/b/polar-sarge",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][oO][oO][sS][tT][eE][rR](?: |\\+|%20|-)[qQ][uU][eE][sS][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/booster-quest",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xe246a0b1761096e63e8ca0a0e0af8ed64d388af148b8ac0b2728831f65f85d22$"
+        }
+      ],
+      "destination": "/b/booster-quest",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^15$"
+        }
+      ],
+      "destination": "/b/booster-quest",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[lL][uU][cC][iI][dD](?: |\\+|%20|-)[vV][oO][lL][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/lucid-volt",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5e6ab23cafd68d8b7a729cc7c6baf774b4d11a5df6bc42311c7ce889e41af51e$"
+        }
+      ],
+      "destination": "/b/lucid-volt",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^16$"
+        }
+      ],
+      "destination": "/b/lucid-volt",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][rR][aA][sS][sS](?: |\\+|%20|-)[oO][tT][tT][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/brass-otto",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x4f7857573d121112474507868c95e98e2cbb66d73cc61e786482793f28ed9bb0$"
+        }
+      ],
+      "destination": "/b/brass-otto",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][eE][aA][vV][yY](?: |\\+|%20|-)[kK][aA][kK][aA][pP][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/heavy-kakapo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa4ba1050a1ff5d102175009377ac45f5c3a39b4322b879f99a5719a2f577cdb1$"
+        }
+      ],
+      "destination": "/b/heavy-kakapo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][aA][dD][gG][eE](?: |\\+|%20|-)[sS][kK][aA][tT][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/badge-skater",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xbee65fdea0f72a467e150805a3b2dd6e6c4634f0c4780180ba14193fb3e393d0$"
+        }
+      ],
+      "destination": "/b/badge-skater",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][aA][mM][eE][dD](?: |\\+|%20|-)[tT][iI][nN][sS][eE][lL]\\s*$"
+        }
+      ],
+      "destination": "/b/famed-tinsel",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x09f843679c9f7aab5d427a6e496aeba05aa4480b2717168578d869156015b00e$"
+        }
+      ],
+      "destination": "/b/famed-tinsel",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[lL][aA][sS][eE][rR](?: |\\+|%20|-)[kK][eE][sS][tT][rR][eE][lL]\\s*$"
+        }
+      ],
+      "destination": "/b/laser-kestrel",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5bb1ffe76d912b8098f35276014bee3d98093ff5d150449bb96f2e320aaaf8c5$"
+        }
+      ],
+      "destination": "/b/laser-kestrel",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[oO][nN][wW][aA][rR][dD](?: |\\+|%20|-)[rR][iI][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/onward-rix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x93e24401ff65d8b605184e8aabc04351134a65cd7152943be868d43498395703$"
+        }
+      ],
+      "destination": "/b/onward-rix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][aA][rR][bB][oO][rR](?: |\\+|%20|-)[bB][lL][iI][pP][pP][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/harbor-blippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5189104f61a2738a6219b35edcb381250c22dcf149a213e4934358e4a234dc58$"
+        }
+      ],
+      "destination": "/b/harbor-blippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][tT][rR][oO][bB][eE](?: |\\+|%20|-)[dD][rR][aA][gG][oO][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/strobe-dragon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xb10f34b1f2e4a658890eee02bd68fc5312162eb845679627a7445895ecf6db28$"
+        }
+      ],
+      "destination": "/b/strobe-dragon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][aA][rR][tT][aA][nN](?: |\\+|%20|-)[tT][uU][gG][bB][oO][aA][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/tartan-tugboat",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x4d1adf4ff7a8620c80914cc9bef07356315acd39aabd213973abece240ac9b97$"
+        }
+      ],
+      "destination": "/b/tartan-tugboat",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][uU][bB][nN][eE][tT](?: |\\+|%20|-)[zZ][iI][dD][dD][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/subnet-ziddo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x3846809607da54605a60e52445cb205df8a2daf562e31c3a35187da279ff4cab$"
+        }
+      ],
+      "destination": "/b/subnet-ziddo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][uU][tT][uU][mM][nN](?: |\\+|%20|-)[sS][tT][aA][pP][lL][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/autumn-staple",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x37f1ab5ab630146e216ef12587ad73e198a7915cb5b5fe6954f4769a8ac692e1$"
+        }
+      ],
+      "destination": "/b/autumn-staple",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][iI][tT][tT][yY](?: |\\+|%20|-)[lL][eE][sS][aA][tT][hH]\\s*$"
+        }
+      ],
+      "destination": "/b/bitty-lesath",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x80123bf364a6530091744005b26de43521e2683fb86edc9c712db404ab509603$"
+        }
+      ],
+      "destination": "/b/bitty-lesath",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][oO][aA][mM][yY](?: |\\+|%20|-)[kK][oO][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/foamy-kozzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x131104cfa82518faf27e0509c59fc16f34ef6097c4f31f3fcfc8e202e2626906$"
+        }
+      ],
+      "destination": "/b/foamy-kozzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][eE][lL][iI][xX](?: |\\+|%20|-)[jJ][iI][nN][kK][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/helix-jinko",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x1572c36a5419f676d08ba02f622666d5e08f6ded388efb7421045d655f046f3f$"
+        }
+      ],
+      "destination": "/b/helix-jinko",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[eE][aA][rR][tT][hH][yY](?: |\\+|%20|-)[gG][oO][sS][lL][iI][nN][gG]\\s*$"
+        }
+      ],
+      "destination": "/b/earthy-gosling",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x3b86b45f390e4a1d40ce4bc1705f22a5b719b9503a0c927df67446cd35f2e1f8$"
+        }
+      ],
+      "destination": "/b/earthy-gosling",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][lL][uU][xX](?: |\\+|%20|-)[zZ][aA][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/flux-zabo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x2c9b19896b26578920089b1b312ac44cfe4fa5bb6b90c66dec99dab45e6a28a4$"
+        }
+      ],
+      "destination": "/b/flux-zabo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][cC][rR][oO][lL][lL](?: |\\+|%20|-)[lL][iI][nN][gG][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/scroll-lingo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x99670f6b7d1edd1e4bce7c94a95300e2a91220a6a02cd44337e303b3de84ff61$"
+        }
+      ],
+      "destination": "/b/scroll-lingo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][tT][oO][rR][mM](?: |\\+|%20|-)[hH][aA][mM][aA][lL]\\s*$"
+        }
+      ],
+      "destination": "/b/storm-hamal",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x6bb3ac6e89f08d8c7dc7d1d6caffff77daa897a92f5794f66d25645fb4d751f4$"
+        }
+      ],
+      "destination": "/b/storm-hamal",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][aA][rR][bB][oO][rR](?: |\\+|%20|-)[rR][aA][nN][gG][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/harbor-ranger",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x98e97796314b21f6736330f1c61ae1b24be773ebc9e425c769964307c5d60c09$"
+        }
+      ],
+      "destination": "/b/harbor-ranger",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][mM][pP][eE][dD](?: |\\+|%20|-)[vV][oO][lL][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/amped-vole",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x734dabe9f8a01a4e99a12dfc994ccafd951a909ccefef8678952c5f6d17a9ae1$"
+        }
+      ],
+      "destination": "/b/amped-vole",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][aA][zZ][aA][aA][rR](?: |\\+|%20|-)[tT][rR][aA][cC][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/bazaar-tracer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa99170174b34af9f14ab8ced783570fd658353ba3229e0053c02c787da4b81cb$"
+        }
+      ],
+      "destination": "/b/bazaar-tracer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][kK][yY][lL][iI][tT](?: |\\+|%20|-)[bB][eE][lL][lL][hH][oO][pP]\\s*$"
+        }
+      ],
+      "destination": "/b/skylit-bellhop",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc399fdd9a5bfe7edc288810701c7933911b9885aa3812583be1de72f12dacb20$"
+        }
+      ],
+      "destination": "/b/skylit-bellhop",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][pP][oO][tT][tT][eE][dD](?: |\\+|%20|-)[mM][uU][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/spotted-mux",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x40dacfc476f28028fbae7df702116e87d54a7f27153e5d6e307aec985040425d$"
+        }
+      ],
+      "destination": "/b/spotted-mux",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[kK][iI][nN][dD](?: |\\+|%20|-)[rR][oO][xX][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/kind-roxo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x55ad3ecb7ceaa2c3ef24cb2a4f6ae5b9c26e655e695168ce055a4ffe5b9ddb89$"
+        }
+      ],
+      "destination": "/b/kind-roxo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][nN][uU][gG](?: |\\+|%20|-)[zZ][oO][dD][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/snug-zodo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x7124907f8612eaebb163276c970f6b235e7c6aeb2dfb92cbd1f06b3b844c9682$"
+        }
+      ],
+      "destination": "/b/snug-zodo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[iI][oO][nN](?: |\\+|%20|-)[pP][eE][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/ion-pezzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd6f7f98f05725c881b2a9d4dee2acf98c670fb2882e91878de3a6435e9ef54db$"
+        }
+      ],
+      "destination": "/b/ion-pezzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[lL][eE][vV][eE][rR](?: |\\+|%20|-)[cC][iI][cC][aA][dD][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/lever-cicada",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x30f3972006f2554a7f588f3c8001248301b75519ea023da7bbf06fcf79b43271$"
+        }
+      ],
+      "destination": "/b/lever-cicada",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][eE][mM][pP][oO](?: |\\+|%20|-)[tT][uU][gG]\\s*$"
+        }
+      ],
+      "destination": "/b/tempo-tug",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x3a9908d42b07891b111ebcc134548b8014752ef32005af1a7fa74575f261d311$"
+        }
+      ],
+      "destination": "/b/tempo-tug",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][xX][oO][nN](?: |\\+|%20|-)[zZ][aA][gG]\\s*$"
+        }
+      ],
+      "destination": "/b/axon-zag",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd153e1b1f2fe7aa86a97378b71d93024fe68a6ff903c04c97f6c165ef6ddbfba$"
+        }
+      ],
+      "destination": "/b/axon-zag",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][nN][cC][hH][oO][rR](?: |\\+|%20|-)[bB][oO][pP][pP][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/anchor-bopper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x1e7e3240168729e0ffb068436483c2295dfd2b18f7be8e6d29162d19046e9885$"
+        }
+      ],
+      "destination": "/b/anchor-bopper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[qQ][uU][aA][nN][tT][uU][mM](?: |\\+|%20|-)[eE][nN][vV][oO][yY]\\s*$"
+        }
+      ],
+      "destination": "/b/quantum-envoy",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x681d40b49aba2d72e04c4663ba983c97018dcbe2d05a4323e5ff69841aeb40e4$"
+        }
+      ],
+      "destination": "/b/quantum-envoy",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[kK][eE][yY][cC][aA][pP](?: |\\+|%20|-)[gG][aA][nN][nN][eE][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/keycap-gannet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x1505c44ebe63230ae57fde9c84939485b9f385f36d9b1429abc32b49dbebc53e$"
+        }
+      ],
+      "destination": "/b/keycap-gannet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][lL][uU][sS][tT][eE][rR](?: |\\+|%20|-)[sS][pP][uU][tT][nN][iI][kK]\\s*$"
+        }
+      ],
+      "destination": "/b/bluster-sputnik",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x61baa61f3677e4b40da110dca779b819fb77d4a47cbb8789facd94e6e3ece686$"
+        }
+      ],
+      "destination": "/b/bluster-sputnik",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][lL][oO][sS][sS][yY](?: |\\+|%20|-)[eE][nN][sS][iI][gG][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/glossy-ensign",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc614b950c2074a0e79138754a99cdfe2a2f10353f80d52da0a962e95f92fb8cb$"
+        }
+      ],
+      "destination": "/b/glossy-ensign",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][uU][eE][lL](?: |\\+|%20|-)[nN][oO][xX][yY]\\s*$"
+        }
+      ],
+      "destination": "/b/fuel-noxy",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xf1bec1fc003116a7701b62ab8e5436d438b58ae961aff7c12380677ed8949a4d$"
+        }
+      ],
+      "destination": "/b/fuel-noxy",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][lL][aA][cC][iI][aA][lL](?: |\\+|%20|-)[gG][aA][tT][oO][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/glacial-gator",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xff88d15376a60a3db65c3afe7d421f38dc805219559a4873e0ddeccb2caa2320$"
+        }
+      ],
+      "destination": "/b/glacial-gator",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][hH][iI](?: |\\+|%20|-)[tT][uU][cC][kK]\\s*$"
+        }
+      ],
+      "destination": "/b/chi-tuck",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd74809e7f4914d9d23c8c0f6862130740b87eb8fabbf5d0faa63c9afd4d77a37$"
+        }
+      ],
+      "destination": "/b/chi-tuck",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][uU][sS][hH](?: |\\+|%20|-)[zZ][iI][fF][fF][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/rush-ziffo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xe6e949ffc8b4efa33eb9ce8ded3964373c15dfec90e31652e37b33a764217cc8$"
+        }
+      ],
+      "destination": "/b/rush-ziffo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][iI][nN][gG][lL][yY](?: |\\+|%20|-)[bB][lL][oO][rR][pP]\\s*$"
+        }
+      ],
+      "destination": "/b/tingly-blorp",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9ae6d8cf3a8f313b20a0a83d2442a6dec6051bcd55c37a09d5f4ff6f00cf2113$"
+        }
+      ],
+      "destination": "/b/tingly-blorp",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][rR][eE][eE][zZ][yY](?: |\\+|%20|-)[bB][oO][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/breezy-bot",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xab380128a257f3904723974a530995ae066de0e7c64c4cc0e4599415ad8372f5$"
+        }
+      ],
+      "destination": "/b/breezy-bot",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][eE][lL][lL][oO][wW](?: |\\+|%20|-)[zZ][iI][dD][lL][eE][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/mellow-zidlet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x4536ae491a0a75a57fffe20cd5fe468e4a77487b20c99e436e14a1aee0bb2ad4$"
+        }
+      ],
+      "destination": "/b/mellow-zidlet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][eE][iI][sS][tT][yY](?: |\\+|%20|-)[dD][oO][rR][aA][dD][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/feisty-dorado",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9684329fb07729f65099719c45be85a3e340998d6d07befbb643dd8beba10d0a$"
+        }
+      ],
+      "destination": "/b/feisty-dorado",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[pP][sS][yY][cC][hH][iI][cC](?: |\\+|%20|-)[kK][aA][yY][aA][kK]\\s*$"
+        }
+      ],
+      "destination": "/b/psychic-kayak",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x0c37a87e77d7a7fcbb48bb55206e3df095ad3a36d796859a8a29c14e7f0c16ba$"
+        }
+      ],
+      "destination": "/b/psychic-kayak",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][wW][iI][rR][lL][yY](?: |\\+|%20|-)[nN][iI][bB][bB][lL][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/twirly-nibble",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x57a0a630c1658a63f7998c5c5314a80d4db2d183cb1af5d07449d2b28ed7df00$"
+        }
+      ],
+      "destination": "/b/twirly-nibble",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][oO][uU][nN][dD](?: |\\+|%20|-)[dD][eE][eE][jJ][aA][yY]\\s*$"
+        }
+      ],
+      "destination": "/b/round-deejay",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x372ab4164de98bd8f601020209868d7771ee77e0c2b91a06bff55f08c184744a$"
+        }
+      ],
+      "destination": "/b/round-deejay",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[wW][iI][nN][cC][hH](?: |\\+|%20|-)[bB][uU][lL][bB]\\s*$"
+        }
+      ],
+      "destination": "/b/winch-bulb",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xeb5206dd536be7270b0a1a96fa693fab3f29b77b14e83ed08903e67fd65c5547$"
+        }
+      ],
+      "destination": "/b/winch-bulb",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][oO][dD][eE][mM](?: |\\+|%20|-)[pP][iI][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/modem-pibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x8f4fc308449827a4ef9e83382e62084e2f7d2be222f6620434bd5dccd7e93467$"
+        }
+      ],
+      "destination": "/b/modem-pibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[pP][oO][lL][kK][aA](?: |\\+|%20|-)[sS][oO][yY][uU][zZ]\\s*$"
+        }
+      ],
+      "destination": "/b/polka-soyuz",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xe10caf1d137eb611aa5140b09c6150645bcf452a0683272336b248c5819c5c03$"
+        }
+      ],
+      "destination": "/b/polka-soyuz",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][hH][oO][rR][dD](?: |\\+|%20|-)[sS][tT][aA][cC][kK][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/chord-stacker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xea95c50a78b5d67b7dd1ccf433045f99fc84a2b11e168b4b51b9b8012cc95b9f$"
+        }
+      ],
+      "destination": "/b/chord-stacker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[yY][oO][dD][eE][lL](?: |\\+|%20|-)[cC][aA][dD][eE][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/yodel-cadet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x1a6150cfa50af2ea68327a55def16dde256769e8db62b073f252dbf9b67b1378$"
+        }
+      ],
+      "destination": "/b/yodel-cadet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][hH][eE][rR][mM][aA][lL](?: |\\+|%20|-)[sS][pP][aA][rR][kK][iI][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/thermal-sparkix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xedb74a9d3bcbd598c720f6785ef46b5960678350fa6fb09aa3b716eb17cac26e$"
+        }
+      ],
+      "destination": "/b/thermal-sparkix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][lL][aA][mM](?: |\\+|%20|-)[mM][aA][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/glam-mazzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xaa8d12c11825b68f9fece5f89b881ef81f5bb7143a6c04d6e5f714888097a6ec$"
+        }
+      ],
+      "destination": "/b/glam-mazzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][rR][aA][pP][hH](?: |\\+|%20|-)[cC][lL][aA][tT][tT][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/graph-clatter",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x966f73860095e6cb52fc06df1804fba02c76d1641bcc8218d0ed219608d4bd6f$"
+        }
+      ],
+      "destination": "/b/graph-clatter",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][tT][aA][tT][iI][oO][nN](?: |\\+|%20|-)[gG][oO][bB][bB][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/station-gobbit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9b98372b4be7b0433d997aaae9cfd00ee26fb5a966617065499d65616d0932a2$"
+        }
+      ],
+      "destination": "/b/station-gobbit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][oO][dD][eE][dD](?: |\\+|%20|-)[cC][lL][iI][nN][kK]\\s*$"
+        }
+      ],
+      "destination": "/b/coded-clink",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x695b88c8319d1a20023308a4181d9767bae35cb6ca5fa8a649c3ecfea84038bc$"
+        }
+      ],
+      "destination": "/b/coded-clink",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][oO][sS][sS][iI][lL](?: |\\+|%20|-)[gG][uU][sS][tT][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/fossil-gusto",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa9dc5a00f229aaddd0ab80122b9edff58befd51ad5ab85187b3f268d38552135$"
+        }
+      ],
+      "destination": "/b/fossil-gusto",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][aA][iI][lL](?: |\\+|%20|-)[bB][aA][lL][lL][oO][oO][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/hail-balloon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x25a2da4b85316bd5d9894350165c69776a093aab6e8bda070fc7dca8c299779e$"
+        }
+      ],
+      "destination": "/b/hail-balloon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][oO][lL][kK][sS][yY](?: |\\+|%20|-)[rR][oO][bB][iI][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/folksy-robix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x569767f3f2cc9872ba9ede09091c54925ba916c4257a1676752c95d255b2303b$"
+        }
+      ],
+      "destination": "/b/folksy-robix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][hH][eE][eE][nN](?: |\\+|%20|-)[qQ][uU][oO][rR][iI][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/sheen-quorix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5c84b488f1e8852da2f936eb9d3332d2b33f8cebaa3d9c1ac7d1c4e0d16799fd$"
+        }
+      ],
+      "destination": "/b/sheen-quorix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][rR][eE][sS][hH](?: |\\+|%20|-)[kK][aA][uU][sS]\\s*$"
+        }
+      ],
+      "destination": "/b/fresh-kaus",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x68f53dffe9e9f24f3b1f5d6be574c81d361ae03c0edb58df54bd57ba13a9e305$"
+        }
+      ],
+      "destination": "/b/fresh-kaus",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][aA][tT][uU][mM](?: |\\+|%20|-)[oO][rR][yY][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/datum-oryx",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xabef56f9eff89b35482e76636297421c778ecd557d820f9e47a2b7bfbdaed082$"
+        }
+      ],
+      "destination": "/b/datum-oryx",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][lL][iI][cC][kK][eE][rR](?: |\\+|%20|-)[mM][iI][nN][iI][bB][oO][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/flicker-minibot",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5ed1e6eaa8a89b74996e05dab7a3ab79a9cd35849b00d67ed8cebb733ca30c85$"
+        }
+      ],
+      "destination": "/b/flicker-minibot",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][eE][cC][aA](?: |\\+|%20|-)[sS][pP][rR][oO][kK]\\s*$"
+        }
+      ],
+      "destination": "/b/deca-sprok",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xe55c3f6d59e62b11972693c9daa74933ae03601d4cda0401e96dab5ef1b89338$"
+        }
+      ],
+      "destination": "/b/deca-sprok",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][iI][nN][gG][lL][yY](?: |\\+|%20|-)[fF][eE][rR][rR][yY]\\s*$"
+        }
+      ],
+      "destination": "/b/tingly-ferry",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa63cdc6995c61a24b13277e78f8285b45aa34dc3c5bcfe34a5e5f614ac2c74ea$"
+        }
+      ],
+      "destination": "/b/tingly-ferry",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][oO][nN][gG](?: |\\+|%20|-)[eE][cC][hH][iI][dD][nN][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/gong-echidna",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x7dc0ac45d0b5208b3565f95a9ed3e401bfd3095090404cd1dfcdcb532218ecd7$"
+        }
+      ],
+      "destination": "/b/gong-echidna",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[oO][uU][tT][pP][oO][sS][tT](?: |\\+|%20|-)[sS][tT][oO][kK][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/outpost-stoker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x2cbcda6f57ce1fb82cd73e1ba087e391464d10f0c19db64e49583f22c7bf7235$"
+        }
+      ],
+      "destination": "/b/outpost-stoker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][iI][rR][rR][uU][sS](?: |\\+|%20|-)[bB][uU][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/cirrus-buzzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x220cef0e753b4127b816b931e2d6cf5173bf188ebb51de5c01a2a3b14dfb4d7d$"
+        }
+      ],
+      "destination": "/b/cirrus-buzzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][iI][rR][yY](?: |\\+|%20|-)[zZ][yY][dD][eE][cC][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/airy-zydeco",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x84799f0150a595cad422feb7bad7fede0421b84fe22facc6f68ab42ae7926e78$"
+        }
+      ],
+      "destination": "/b/airy-zydeco",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][uU][nN][tT][iI][mM][eE](?: |\\+|%20|-)[tT][aA][dD][pP][oO][lL][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/runtime-tadpole",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x50051ffa89986b438fed241d5dfd3c5b5ecc8b15b5b1bca1cc293d7443f8289d$"
+        }
+      ],
+      "destination": "/b/runtime-tadpole",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[kK][iI][nN][dD](?: |\\+|%20|-)[gG][oO][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/kind-gobo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x459b78c1af1d137116f94598f256652d130ec0fbd8fe3fd3f462f1c76fc4fdb4$"
+        }
+      ],
+      "destination": "/b/kind-gobo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][oO][aA][sS][tT](?: |\\+|%20|-)[sS][eE][nN][tT][rR][yY]\\s*$"
+        }
+      ],
+      "destination": "/b/coast-sentry",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x7f83177763dd86e604027a88cecc40911edc3d75aaa3286e5431b0873e5403ab$"
+        }
+      ],
+      "destination": "/b/coast-sentry",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][eE][cC][hH][yY](?: |\\+|%20|-)[cC][oO][bB][bB]\\s*$"
+        }
+      ],
+      "destination": "/b/techy-cobb",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x30df249742b84d7a73e37762aa897fec2b0d7b89b2df8cc0397c548e82fa4e56$"
+        }
+      ],
+      "destination": "/b/techy-cobb",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[oO][uU][tT][rR][uU][nN](?: |\\+|%20|-)[zZ][iI][pP][pP][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/outrun-zipper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x19e725af9569df8db80e3bb10a273ba00e496e33258da6cdf986b6bd298c80f7$"
+        }
+      ],
+      "destination": "/b/outrun-zipper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][iI][fF][iI](?: |\\+|%20|-)[jJ][aA][zZ][zZ][iI][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/hifi-jazzix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa2d4179fb7e6f1f96b057983de7e81f3e0767cdfe6f53e51b23c531359aef826$"
+        }
+      ],
+      "destination": "/b/hifi-jazzix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][yY][nN][aA][pP][sS][eE](?: |\\+|%20|-)[dD][yY][nN][aA][mM][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/synapse-dynamo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd7af450dad68fb278f42193a7438285c6be41657e25ea54524ab97dda7f217cf$"
+        }
+      ],
+      "destination": "/b/synapse-dynamo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[oO][cC][tT][oO](?: |\\+|%20|-)[aA][nN][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/octo-ant",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5e3bb32ae8ff64b412d366d80ebe807d8129126b14244d416ba7b8324453d977$"
+        }
+      ],
+      "destination": "/b/octo-ant",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[pP][aA][rR][sS][eE][cC](?: |\\+|%20|-)[sS][pP][aA][nN][gG][lL][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/parsec-spangle",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xb98e13d1f283c51d322c91a6533ab4a3c6a3eeaa8fd5ca8d368b91be175fe474$"
+        }
+      ],
+      "destination": "/b/parsec-spangle",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][bB][yY][sS][sS](?: |\\+|%20|-)[pP][eE][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/abyss-pezzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xfcb71c592f46c0b11743621e867f7a9d435129873f3531642537285e278277b4$"
+        }
+      ],
+      "destination": "/b/abyss-pezzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][rR][aA][cC][tT][aA][lL](?: |\\+|%20|-)[aA][qQ][uU][iI][lL][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/fractal-aquila",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x78d8ad98120f3883999009d1f49bffcf0b8439d93ee5de2b2708fd1ee299e51f$"
+        }
+      ],
+      "destination": "/b/fractal-aquila",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][eE][cC][kK](?: |\\+|%20|-)[bB][iI][tT][kK][iI][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/deck-bitkin",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x29a87b8e3c6eec4b06c6397b683913036d33f86d465bc07beaae41fcb725fbb1$"
+        }
+      ],
+      "destination": "/b/deck-bitkin",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][lL][iI][cC][kK][eE][rR](?: |\\+|%20|-)[zZ][aA][pP]\\s*$"
+        }
+      ],
+      "destination": "/b/flicker-zap",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x26a3a1d066d591acfad9dc6088aac5226f28758e280dcd13498cd234a3e7821c$"
+        }
+      ],
+      "destination": "/b/flicker-zap",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][rR][oO][vV][eE](?: |\\+|%20|-)[tT][iI][bB][bB][lL][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/grove-tibble",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x67b7059228c6dc3616e905023168ada34bd008c316bb3c31652bec109ad363d6$"
+        }
+      ],
+      "destination": "/b/grove-tibble",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][aA][mM][bB][aA](?: |\\+|%20|-)[pP][rR][oO][tT][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/samba-proto",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x50f00acceada481d940a8ab122c6d464b82c2274c71a3ab57a8843054325e1f3$"
+        }
+      ],
+      "destination": "/b/samba-proto",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][uU][oO][nN](?: |\\+|%20|-)[fF][lL][oO][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/muon-flobbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd043dac4d8974a070a2982ed5557893c9c043b6c4875de6d5b8468cbf5832e18$"
+        }
+      ],
+      "destination": "/b/muon-flobbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][aA][zZ][eE](?: |\\+|%20|-)[qQ][uU][iI][pP][pP][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/haze-quippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x21d4cbe7a0dd565237336468fb1edcc82fa5ec611fb0de1150e732a1a6cda90e$"
+        }
+      ],
+      "destination": "/b/haze-quippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[nN][aA][nN][oO](?: |\\+|%20|-)[hH][oO][pP][pP][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/nano-hopper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x887a342c013fef4c8f05d4b2d393c3f62d1d26a59da4e6380e3c07c0ecc6a46d$"
+        }
+      ],
+      "destination": "/b/nano-hopper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][pP][eE][cC][tT][rR][aA](?: |\\+|%20|-)[rR][oO][wW][bB][oO][aA][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/spectra-rowboat",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x224ff29543a1c33266ef978ceaf384fd80763d596994c6d36779de454e4d0992$"
+        }
+      ],
+      "destination": "/b/spectra-rowboat",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][eE][rR][iI][fF](?: |\\+|%20|-)[dD][iI][vV][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/serif-diver",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xf018d3bae505ad3acb2bf10118da5bdededbca2180f775382c2c0d81a87c24c8$"
+        }
+      ],
+      "destination": "/b/serif-diver",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][aA][tT][cC][hH](?: |\\+|%20|-)[mM][aA][gG][pP][iI][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/hatch-magpie",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x335f3acf1a2095ffab1e33f16827dcf5ba5de07d3b5b84bf6769c8610d0a528a$"
+        }
+      ],
+      "destination": "/b/hatch-magpie",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][lL][aA][sS][sS][yY](?: |\\+|%20|-)[pP][eE][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/glassy-pezzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc5facde8d905977686bd68f88eec6f8ab6d459114a75cc3dd43db1a5ad3bc72e$"
+        }
+      ],
+      "destination": "/b/glassy-pezzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][lL][iI][cC][kK][eE][rR](?: |\\+|%20|-)[kK][iI][cC][kK][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/flicker-kicker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xca5fc2706f97421db9c179e53f348c33ab743014622454bbc2c26ce59a6109c7$"
+        }
+      ],
+      "destination": "/b/flicker-kicker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[qQ][uU][eE][uU][eE](?: |\\+|%20|-)[cC][iI][cC][aA][dD][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/queue-cicada",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x03f3b6840941ccea65d8e12832082b21d02416412a104f3557b5c176c9515415$"
+        }
+      ],
+      "destination": "/b/queue-cicada",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][iI][rR][sS][hH][iI][pP](?: |\\+|%20|-)[jJ][eE][sS][tT][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/airship-jester",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x7c9c15fbe16026b69208ebe191e5d74551dc29e5c19b22a4fb79bde07bece870$"
+        }
+      ],
+      "destination": "/b/airship-jester",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][iI][nN][iI](?: |\\+|%20|-)[eE][rR][iI][sS]\\s*$"
+        }
+      ],
+      "destination": "/b/mini-eris",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xf40bade11ce997f2dda3b122ff928a72dc9b1c673171ed72a901989223e4ba09$"
+        }
+      ],
+      "destination": "/b/mini-eris",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][uU][nN][rR][iI][sS][eE](?: |\\+|%20|-)[cC][iI][cC][aA][dD][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/sunrise-cicada",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd8b4ba457f4592531e569e1be82f8f86d9c174e7f37c15f300be322e62752ab5$"
+        }
+      ],
+      "destination": "/b/sunrise-cicada",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][oO][lL][dD](?: |\\+|%20|-)[nN][uU][bB][lL][iI][nN][gG]\\s*$"
+        }
+      ],
+      "destination": "/b/bold-nubling",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x94dae60101bef0c1c44500fa3b6f75d4fa4cf908c226f15fcf523b24f09585e9$"
+        }
+      ],
+      "destination": "/b/bold-nubling",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][tT][uU][nN][tT](?: |\\+|%20|-)[fF][lL][aA][gG][gG][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/stunt-flagger",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x61a554be510a229636e7e379125bb409266011caf9877dd24ff1deb925a9e651$"
+        }
+      ],
+      "destination": "/b/stunt-flagger",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][eE][aA][mM](?: |\\+|%20|-)[zZ][eE][sS][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/beam-zest",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xb49bcf340708c530f5acf1da04be5cb04049c39c5a53e65b0b80d88e90ef2fff$"
+        }
+      ],
+      "destination": "/b/beam-zest",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][oO][dD][eE][cC](?: |\\+|%20|-)[kK][aA][tT][yY][dD][iI][dD]\\s*$"
+        }
+      ],
+      "destination": "/b/codec-katydid",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xfae7669a1164eb3e05b567d127be98897a5b6c290ec3d38e0873e8e9bb2530ba$"
+        }
+      ],
+      "destination": "/b/codec-katydid",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][lL][oO][wW][yY](?: |\\+|%20|-)[gG][rR][uU][sS]\\s*$"
+        }
+      ],
+      "destination": "/b/glowy-grus",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x93ea44b316b34eedad06042a7096518034543b9fc813b2412bd23a4bdf908262$"
+        }
+      ],
+      "destination": "/b/glowy-grus",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][iI][nN][iI](?: |\\+|%20|-)[eE][nN][iI][fF]\\s*$"
+        }
+      ],
+      "destination": "/b/mini-enif",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x549a39e2bea4b49b395b97e5b12f8f770e44019bc12c286eaa5a3a19c07ede8c$"
+        }
+      ],
+      "destination": "/b/mini-enif",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[kK][eE][yY][cC][aA][pP](?: |\\+|%20|-)[cC][lL][aA][nN][gG]\\s*$"
+        }
+      ],
+      "destination": "/b/keycap-clang",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x131ebe5321329673181f40ed1034cc5dbaf46930a57a0e399a5c7ed0d939af91$"
+        }
+      ],
+      "destination": "/b/keycap-clang",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][iI][dD][yY](?: |\\+|%20|-)[cC][aA][eE][lL][uU][mM]\\s*$"
+        }
+      ],
+      "destination": "/b/tidy-caelum",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x8d0c93403bafddef9ec8d73d4a20613927bbda18b644e51a687c29e7fcf3f279$"
+        }
+      ],
+      "destination": "/b/tidy-caelum",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[wW][rR][eE][nN][cC][hH](?: |\\+|%20|-)[wW][aA][rR][tT][hH][oO][gG]\\s*$"
+        }
+      ],
+      "destination": "/b/wrench-warthog",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5d7180ebb93c2892c101403f96147ff30431e995590b5bab44c982e661a27f79$"
+        }
+      ],
+      "destination": "/b/wrench-warthog",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][oO][rR][eE][sS][tT](?: |\\+|%20|-)[sS][eE][tT][tT][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/forest-setter",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xda4d5bb6b0c8b9f4d9b8e9ac2e45ddced5603cfa567c2e33a34c73c2f8244b28$"
+        }
+      ],
+      "destination": "/b/forest-setter",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][aA][uU](?: |\\+|%20|-)[wW][hH][oO][oO][sS][hH]\\s*$"
+        }
+      ],
+      "destination": "/b/tau-whoosh",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xed81868063b3e929df4cfecc043af9ebd0b97c25c1316af51445e6aa51b47e58$"
+        }
+      ],
+      "destination": "/b/tau-whoosh",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][eE][cC][aA](?: |\\+|%20|-)[sS][tT][aA][cC][kK][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/deca-stacker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x76e50eedd70fb8855464584c7d034614f9376167490227fdf4a097c80c98e404$"
+        }
+      ],
+      "destination": "/b/deca-stacker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][aA][iI][nN][bB][oO][wW](?: |\\+|%20|-)[pP][oO][nN][tT][oO][oO][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/rainbow-pontoon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xebffba4ce3ea1acec850bfa4910ac4b7ac902eecec794fa745096aaa42daea3f$"
+        }
+      ],
+      "destination": "/b/rainbow-pontoon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][tT][eE][eE][lL](?: |\\+|%20|-)[jJ][eE][tT][tT][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/steel-jetto",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x59f281f97cdb93b6bd9cd684132a3b6e5fc1c24a7810279f16f04f78be2fc976$"
+        }
+      ],
+      "destination": "/b/steel-jetto",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][aA][pP][pP][lL][eE][dD](?: |\\+|%20|-)[sS][pP][uU][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/dappled-spur",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa55ef16c2af1fdd94c3165852cba63ce04b174be6dd90d82f2ee7cd9ebce7ed6$"
+        }
+      ],
+      "destination": "/b/dappled-spur",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][yY][tT][hH][iI][cC](?: |\\+|%20|-)[tT][rR][oO][lL][lL][eE][yY]\\s*$"
+        }
+      ],
+      "destination": "/b/mythic-trolley",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x630295d1e983edab2ff720b9179c4ef5d7b175af212267ba31886ae5beb4b5ea$"
+        }
+      ],
+      "destination": "/b/mythic-trolley",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][pP][oO][tT][tT][eE][dD](?: |\\+|%20|-)[bB][lL][iI][mM][pP]\\s*$"
+        }
+      ],
+      "destination": "/b/spotted-blimp",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x4a2ac91e00145af032f3ac7b85a88d8546f7885f18f603b6776aae7d48561233$"
+        }
+      ],
+      "destination": "/b/spotted-blimp",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[pP][iI][sS][tT][oO][nN](?: |\\+|%20|-)[dD][eE][eE][jJ][aA][yY]\\s*$"
+        }
+      ],
+      "destination": "/b/piston-deejay",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc5d35b78b168ca8264a49b737c6a4d52da76b75593ecf943f76d644cde34fd13$"
+        }
+      ],
+      "destination": "/b/piston-deejay",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][eE][oO](?: |\\+|%20|-)[sS][hH][iI][bB][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/geo-shiba",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9a6afbd816b1f037d72e170c902025f3b5f0a3126a24fb0c5198d154b3ffcdfa$"
+        }
+      ],
+      "destination": "/b/geo-shiba",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][aA][rR][bB][oO][nN](?: |\\+|%20|-)[jJ][eE][sS][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/carbon-jest",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x43d3b9a1d2865d9975d2faf5ed7b3200fbbaddc93d12c775d1f825bf1c569a41$"
+        }
+      ],
+      "destination": "/b/carbon-jest",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][lL][oO][sS][sS][oO][mM](?: |\\+|%20|-)[sS][hH][aA][rR][kK]\\s*$"
+        }
+      ],
+      "destination": "/b/blossom-shark",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x45c6b8f112452898f1189642d30976e9e026d00cef2612479e852049f91553ea$"
+        }
+      ],
+      "destination": "/b/blossom-shark",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][iI][tT][rR][aA][tT][eE](?: |\\+|%20|-)[tT][rR][oO][lL][lL][eE][yY]\\s*$"
+        }
+      ],
+      "destination": "/b/bitrate-trolley",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9dcee31962355b661da633985157f3a40b8a7399496e7bd83d4d3fbca786bfeb$"
+        }
+      ],
+      "destination": "/b/bitrate-trolley",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][aA][rR][tT][aA][nN](?: |\\+|%20|-)[gG][aA][lL][aA][gG][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/tartan-galago",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc0a823361746e477b8655796074c687822612a1d686bdd339536463f55d3b970$"
+        }
+      ],
+      "destination": "/b/tartan-galago",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][oO][zZ][yY](?: |\\+|%20|-)[fF][rR][iI][gG][aA][tT][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/cozy-frigate",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xdb512175d0740c5ca01482f72738d62dba3ba3e905e05f558a878338d632903c$"
+        }
+      ],
+      "destination": "/b/cozy-frigate",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][hH][eE][eE][nN](?: |\\+|%20|-)[cC][oO][rR][nN][eE][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/sheen-cornet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa1e49cfb67f562a327ad83f35e63f1f68f08ae69c9a24a691144e7b39d758f96$"
+        }
+      ],
+      "destination": "/b/sheen-cornet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[wW][aA][nN][dD][eE][rR](?: |\\+|%20|-)[bB][uU][tT][tT][oO][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/wander-button",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x1233214b209e8bc97607e828bf758f7b46556d5a2d8bf5bead8b8543014f8282$"
+        }
+      ],
+      "destination": "/b/wander-button",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][hH][aA][sS][mM](?: |\\+|%20|-)[lL][iI][nN][gG][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/chasm-lingo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xfd31a777eaafa63eac130b0b9d2c3fb6c36533b61cbd9d39d35b81aabf9e303b$"
+        }
+      ],
+      "destination": "/b/chasm-lingo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[vV][oO][rR][tT][eE][xX](?: |\\+|%20|-)[mM][oO][pP][eE][dD]\\s*$"
+        }
+      ],
+      "destination": "/b/vortex-moped",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x0f143fcf99e71f28887b68041ed5d96ef86f618bc497455e8058ef3fc5b059e1$"
+        }
+      ],
+      "destination": "/b/vortex-moped",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[vV][aA][uU][lL][tT](?: |\\+|%20|-)[wW][eE][zZ][eE][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/vault-wezen",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x2d47c39d16d8f4f928c7801805de057cfcae6a35211cd95c090095dae8d744ac$"
+        }
+      ],
+      "destination": "/b/vault-wezen",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][uU][mM][mM][iI][tT](?: |\\+|%20|-)[cC][uU][rR][aA][tT][oO][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/summit-curator",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xab9d14983f7b2260a1eb204c24a5c5b03846faacc6eec9a9e925dd0d94cf38fa$"
+        }
+      ],
+      "destination": "/b/summit-curator",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[zZ][iI][nN][gG][yY](?: |\\+|%20|-)[tT][aA][rR][sS][iI][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/zingy-tarsier",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd0df9da7246b7ec0991055a2fd7fac0fc28f376d3a809e70ceb39f539a98d7b4$"
+        }
+      ],
+      "destination": "/b/zingy-tarsier",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[jJ][eE][tT][sS][eE][tT](?: |\\+|%20|-)[bB][oO][tT][kK][iI][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/jetset-botkin",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9082a29e92b56fe9b1707eeaa040282449fbd7c60a8f673f69c00784559ce076$"
+        }
+      ],
+      "destination": "/b/jetset-botkin",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][yY][pP][hH][oO][oO][nN](?: |\\+|%20|-)[bB][oO][bB][sS][lL][eE][dD]\\s*$"
+        }
+      ],
+      "destination": "/b/typhoon-bobsled",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xb7783be09709129429d51002812313cb8a91ca8c6fd9cb1bf72ad86783836841$"
+        }
+      ],
+      "destination": "/b/typhoon-bobsled",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][rR][eE][iI][gG][hH][tT](?: |\\+|%20|-)[jJ][iI][nN][xX][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/freight-jinxo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x588975b71c98179f064981c497196fd57b76b62c37a868d420a1ed1894704474$"
+        }
+      ],
+      "destination": "/b/freight-jinxo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[xX][eE][nN][oO][nN](?: |\\+|%20|-)[qQ][uU][iI][rR][kK]\\s*$"
+        }
+      ],
+      "destination": "/b/xenon-quirk",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xce469dc18e031533a14714cc6a771dcf7259ca2adba35e1667ac870a02fa64c3$"
+        }
+      ],
+      "destination": "/b/xenon-quirk",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][sS][pP][hH][aA][lL][tT](?: |\\+|%20|-)[nN][oO][uU][gG][aA][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/asphalt-nougat",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xb50e0886457dc365a72d22eb866d4d0ad70d0023903eddd239eb77dd8f2846cf$"
+        }
+      ],
+      "destination": "/b/asphalt-nougat",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[iI][sS][lL][eE](?: |\\+|%20|-)[eE][nN][cC][oO][rR][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/isle-encore",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xff748e63bc2c94e0131d0b7aca2acbc077cda74ccb72ba0d9a1af9e3c1fb5e13$"
+        }
+      ],
+      "destination": "/b/isle-encore",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[wW][oO][oO][dD][cC][uU][tT](?: |\\+|%20|-)[bB][aA][dD][gG][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/woodcut-badger",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x6599b6ff3e19cc73cd119339899377bfb30f8d6677a7c2a657da5d35c6011b5d$"
+        }
+      ],
+      "destination": "/b/woodcut-badger",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[eE][xX][aA](?: |\\+|%20|-)[sS][kK][iI][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/exa-skibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x93d3993230f1b57376943489cf61b7c70e3af4ab0319ad2467b5ff9c67ca4660$"
+        }
+      ],
+      "destination": "/b/exa-skibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[lL][aA][vV][aA](?: |\\+|%20|-)[gG][oO][aA][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/lava-goat",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x0f50601f922889038bc0e2199cde3bb34b63e64284365c9378b151f63671017b$"
+        }
+      ],
+      "destination": "/b/lava-goat",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[qQ][uU][aA][rR][rR][yY](?: |\\+|%20|-)[bB][uU][mM][pP][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/quarry-bumper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x45c5705705f90f6e9b85780aca44e4e793bd5cca2d49a1a75af99fe32c84b78f$"
+        }
+      ],
+      "destination": "/b/quarry-bumper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[pP][lL][aA][nN][eE][tT](?: |\\+|%20|-)[dD][aA][nN][cC][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/planet-dancer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x1e07de0c6e7906637fc0098ce7d6e528d406d12fc907fcd477b17a068cd3bfe5$"
+        }
+      ],
+      "destination": "/b/planet-dancer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[nN][iI][fF][tT][yY](?: |\\+|%20|-)[mM][aA][sS][tT][iI][fF][fF]\\s*$"
+        }
+      ],
+      "destination": "/b/nifty-mastiff",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x511e1ee7c9fc9dda4a6eab4787a0925f3827592754e2c2a0c74ce47354db308e$"
+        }
+      ],
+      "destination": "/b/nifty-mastiff",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][hH][iI][mM][mM][eE][rR](?: |\\+|%20|-)[sS][tT][eE][aA][mM][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/shimmer-steamer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xe54b996f01bc79e246b36249426b1eb79a243ca97077c7e87d3394b0c28898fa$"
+        }
+      ],
+      "destination": "/b/shimmer-steamer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[oO][fF][fF][sS][eE][tT](?: |\\+|%20|-)[jJ][iI][nN][kK][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/offset-jinko",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x13ca4c289aeee1890fe2f4d12bbe7e09ba46acd51c1a87d2502dffa46132372b$"
+        }
+      ],
+      "destination": "/b/offset-jinko",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][oO][aA][rR](?: |\\+|%20|-)[bB][iI][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/soar-bizzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x0f0628c8b146f50a22d2c94b89b43ddbd9bcdcec21b07f1481097564d50a68be$"
+        }
+      ],
+      "destination": "/b/soar-bizzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][aA][gG][mM][aA](?: |\\+|%20|-)[tT][oO][aA][dD]\\s*$"
+        }
+      ],
+      "destination": "/b/magma-toad",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x628fd0bcab4890823e40de8892c97652eb4790c65a0b159fe530f9ff89734b07$"
+        }
+      ],
+      "destination": "/b/magma-toad",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][oO][oO][nN][lL][iI][tT](?: |\\+|%20|-)[vV][oO][sS][tT][oO][kK]\\s*$"
+        }
+      ],
+      "destination": "/b/moonlit-vostok",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xe86d469a2e783841b30089f3d04953ce78d4dfd2f5ffd05b029985921016ad57$"
+        }
+      ],
+      "destination": "/b/moonlit-vostok",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][yY][pP][hH][oO][oO][nN](?: |\\+|%20|-)[eE][mM][cC][eE][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/typhoon-emcee",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xed809aa5625831f1686a276ba84b046c01d09a576b9c9aad037350bf3bca48d3$"
+        }
+      ],
+      "destination": "/b/typhoon-emcee",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][lL][uU][tT][eE][dD](?: |\\+|%20|-)[cC][oO][iI][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/fluted-coin",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x26101b1d05a901f233885b4029f7f387cfef539ed44ca86dbe8df3cedc7b271f$"
+        }
+      ],
+      "destination": "/b/fluted-coin",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][cC][aA][lL][aA][rR](?: |\\+|%20|-)[cC][oO][gG][lL][iI][nN][gG]\\s*$"
+        }
+      ],
+      "destination": "/b/scalar-cogling",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd4391b186e7744b1b50d1156e7b41c8ee3283a0cd340e8365a483a23a0b8d565$"
+        }
+      ],
+      "destination": "/b/scalar-cogling",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][iI][lL][kK][yY](?: |\\+|%20|-)[dD][iI][pP][pP][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/silky-dipper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5a4ff18839fb4994b20fb53894bf54e0e289d8ca025f1fceced8dd3945e230a2$"
+        }
+      ],
+      "destination": "/b/silky-dipper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][uU][gG][gG][eE][dD](?: |\\+|%20|-)[jJ][oO][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/rugged-jox",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc5e425e05882d899c9b02d3632e9e3f1eef862efeefc89887b6c6c8f1a4e73c3$"
+        }
+      ],
+      "destination": "/b/rugged-jox",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][eE][rR][oO](?: |\\+|%20|-)[eE][aA][gG][lL][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/aero-eagle",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x881cce54eeb7029a9cb5bd2f76764e246bcc80e67aa3bce9bf7a107c0b354047$"
+        }
+      ],
+      "destination": "/b/aero-eagle",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][uU][sS][kK](?: |\\+|%20|-)[wW][oO][nN][tT][oO][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/dusk-wonton",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc34a9d66641a329f1f958886f3a760ec75696749b1939ce4b62e997e8db8bbce$"
+        }
+      ],
+      "destination": "/b/dusk-wonton",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][sS][cC][eE][nN][tT](?: |\\+|%20|-)[tT][iI][mM][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/ascent-timer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xb2a248f42b64b2741b87f2fb08e7df746ca35ee0b7c0ad09507dfc6306356c5b$"
+        }
+      ],
+      "destination": "/b/ascent-timer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[eE][tT][cC][hH][iI][nN][gG](?: |\\+|%20|-)[dD][uU][gG][oO][nN][gG]\\s*$"
+        }
+      ],
+      "destination": "/b/etching-dugong",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x714955e30d1332dcbc6a1acb1420636e2b0d33d1c5be50bc9f8ecb157c259792$"
+        }
+      ],
+      "destination": "/b/etching-dugong",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][aA][rR][tT][iI][aA][nN](?: |\\+|%20|-)[pP][oO][bB][bB][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/martian-pobbit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x89b2ad5337c037e92d8bbbbc20850cab15227f3d8e230ea50c5e684398cf7645$"
+        }
+      ],
+      "destination": "/b/martian-pobbit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][pP][aA][rR][kK][lL][eE](?: |\\+|%20|-)[pP][aA][wW][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/sparkle-pawn",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xf96acedc0193fda825b9fa0ac014496e31ea8ab3eaae9954d54b79523a8bf766$"
+        }
+      ],
+      "destination": "/b/sparkle-pawn",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][kK][yY][wW][aA][rR][dD](?: |\\+|%20|-)[wW][oO][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/skyward-wobbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x052040a45e1d85406603787175a88c67eece9270228cd666450458b6cfefc2a6$"
+        }
+      ],
+      "destination": "/b/skyward-wobbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][uU][nN][nN][yY](?: |\\+|%20|-)[zZ][aA][pP]\\s*$"
+        }
+      ],
+      "destination": "/b/sunny-zap",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xddcf51ebb5214faca5c8444795898f14c3cabba5cf69fec0537e6bbf97503a0f$"
+        }
+      ],
+      "destination": "/b/sunny-zap",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][aA][tT][hH][oO][mM](?: |\\+|%20|-)[dD][iI][vV][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/fathom-diver",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x972e5c09018312a857854381e00adb07893ac78594418e5c220e88c49fc224e0$"
+        }
+      ],
+      "destination": "/b/fathom-diver",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[lL][uU][cC][iI][dD](?: |\\+|%20|-)[zZ][iI][dD][gG][eE][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/lucid-zidget",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x17a40ffe0cd3c88aff011c261462fff0568c2001677c2e077f8a78c1842f94f5$"
+        }
+      ],
+      "destination": "/b/lucid-zidget",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][iI][dD][dD][yY](?: |\\+|%20|-)[oO][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/giddy-ozzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x4f6c60f7fbb3d14afa423912ba5c7f5b2bcc51c4d5eebe11f51a7f984b178867$"
+        }
+      ],
+      "destination": "/b/giddy-ozzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[lL][oO][dD][gG][eE](?: |\\+|%20|-)[kK][eE][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/lodge-kea",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x86b10bed3602e903a1e039dc6464e77fd972ae2e79ec87a51c41b10510409ec0$"
+        }
+      ],
+      "destination": "/b/lodge-kea",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][eE][lL][iI][xX](?: |\\+|%20|-)[qQ][uU][iI][bB]\\s*$"
+        }
+      ],
+      "destination": "/b/helix-quib",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x33e33cfbefe55d212906a94eee66c5260b2967c9679125eb4a1211d0ad8919fd$"
+        }
+      ],
+      "destination": "/b/helix-quib",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][lL][eE][eE][tT](?: |\\+|%20|-)[pP][uU][pP][pP][yY]\\s*$"
+        }
+      ],
+      "destination": "/b/sleet-puppy",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd7e26d132145d50d6add7fd26a6a1fc266374fdbf811d0ad76580dd02e7fcc05$"
+        }
+      ],
+      "destination": "/b/sleet-puppy",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][uU][dD][dD][eE][rR](?: |\\+|%20|-)[nN][iI][bB][bB][lL][eE][sS]\\s*$"
+        }
+      ],
+      "destination": "/b/rudder-nibbles",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x83d27149307e7bf0e1c1f9e141f7100968940243f6d821c02bc6f5abf55825b5$"
+        }
+      ],
+      "destination": "/b/rudder-nibbles",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][eE][fF][tT](?: |\\+|%20|-)[hH][oO][pP][pP][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/deft-hopper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x2665951e8c9da5f4ee41c19dd0508ac1c8d3149811caa1843dd565253e46813a$"
+        }
+      ],
+      "destination": "/b/deft-hopper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][oO][wW][eE][rR](?: |\\+|%20|-)[hH][eE][rR][aA][lL][dD]\\s*$"
+        }
+      ],
+      "destination": "/b/tower-herald",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x8bc2c21ef4b191066958bc13ea37438f49ea24017fcacd24abfad5b00d4ebeeb$"
+        }
+      ],
+      "destination": "/b/tower-herald",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][cC][rR][aA][tT][cC][hH](?: |\\+|%20|-)[oO][oO][mM][pP][hH]\\s*$"
+        }
+      ],
+      "destination": "/b/scratch-oomph",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x3d14ab99536d2ada1a06b02ce6a38976601be29aca0fa586c61772ad18d707b2$"
+        }
+      ],
+      "destination": "/b/scratch-oomph",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][lL][iI][tT][hH][eE](?: |\\+|%20|-)[jJ][eE][rR][bB][oO][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/blithe-jerboa",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x6fee46f67c95758b6a3a7b222bd339683895539e33cf65bb6f54b4e2750f7dc7$"
+        }
+      ],
+      "destination": "/b/blithe-jerboa",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][eE][nN][sS][oO][rR](?: |\\+|%20|-)[cC][oO][uU][pP][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/sensor-coupe",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x0f4bdd7859277ad93a494da5d90c78b363beda45b1fa8ed4ad7d7d353c57fb23$"
+        }
+      ],
+      "destination": "/b/sensor-coupe",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[vV][aA][lL][lL][eE][yY](?: |\\+|%20|-)[bB][lL][iI][pP][pP][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/valley-blippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x4ceced8be65bcd1750ca0b2c01301a44330bd20e792060ab2b61d30b8fe1bd16$"
+        }
+      ],
+      "destination": "/b/valley-blippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][lL][lL][eE][yY](?: |\\+|%20|-)[dD][oO][rR][aA][dD][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/alley-dorado",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x4e46ccedc2d43fccc96e5a65eab07839a3aaaad4ab0f8664a338f1975037a888$"
+        }
+      ],
+      "destination": "/b/alley-dorado",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][rR][iI][pP][lL][eE](?: |\\+|%20|-)[cC][oO][uU][pP][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/triple-coupe",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd12cca9c65dfff6a3676f2afa9232da20354cdd594b2b1e8eb6c4f82b178e80a$"
+        }
+      ],
+      "destination": "/b/triple-coupe",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][aA][rR][eE](?: |\\+|%20|-)[mM][aA][nN][tT][iI][sS]\\s*$"
+        }
+      ],
+      "destination": "/b/rare-mantis",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9bbf2392746ba5c852b699b9557b215a694cd9b277a2cb158f427493718b3c44$"
+        }
+      ],
+      "destination": "/b/rare-mantis",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[pP][oO][lL][yY](?: |\\+|%20|-)[tT][oO][gG][gG][lL][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/poly-toggle",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xf0c569860f2381ed706f60db614cd3a3c8b736e4f40fa8c65720945f352ae175$"
+        }
+      ],
+      "destination": "/b/poly-toggle",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][oO][sS][sS][iI][lL](?: |\\+|%20|-)[zZ][eE][aA][lL]\\s*$"
+        }
+      ],
+      "destination": "/b/fossil-zeal",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x8eed348be0cbd3dd34419634460a546255690631e78b9f8e7d5b183c28bfa8a6$"
+        }
+      ],
+      "destination": "/b/fossil-zeal",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][oO][zZ][yY](?: |\\+|%20|-)[zZ][oO][kK][kK][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/cozy-zokko",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x6a637f2575f43f618932c76799ae26df99d405f1aa776ac966942089299818ed$"
+        }
+      ],
+      "destination": "/b/cozy-zokko",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][hH][rR][eE][aA][dD](?: |\\+|%20|-)[gG][nN][oO][mM][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/thread-gnome",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xcc0cc9ec43347ab12dc672f99578e29bda3dbc118e5c1526ea2e600ea6d6108f$"
+        }
+      ],
+      "destination": "/b/thread-gnome",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][tT][aA][rR][kK](?: |\\+|%20|-)[zZ][eE][tT][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/stark-zeto",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x6d1f48915379f21442d24a5d6ce1be76c2ac7ee4623600111a13f7e4e25efd2f$"
+        }
+      ],
+      "destination": "/b/stark-zeto",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][oO][uU][sS][lL][eE][dD](?: |\\+|%20|-)[gG][aA][lL][aA][gG][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/tousled-galago",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xcc081c18a2404b8aa6ea73395c2b5316595bdd3f0d98e192ccdad88706b14cc1$"
+        }
+      ],
+      "destination": "/b/tousled-galago",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][pP][oO][rR][eE](?: |\\+|%20|-)[sS][cC][rR][eE][eE][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/spore-screen",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x4350f7efa5199acdc95756ebb2ae4789704f0d13546a7afa0071078fd981f27e$"
+        }
+      ],
+      "destination": "/b/spore-screen",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][pP][iI][kK][yY](?: |\\+|%20|-)[zZ][iI][dD][lL][eE][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/spiky-zidlet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x46601091e630d2bdd726ac9fd3fd2e491963c3889326af0e2481fc1340440f72$"
+        }
+      ],
+      "destination": "/b/spiky-zidlet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][hH][aA][sS][mM](?: |\\+|%20|-)[uU][mM][pP][iI][rR][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/chasm-umpire",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x13a8488b3e2e86b23376af9dd416de89412b21637cda8dc5fb4108962e72f2e9$"
+        }
+      ],
+      "destination": "/b/chasm-umpire",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][aA][mM][bB][aA](?: |\\+|%20|-)[sS][kK][iI][pP][pP][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/samba-skipper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x7089b08121aaed5e13ca8dbb41f55b855dae5462c4ae1ca8083dee5bd93d80df$"
+        }
+      ],
+      "destination": "/b/samba-skipper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[qQ][uU][eE][uU][eE](?: |\\+|%20|-)[gG][oO][aA][lL][iI][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/queue-goalie",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x09feb4d42978b4a357864b7689c4c67b7536dc464adca7beb435605f3106c683$"
+        }
+      ],
+      "destination": "/b/queue-goalie",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][aA][cC][hH][eE][dD](?: |\\+|%20|-)[zZ][iI][dD][dD][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/cached-ziddo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xdebfa00e9779ab59beb71468a4cb8973920c6e4459ad5d349b4fbdd47eb47342$"
+        }
+      ],
+      "destination": "/b/cached-ziddo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][uU][nN][gG][iI](?: |\\+|%20|-)[hH][aA][rR][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/fungi-hare",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x67c335737272271a89010431143c1ce3e8a5b59121b3ce3229a8551fcc7e29da$"
+        }
+      ],
+      "destination": "/b/fungi-hare",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][lL][iI][nN][tT](?: |\\+|%20|-)[gG][lL][oO][rR][pP]\\s*$"
+        }
+      ],
+      "destination": "/b/glint-glorp",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x70d12eead1f78ee9d0ec10c14ac887bf551f497588e4ca00be0be3000cc2a2ad$"
+        }
+      ],
+      "destination": "/b/glint-glorp",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][eE][sS][iI][nN](?: |\\+|%20|-)[sS][oO][fF][tT][iI][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/resin-softie",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xb126b650cf6c8cf5e111810f11085250d00e3f81476b9010571c585e592a85e9$"
+        }
+      ],
+      "destination": "/b/resin-softie",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][aA][mM][bB][oO][oO](?: |\\+|%20|-)[nN][eE][rR][dD]\\s*$"
+        }
+      ],
+      "destination": "/b/bamboo-nerd",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x712edff10367016243d701e16f59915d29d35d0d58a52271eb973610998933ab$"
+        }
+      ],
+      "destination": "/b/bamboo-nerd",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[lL][uU][cC][kK][yY](?: |\\+|%20|-)[jJ][iI][nN][xX][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/lucky-jinxo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd962b8384a45a99a251aa13be65f78760d8a2ecf6763e505668e8c92f896c644$"
+        }
+      ],
+      "destination": "/b/lucky-jinxo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][aA][vV][iI][nN][eE](?: |\\+|%20|-)[nN][iI][xX][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/ravine-nixo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x8bc926dc4e0a009f22a1c09b3f20df8d619bb871523e3c4d3c4097a19e6e66d7$"
+        }
+      ],
+      "destination": "/b/ravine-nixo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][yY][pP][hH][oO][oO][nN](?: |\\+|%20|-)[zZ][uU][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/typhoon-zuzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xf28b75e37187518660310f874ffdfc924317f3e9d93edd5cb450493668d49899$"
+        }
+      ],
+      "destination": "/b/typhoon-zuzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][iI][nN][yY](?: |\\+|%20|-)[cC][oO][dD][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/tiny-coder",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa3d6db1678c351085264844947f802b54b1706dc1e95648df08ef4940406fdbf$"
+        }
+      ],
+      "destination": "/b/tiny-coder",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[uU][lL][tT][rR][aA](?: |\\+|%20|-)[cC][aA][nN][oO][pP][uU][sS]\\s*$"
+        }
+      ],
+      "destination": "/b/ultra-canopus",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x866288622ce5cf0da0d487076fb46dc0b3c3e3b490b46cfcc5337481c98565b8$"
+        }
+      ],
+      "destination": "/b/ultra-canopus",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][iI][tT][hH][eE][rR](?: |\\+|%20|-)[eE][nN][iI][fF]\\s*$"
+        }
+      ],
+      "destination": "/b/dither-enif",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xb9c8f3689246b34435ecf73214642ccd874393eb4dc12458a55679c716149d29$"
+        }
+      ],
+      "destination": "/b/dither-enif",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][oO][rR][sS][eE](?: |\\+|%20|-)[zZ][iI][pP][pP][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/morse-zipper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9888e8366b84bd29839d70d0de669a595f43e81e965ecc1d2bda2535bf01c668$"
+        }
+      ],
+      "destination": "/b/morse-zipper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][oO][aA][rR](?: |\\+|%20|-)[pP][eE][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/soar-pex",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x6e5570426b79748215f34d697dd36edd4f14be1a86962a36465daa1b5308f121$"
+        }
+      ],
+      "destination": "/b/soar-pex",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][iI][sS][tT](?: |\\+|%20|-)[rR][iI][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/mist-ribbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xee01f3463f6131166d56c63268ff30ead1286a55695690eb696bfac854286c42$"
+        }
+      ],
+      "destination": "/b/mist-ribbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][oO][lL][dD](?: |\\+|%20|-)[vV][oO][lL][tT][iI][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/bold-voltix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x8f9ccadf8acf367ae432793342b5bac9011387b0ac8aa657f442e0f3958ff139$"
+        }
+      ],
+      "destination": "/b/bold-voltix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][oO][nN][nN][yY](?: |\\+|%20|-)[gG][oO][nN][dD][oO][lL][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/bonny-gondola",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x7c29b7df6040ce0fda392adff512d38051db395771f3069b0adee51a38859a39$"
+        }
+      ],
+      "destination": "/b/bonny-gondola",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][jJ][oO][rR][dD](?: |\\+|%20|-)[fF][lL][oO][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/fjord-flobbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5b09805af495d2e8a8d972d0073a9645c5e62a47e75ed66832aee9cf521c4154$"
+        }
+      ],
+      "destination": "/b/fjord-flobbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][nN][aA][rR][lL][yY](?: |\\+|%20|-)[cC][aA][tT][bB][iI][rR][dD]\\s*$"
+        }
+      ],
+      "destination": "/b/gnarly-catbird",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x68766ef90e40a55416dc77e042149645af2a18b045a15173d528598196de488f$"
+        }
+      ],
+      "destination": "/b/gnarly-catbird",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][hH][aA][rR][dD](?: |\\+|%20|-)[gG][uU][mM][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/shard-gumbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xf8913fe212bd91d350668fdeff6f74eaeaf1cd903d346d112581a59648cd84ad$"
+        }
+      ],
+      "destination": "/b/shard-gumbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][oO][dD][eE][rR][nN](?: |\\+|%20|-)[tT][iI][bB][bB][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/modern-tibbit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc88cb3d5dd90241704eab50ff6f495b2d46d5ffa5eb9b88e37b050adedeaa1bb$"
+        }
+      ],
+      "destination": "/b/modern-tibbit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[lL][eE][pP][tT][oO][nN](?: |\\+|%20|-)[bB][oO][iI][nN][gG]\\s*$"
+        }
+      ],
+      "destination": "/b/lepton-boing",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x7966ac7d64b24e154d0d4bc71d5f7dfa122a1388081665490365bf8a943588bb$"
+        }
+      ],
+      "destination": "/b/lepton-boing",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][aA][tT][tT][eE](?: |\\+|%20|-)[qQ][uU][iI][bB]\\s*$"
+        }
+      ],
+      "destination": "/b/matte-quib",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x220fb6847b0583db612351b22ccfa927a8464bee12cbdcaa9089c1aac6db4cb8$"
+        }
+      ],
+      "destination": "/b/matte-quib",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][pP][aA][rR][kK][lL][yY](?: |\\+|%20|-)[tT][uU][rR][tT][lL][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/sparkly-turtle",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5dd662df5e23b26359f2d27e3e3b695f5b3a453e4e0458a72e7a12aaa33d9909$"
+        }
+      ],
+      "destination": "/b/sparkly-turtle",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][uU][mM][bB][aA](?: |\\+|%20|-)[rR][oO][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/rumba-robo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x3df765e2c05c18bf563519074ec08e58649cc0d08db69a8d01d907aa37016edb$"
+        }
+      ],
+      "destination": "/b/rumba-robo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[kK][iI][tT][sS][cC][hH](?: |\\+|%20|-)[mM][iI][mM][oO][sS][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/kitsch-mimosa",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd370ee50d248feac9a489ff9ea198896735c55e07cecc6d960b96310505d98f7$"
+        }
+      ],
+      "destination": "/b/kitsch-mimosa",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][rR][iI][nN][eE](?: |\\+|%20|-)[sS][pP][iI][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/brine-spibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc9f61192accd615318614a6c03fd8ff48a15534e1dbad7a1b69e5900df59e8e2$"
+        }
+      ],
+      "destination": "/b/brine-spibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[jJ][iI][nN][gG][lL][yY](?: |\\+|%20|-)[qQ][uU][iI][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/jingly-quibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x42655951be2dcd8db428690a6ebf22c29d20dded6ac8c145dc519d537dbdae5c$"
+        }
+      ],
+      "destination": "/b/jingly-quibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][uU][bB][wW][iI][sS][eE](?: |\\+|%20|-)[oO][hH][mM]\\s*$"
+        }
+      ],
+      "destination": "/b/dubwise-ohm",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x4292ffb5ef53cca14f38cf8fd3d5c8cb0b371f8c1895a5932b9b24aedec9e20b$"
+        }
+      ],
+      "destination": "/b/dubwise-ohm",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][eE][mM][iI][xX](?: |\\+|%20|-)[gG][uU][pP][pP][yY]\\s*$"
+        }
+      ],
+      "destination": "/b/remix-guppy",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x8e44e95a09b99348d4fd3543dce3017b42d5214ad847d90537d205619d792fe0$"
+        }
+      ],
+      "destination": "/b/remix-guppy",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[vV][iI][nN][tT][aA][gG][eE](?: |\\+|%20|-)[cC][hH][iI][mM][eE][rR][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/vintage-chimera",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xbe25f5ca796d38bc502c96d4084a3840c3a24900f7a26c4512db4cdf033a5a29$"
+        }
+      ],
+      "destination": "/b/vintage-chimera",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][lL][aA][cC][iI][aA][lL](?: |\\+|%20|-)[bB][iI][pP][pP][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/glacial-bippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc7c5d42e3f75992c6ce79e307835ab62038881cc188a9a8b6e9831ccae0f934e$"
+        }
+      ],
+      "destination": "/b/glacial-bippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][eE][gG][eE][xX](?: |\\+|%20|-)[sS][qQ][uU][iI][dD]\\s*$"
+        }
+      ],
+      "destination": "/b/regex-squid",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5c7921ae1f54b2d2407f0aed5731711b38bb07a624c5bdd252ceaf60ab34bd8f$"
+        }
+      ],
+      "destination": "/b/regex-squid",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][oO][oO][sS][tT](?: |\\+|%20|-)[bB][eE][aA][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/boost-bear",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x1291c80d13abfce40110ff56bddea46bd2051797b75baff4abcec9ef745c27b9$"
+        }
+      ],
+      "destination": "/b/boost-bear",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[pP][lL][aA][cC][iI][dD](?: |\\+|%20|-)[mM][aA][rR][kK][aA][bB]\\s*$"
+        }
+      ],
+      "destination": "/b/placid-markab",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x8407e55e3f7f1589f156764143a94bae173650963223312dc7a681c828d90421$"
+        }
+      ],
+      "destination": "/b/placid-markab",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][eE][vV][eE][lL](?: |\\+|%20|-)[jJ][eE][tT][tT][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/bevel-jetter",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xb8306dabed3bcaea5fb39289fa8f7ee3b589a56be2bc48128f5eccaf5c61501d$"
+        }
+      ],
+      "destination": "/b/bevel-jetter",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][lL][uU][sS][tT][eE][rR](?: |\\+|%20|-)[rR][uU][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/bluster-rubo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc6eea71295b9890657bcbd5528619a64bb832423dc6291d61be7c1b318240633$"
+        }
+      ],
+      "destination": "/b/bluster-rubo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[zZ][eE][aA][lL][oO][uU][sS](?: |\\+|%20|-)[qQ][uU][iI][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/zealous-quibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x1357ea9a19967fb5df8bad6bde74f0eb1f753addca0deb8f809fb07fe24009c4$"
+        }
+      ],
+      "destination": "/b/zealous-quibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][oO][mM][fF][yY](?: |\\+|%20|-)[lL][uU][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/comfy-lux",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa04389295e8865d8bad835337f0e5415f618ad0e9d1da0590f5a1b65d3c6faab$"
+        }
+      ],
+      "destination": "/b/comfy-lux",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[nN][oO][bB][lL][eE](?: |\\+|%20|-)[yY][iI][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/noble-yibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xaa6c8beda17f05cee7a1208aac99390cb1b50844084246f67b3c39eeccd42b9a$"
+        }
+      ],
+      "destination": "/b/noble-yibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][aA][zZ][eE](?: |\\+|%20|-)[dD][uU][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/maze-dubbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xfbe276234987b7fc88f5d1f9ad4e6ca770809d545a25199a240809478f42e3e7$"
+        }
+      ],
+      "destination": "/b/maze-dubbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][gG][aA][tT][eE](?: |\\+|%20|-)[pP][lL][uU][nN][kK]\\s*$"
+        }
+      ],
+      "destination": "/b/agate-plunk",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x4aadda454137a5ba022244375eb6c06bfa0ebbbe64c0089a5ed17b8f2fd9547a$"
+        }
+      ],
+      "destination": "/b/agate-plunk",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][iI][fF][iI](?: |\\+|%20|-)[cC][lL][uU][tT][cC][hH]\\s*$"
+        }
+      ],
+      "destination": "/b/hifi-clutch",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd91bbd6b69bddad5c6c4f32d9b5f0cdc6840f4e325195fa4b5a81506f810b748$"
+        }
+      ],
+      "destination": "/b/hifi-clutch",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][lL][aA][pP][pP][yY](?: |\\+|%20|-)[mM][oO][uU][sS][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/flappy-mouse",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc85c52948e3747af3fae1685ed467aba0c75908524c0cfe3b18f85bb1542ae7a$"
+        }
+      ],
+      "destination": "/b/flappy-mouse",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][rR][oO][tT][tT][oO](?: |\\+|%20|-)[gG][aA][nN][nN][eE][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/grotto-gannet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xbcbda17d8f203fb7a4077722efa6ff87919c92709568c6b3ead567dbdea4e24a$"
+        }
+      ],
+      "destination": "/b/grotto-gannet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][hH][eE][tT][aA](?: |\\+|%20|-)[mM][eE][eE][rR][kK][aA][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/theta-meerkat",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x1eac6fb2b3dd17ce8dd8af6383efc22483581a45bb8e0cf4f4fda2342d659a33$"
+        }
+      ],
+      "destination": "/b/theta-meerkat",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][uU][lL][tT][iI](?: |\\+|%20|-)[cC][aA][lL][fF]\\s*$"
+        }
+      ],
+      "destination": "/b/multi-calf",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x6a93fd14b05fc5818396f780abc7b532d2d2695360a06426291455c6c3e48073$"
+        }
+      ],
+      "destination": "/b/multi-calf",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][rR][eE][eE][zZ][eE](?: |\\+|%20|-)[kK][uU][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/breeze-kuzzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xe415a96defe2c82013e23bcc2e108139ea7923c53034f07970e9cb5d0c495c4d$"
+        }
+      ],
+      "destination": "/b/breeze-kuzzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[zZ][eE][tT][tT][aA](?: |\\+|%20|-)[dD][iI][nN][gG]\\s*$"
+        }
+      ],
+      "destination": "/b/zetta-ding",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x6d3eaab06143e484000f529be751dce5571fcfdad0360055300717b9cae4a3df$"
+        }
+      ],
+      "destination": "/b/zetta-ding",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][rR][oO][oO][vV][eE][dD](?: |\\+|%20|-)[mM][oO][bB][bB][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/grooved-mobbit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x3f583fe3eec81ae60d9f594e2725ae6138daa386dbf0b15d29eb8d06c196b8cd$"
+        }
+      ],
+      "destination": "/b/grooved-mobbit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[pP][eE][aA][kK](?: |\\+|%20|-)[wW][uU][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/peak-wuzzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x7fe176b891026d52405d47a841938f0637f5e4c377ad26e6f5ccaa5bb1a93af6$"
+        }
+      ],
+      "destination": "/b/peak-wuzzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[pP][lL][uU][sS][hH](?: |\\+|%20|-)[pP][eE][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/plush-pezzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x01ad2beb2048e338f0e6a1d7fa488cd7923be4c897ece6b453f017aaa3465699$"
+        }
+      ],
+      "destination": "/b/plush-pezzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][oO][pP][pP][yY](?: |\\+|%20|-)[bB][iI][pP]\\s*$"
+        }
+      ],
+      "destination": "/b/hoppy-bip",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x67010869eabfd5e4f5ad132aae2981d541aadb7e7caa9d4c7c1cfad6d3bc80c3$"
+        }
+      ],
+      "destination": "/b/hoppy-bip",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][gG][iI][lL][eE](?: |\\+|%20|-)[tT][aA][dD][pP][oO][lL][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/agile-tadpole",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9d1f60d368fad68242fadceffb8fde7b9f19ba70bfef2c62afaec7e31e0beae4$"
+        }
+      ],
+      "destination": "/b/agile-tadpole",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][uU][sS][kK](?: |\\+|%20|-)[cC][oO][uU][nN][tT][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/dusk-counter",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xeaf8d014132f16fd933c460cfc5ab386c2f41605e46118e841e4528d4ee691c2$"
+        }
+      ],
+      "destination": "/b/dusk-counter",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[iI][nN][dD][iI][eE](?: |\\+|%20|-)[gG][eE][lL][aA][tT][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/indie-gelato",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa61ff98f7200368fdbe8d76b301055e22deb1140bdca2768e421372218dcc7e5$"
+        }
+      ],
+      "destination": "/b/indie-gelato",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][pP][rR][iI][nN][gG][yY](?: |\\+|%20|-)[wW][iI][nN][gG][mM][aA][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/springy-wingman",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xe7b667c6bbdd315594c85dfe1c24da33c529ef6280db647422f84cdbf20e5b1e$"
+        }
+      ],
+      "destination": "/b/springy-wingman",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][uU][bB][aA](?: |\\+|%20|-)[rR][oO][aA][mM][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/tuba-roamer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x062773024ef497b190c4dc5fc31e603871a492dcbb97671854a986c03426575a$"
+        }
+      ],
+      "destination": "/b/tuba-roamer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[hH][iI][pP](?: |\\+|%20|-)[bB][iI][tT][lL][eE][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/hip-bitlet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x43871b39cc87a99872eaa788f0e63dba7e27d96650c4332de1917494f17b6a6d$"
+        }
+      ],
+      "destination": "/b/hip-bitlet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][eE][aA][mM][iI][nN][gG](?: |\\+|%20|-)[gG][aA][lL][lL][eE][oO][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/beaming-galleon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x75ed8213d66cfd71b56fb4938b4492c50c745cf31e7271471fd2fac28c8d050a$"
+        }
+      ],
+      "destination": "/b/beaming-galleon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[iI][mM][pP][iI][sS][hH](?: |\\+|%20|-)[nN][uU][bB][iI][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/impish-nubix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9cd1d68de01e31fed4a0e70b14a10d184fcaf897d0b2590448256aa274466553$"
+        }
+      ],
+      "destination": "/b/impish-nubix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][eE][rR][gG][eE](?: |\\+|%20|-)[eE][mM][uU]\\s*$"
+        }
+      ],
+      "destination": "/b/merge-emu",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x202bfdd525d10cc438aa9e504224ca806294fba8d99243910a424e0b319ffe46$"
+        }
+      ],
+      "destination": "/b/merge-emu",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][rR][oO][pP][iI][cC](?: |\\+|%20|-)[mM][iI][xX][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/tropic-mixer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x2f0164c51d7a0013ccc3f83d33bc8cf8d4f326f16156ac365d99111d5aebbf38$"
+        }
+      ],
+      "destination": "/b/tropic-mixer",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][oO][gG](?: |\\+|%20|-)[pP][lL][iI][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/fog-plibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x2c5f36236841bcab44b418d40ccbfcad9cfa7379fe1bf80943968ccc8941971d$"
+        }
+      ],
+      "destination": "/b/fog-plibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][uU][zZ][zZ][yY](?: |\\+|%20|-)[mM][aA][nN][tT][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/buzzy-manta",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xd5bbced58cb4e0c8a593ac498e6c762a3cbe3acf64a031d5e6b9c4bd2fe87bb4$"
+        }
+      ],
+      "destination": "/b/buzzy-manta",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][pP][iI][nN][nN][yY](?: |\\+|%20|-)[gG][oO][aA][lL][iI][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/spinny-goalie",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x80228eee800db9294f30728eddd3403a12e742c6ad352817ac3c8b3f39ca58b0$"
+        }
+      ],
+      "destination": "/b/spinny-goalie",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][oO][tT][tT][lL][eE][dD](?: |\\+|%20|-)[sS][eE][eE][kK][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/mottled-seeker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x09b0d505af47aabf4b6be137907ade5b22587450eb1f4fbdae207c222fb08e5a$"
+        }
+      ],
+      "destination": "/b/mottled-seeker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[tT][aA][rR][mM][aA][cC](?: |\\+|%20|-)[bB][eE][aA][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/tarmac-bean",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa416a974a43458ff01662d9d87b4814821d81e6e1357501cd7d09accf93c307d$"
+        }
+      ],
+      "destination": "/b/tarmac-bean",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][tT][eE][nN][cC][iI][lL](?: |\\+|%20|-)[cC][aA][nN][oO][pP][uU][sS]\\s*$"
+        }
+      ],
+      "destination": "/b/stencil-canopus",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xbc9ae21d64a68cc24c6283c975927f486871c212c9c293fdfe87577b9e56048f$"
+        }
+      ],
+      "destination": "/b/stencil-canopus",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[oO][aA][kK](?: |\\+|%20|-)[gG][aA][lL][aA][gG][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/oak-galago",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x3ece8c4d07673cd249038f722d06d8fb458e80d9c071436145f68da730120160$"
+        }
+      ],
+      "destination": "/b/oak-galago",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][aA][sS][eE][rR](?: |\\+|%20|-)[nN][eE][bB][uU][lL][aA]\\s*$"
+        }
+      ],
+      "destination": "/b/maser-nebula",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9993268ac3caa6658f6c506663f146c528c421a7ee1c1eef3d5c496b367489e2$"
+        }
+      ],
+      "destination": "/b/maser-nebula",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][rR][iI][fF][tT](?: |\\+|%20|-)[pP][oO][eE][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/drift-poet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xba8453b9d25e638321a617d564f502909f22f7b8a0d5c55de9744210a922d820$"
+        }
+      ],
+      "destination": "/b/drift-poet",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][uU][nN][gG][iI](?: |\\+|%20|-)[zZ][aA][pP][pP][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/fungi-zappo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x0cf0df0eda77513b7ef3eb304889aca9390589148f3c63317ac0604c46b4e138$"
+        }
+      ],
+      "destination": "/b/fungi-zappo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[mM][iI][cC][aA](?: |\\+|%20|-)[vV][iI][bB][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/mica-vibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc14e282ef360cc73acc94f7b77003eff1d7ca1c80c4185e67a3e630337cdbd3c$"
+        }
+      ],
+      "destination": "/b/mica-vibbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[eE][eE][rR][iI][eE](?: |\\+|%20|-)[tT][aA][pP][iI][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/eerie-tapir",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x8a19334f97083cecb35d217c064b178c85c51b7194d3fd49ba2aabdc863e3d41$"
+        }
+      ],
+      "destination": "/b/eerie-tapir",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][uU][gG][gG][eE][dD](?: |\\+|%20|-)[mM][aA][nN][gG][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/rugged-mango",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x9cd02bd486fc1aab0553ef8f9c3fe58e02e0cc7952fac71f0692430fa922d924$"
+        }
+      ],
+      "destination": "/b/rugged-mango",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][rR][oO][oO][vV][yY](?: |\\+|%20|-)[sS][kK][iI][pP][pP][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/groovy-skipper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x5cb251e5ff50d146f381d9bc4e186f8c5aadf4e863e58cd675be8f2bd67e7870$"
+        }
+      ],
+      "destination": "/b/groovy-skipper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][oO][sS][mM][oO][sS](?: |\\+|%20|-)[cC][oO][bB][bB]\\s*$"
+        }
+      ],
+      "destination": "/b/cosmos-cobb",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x84953fa4b45d9e823b2715f8e8d0476df1985e1ac275b18321096ca581020c83$"
+        }
+      ],
+      "destination": "/b/cosmos-cobb",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][uU][gG][gG][eE][dD](?: |\\+|%20|-)[pP][lL][iI][pP][pP][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/rugged-plippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x6ae68a04da745e2a242d571d68c6893a1a3804a2059925ce7bdeab62600f68fc$"
+        }
+      ],
+      "destination": "/b/rugged-plippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[dD][aA][sS][hH][iI][nN][gG](?: |\\+|%20|-)[cC][aA][pP]\\s*$"
+        }
+      ],
+      "destination": "/b/dashing-cap",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x11921c72d633b00b969d78a0178b3c4d462744963166ac68e057081d2cde4172$"
+        }
+      ],
+      "destination": "/b/dashing-cap",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][iI][fF][fF](?: |\\+|%20|-)[pP][aA][tT][cC][hH]\\s*$"
+        }
+      ],
+      "destination": "/b/riff-patch",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x7a2746bb7084fb2afeaae78aea442647493c8cc52d14e6b157e3a4d9addf8d25$"
+        }
+      ],
+      "destination": "/b/riff-patch",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[nN][iI][mM][bB][uU][sS](?: |\\+|%20|-)[bB][aA][lL][lL][oO][oO][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/nimbus-balloon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x48fc61e4db9bdbccde47fb63f1e855531c29b04957065aedf79ce69bff89148b$"
+        }
+      ],
+      "destination": "/b/nimbus-balloon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][pP][oO][oO][kK][yY](?: |\\+|%20|-)[zZ][uU][fF][fF][lL][eE]\\s*$"
+        }
+      ],
+      "destination": "/b/spooky-zuffle",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x1f9bb8a247be90eb558d4faee4e18a221407b850625710d219fc2ed8fe344ecb$"
+        }
+      ],
+      "destination": "/b/spooky-zuffle",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[rR][aA][vV][iI][nN][eE](?: |\\+|%20|-)[cC][uU][rR][aA][tT][oO][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/ravine-curator",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa745d4b48fce1f50aac7ea67671010b4884f61a5f7fcea63156d9e9c0624ceb9$"
+        }
+      ],
+      "destination": "/b/ravine-curator",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[fF][lL][uU][tT][eE][dD](?: |\\+|%20|-)[aA][mM][pP][iI][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/fluted-ampix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x024fabf1aa72de84770deeed8dd6965f0499356b057b4539ef135b30dd5aa265$"
+        }
+      ],
+      "destination": "/b/fluted-ampix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[bB][eE][aA][cC][oO][nN](?: |\\+|%20|-)[tT][aA][tT][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/beacon-tater",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x785edce5c21a585a2f88ea016943e8a9e830c0f945961b6fcf41d3accbfbd291$"
+        }
+      ],
+      "destination": "/b/beacon-tater",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[wW][eE][dD][gG][eE](?: |\\+|%20|-)[tT][iI][cC][kK][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/wedge-ticker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x59548b18c2d74a664f3772ffceb561af7c8e67c7d9c19bc9bd7e81bd3ccc7059$"
+        }
+      ],
+      "destination": "/b/wedge-ticker",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][aA][rR][tT][oO][oO][nN](?: |\\+|%20|-)[pP][rR][oO][cC][yY][oO][nN]\\s*$"
+        }
+      ],
+      "destination": "/b/cartoon-procyon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x392a26471ffc7d974f62f001b7d1077f7d082a70980cd487a922d827a84554fa$"
+        }
+      ],
+      "destination": "/b/cartoon-procyon",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[jJ][iI][nN][gG][lL][eE](?: |\\+|%20|-)[rR][uU][mM][bB][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/jingle-rumbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x16195103d8c8a017daa7c02a11484c8f8a300822c33e157eb147a046c1663e64$"
+        }
+      ],
+      "destination": "/b/jingle-rumbo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[cC][aA][cC][hH][eE][dD](?: |\\+|%20|-)[cC][hH][oO][mM][pP]\\s*$"
+        }
+      ],
+      "destination": "/b/cached-chomp",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x72e726d5414668ef3e0f4c7701477de784cea442492ee4c381f84e7250a94c76$"
+        }
+      ],
+      "destination": "/b/cached-chomp",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[kK][iI][lL][nN](?: |\\+|%20|-)[dD][uU][nN][kK]\\s*$"
+        }
+      ],
+      "destination": "/b/kiln-dunk",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x419ce1bec97e2c249b25707dcfb6d5418b1138a6ebe9af3175dfe33a4071ee42$"
+        }
+      ],
+      "destination": "/b/kiln-dunk",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][kK][aA](?: |\\+|%20|-)[zZ][aA][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/ska-zazzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xa5da2f396369af24492391bde1ab1527179544489dc75367e7fca35a8807a2a2$"
+        }
+      ],
+      "destination": "/b/ska-zazzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[iI][gG][nN][iI][tT][eE](?: |\\+|%20|-)[rR][aA][zZ][zZ][oO]\\s*$"
+        }
+      ],
+      "destination": "/b/ignite-razzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x496a9d4292c4b51c33a570b3e9f1782dad8ecf5c2c31bbfae737d34a0a690216$"
+        }
+      ],
+      "destination": "/b/ignite-razzo",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[pP][uU][zZ][zZ][lL][eE](?: |\\+|%20|-)[bB][lL][iI][pP][pP][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/puzzle-blippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x6085525b9a317d4262659a50193d926f96611d516b6ead1e5609c8987dc97668$"
+        }
+      ],
+      "destination": "/b/puzzle-blippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[wW][hH][oO][rR][lL](?: |\\+|%20|-)[bB][lL][iI][nN][kK][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/whorl-blinkit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xc2501a1e3ca95da60994742ffbe353ae641a138362a40a372f89c50c29948ab8$"
+        }
+      ],
+      "destination": "/b/whorl-blinkit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[sS][wW][iI][nN][gG](?: |\\+|%20|-)[pP][oO][nN][yY]\\s*$"
+        }
+      ],
+      "destination": "/b/swing-pony",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xb984389a38789f2b066e193957439e5d9547fb33b315305adafcb0b70a538bc2$"
+        }
+      ],
+      "destination": "/b/swing-pony",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[aA][iI][rR][yY](?: |\\+|%20|-)[bB][oO][nN][iI][xX]\\s*$"
+        }
+      ],
+      "destination": "/b/airy-bonix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x38588050367ad19e29188e0e31c1ff267f3cc56cda3a4fe7ca388e90ad12d5f4$"
+        }
+      ],
+      "destination": "/b/airy-bonix",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[gG][iI][mM][bB][aA][lL](?: |\\+|%20|-)[kK][iI][pP][pP][iI][tT]\\s*$"
+        }
+      ],
+      "destination": "/b/gimbal-kippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0xf8fce15803acd0b4c2d087ab57672df24b0b4eecd38516bc6a3974a3b0e54f77$"
+        }
+      ],
+      "destination": "/b/gimbal-kippit",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "name",
+          "value": "^\\s*[wW][iI][sS][eE](?: |\\+|%20|-)[tT][oO][pP][pP][eE][rR]\\s*$"
+        }
+      ],
+      "destination": "/b/wise-topper",
+      "permanent": true
+    },
+    {
+      "source": "/buddy",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^0x925b025d094a3b5d8210b12354aef1a62049acbd4ef419d9d40f7169c36e377d$"
+        }
+      ],
+      "destination": "/b/wise-topper",
+      "permanent": true
+    }
+  ],
+  "functions": {
+    "api/name.mjs": {
+      "maxDuration": 10,
+      "memory": 1024
+    },
+    "api/claim.mjs": {
+      "maxDuration": 60,
+      "memory": 1024
+    },
+    "api/link.mjs": {
+      "maxDuration": 60,
+      "memory": 1024
+    }
+  }
+}

@@ -1,0 +1,294 @@
+/* v1.3: the home definition, facts and questions; the /b/ pages' static print (the JS print replaces it) */
+.bb-def { font-size: clamp(19px, 2.1vw, 25px); line-height: 1.32; letter-spacing: -.012em; max-width: 46ch; margin: 0; }
+.bb-facts--9 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bb-updated { margin: 28px 0 0; font: 12.5px/1.5 var(--bb-mono); color: var(--bb-ink-2); }
+.bb-faq { margin: 0; display: grid; gap: 28px; }
+.bb-faq h3 { font-size: 19px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; margin: 0 0 6px; }
+.bb-faq p { margin: 0; max-width: 60ch; color: var(--bb-ink-2); }
+.bb-print > img { display: block; width: 100%; height: 100%; }
+.bb-about { margin: 0 0 22px; max-width: 46ch; color: var(--bb-ink-2); font-size: 15px; line-height: 1.45; }
+@media (max-width: 640px) { .bb-facts--9 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.bb-facts--9 b { font-size: 19px; line-height: 1.2; margin-bottom: 4px; }
+.bb-facts--9 span { display: block; line-height: 1.4; }
+.bb-bound:empty { display: none; }   /* filled by portrait.js; without JS it would be an empty tint box */
+.bb-file__url { display: block; font-size: 11.5px; color: var(--bb-ink-2); overflow-wrap: anywhere; user-select: all; margin-top: 2px; }
+
+/* ---------------- v1.6.2: share this buddy (assets/share.js), in the .bb-act row under the hash on /b/ and /buddy.
+   One quiet button (tint, not ink: the page's ink buttons are downloads) and a popover on paper lifted by shadow only
+   (no hairlines). .bb-act is the mount point for later actions. */
+.bb-act:empty { display: none; }
+.bb-act { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin: -6px 0 22px; }
+.bb-share { position: relative; }
+.bb-share__btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 600 15px/1 var(--bb-sans); color: var(--bb-ink); background: var(--bb-tint); border: 0; border-radius: 10px;
+  min-height: 44px; padding: 0 18px 0 14px; cursor: pointer; white-space: nowrap;
+  transition: background-color 150ms var(--bb-ease-out), transform 100ms var(--bb-ease-out);
+}
+.bb-share__btn:hover, .bb-share__btn[aria-expanded='true'] { background: var(--bb-tint-2); }
+.bb-share__btn:active { transform: scale(.98); }
+.bb-share__btn:focus-visible, .bb-share__item:focus-visible { outline: 2px solid var(--bb-ink); outline-offset: 3px; }
+.bb-share__i { flex: none; display: block; }
+.bb-share__pop {
+  position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; min-width: 208px; padding: 6px;
+  display: grid; gap: 2px; background: var(--bb-paper); border-radius: 12px;
+  box-shadow: 0 1px 2px hsl(30 20% 10% / .10), 0 12px 32px -8px hsl(30 30% 10% / .28);
+  transform-origin: top left; animation: bb-share-in 160ms var(--bb-ease-out);
+}
+.bb-share__pop[hidden] { display: none; }
+:root[data-scheme='dark'] .bb-share__pop { background: var(--bb-tint-2); box-shadow: 0 16px 40px -8px hsl(0 0% 0% / .6); }
+.bb-share__item {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px;
+  font: 500 15px/1 var(--bb-sans); color: var(--bb-ink); background: transparent; text-decoration: none; cursor: pointer; text-align: left;
+  transition: background-color 120ms var(--bb-ease-out);
+}
+.bb-share__item:hover { background: color-mix(in srgb, var(--bb-ink) 7%, transparent); }
+.bb-share__i--ok, .bb-share__item[data-state='copied'] .bb-share__i:not(.bb-share__i--ok) { display: none; }
+.bb-share__item[data-state='copied'] .bb-share__i--ok { display: block; }
+.bb-share__url { margin: 4px 6px 6px; font-size: 12px; color: var(--bb-ink-2); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; max-width: 260px; }
+.bb-share__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes bb-share-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) {
+  .bb-share__btn, .bb-share__item { transition: none; }
+  .bb-share__btn:active { transform: none; }
+  .bb-share__pop { animation: none; }
+}
+
+/* ---------------- v1.7: the reveal, who owns it, the seal and the claim sheet (assets/reveal.js, assets/claim.js).
+   Motion: ease-out entrances, nothing overshoots; reduced motion = no movement, short crossfades only. No hairlines. */
+
+/* the reveal: reveal-pre.js sets data-bb-reveal before first paint; reveal.js draws over the tile, then clears it.
+   If the script never runs, everything shows at 2.5 s anyway. */
+.bb-reveal { position: absolute; z-index: 3; pointer-events: none; }
+.bb-reveal svg { display: block; width: 100%; height: 100%; }
+.bb-reveal.is-out { opacity: 0; transition: opacity 150ms var(--bb-ease-out); }
+.bb-print.is-reveal > svg [data-bb='tile'], .bb-print.is-reveal > .bb-print__toy { visibility: hidden; }
+:root[data-bb-reveal='run'] .bb-print > svg [data-bb='tile'] { visibility: hidden; animation: bb-rv-safe 1ms 2.5s both; }
+:root[data-bb-reveal='run'] .bb-portrait [data-title], :root[data-bb-reveal='run'] .bb-portrait [data-line] {
+  opacity: 0; transform: translateY(8px); animation: bb-rv-safe 1ms 2.5s both;
+}
+.bb-portrait [data-title], .bb-portrait [data-line] { transition: opacity 280ms var(--bb-ease-out), transform 280ms var(--bb-ease-out); }
+.bb-portrait [data-line] { transition-delay: 40ms; }
+.bb-reveal-skip .bb-portrait [data-title], .bb-reveal-skip .bb-portrait [data-line] { transition: none; }
+:root[data-bb-reveal='fade'] .bb-portrait { opacity: 0; animation: bb-rv-safe 1ms 2.5s both; }
+:root[data-bb-reveal='in'] .bb-portrait { transition: opacity 150ms linear; }
+@keyframes bb-rv-safe { to { opacity: 1; transform: none; visibility: visible; } }
+
+/* the status line: its box is in the page from the start, sized for its tallest state, so nothing below it moves */
+.bb-own { display: grid; align-content: start; gap: 12px; min-height: 124px; margin: 4px 0 22px; }
+.bb-own > :not(.bb-own__live) { opacity: 0; transition: opacity 220ms var(--bb-ease-out); }
+.bb-own.is-in > * { opacity: 1; }
+.bb-own__line { margin: 0; font: 400 15px/1.4 var(--bb-sans); color: var(--bb-ink-2); text-wrap: pretty; outline: none; }
+.bb-own[data-state='owned'] .bb-own__line { color: var(--bb-ink); }
+.bb-own__line .bb-tag { margin-left: 2px; }
+.bb-own__no { font-size: 15px; letter-spacing: -.01em; }
+.bb-own .bb-own__acts { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: 52px; margin: 0; }
+.bb-own .bb-own__acts:empty { display: none; }
+.bb-own__note { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--bb-ink-2); text-wrap: pretty; }
+.bb-own__note:empty { display: none; }
+.bb-own__note .bb-tag { margin-right: 4px; }
+.bb-own__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.bb-own__acts .bb-share__btn, .bb-own__btn { min-height: 52px; }
+.bb-own__btn {
+  display: inline-flex; align-items: center; gap: 6px; font: 600 15px/1 var(--bb-sans); color: var(--bb-ink); background: var(--bb-tint);
+  border: 0; border-radius: 10px; padding: 0 16px 0 18px; cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background-color 150ms var(--bb-ease-out), transform 100ms var(--bb-ease-out);
+}
+.bb-own__btn:hover { background: var(--bb-tint-2); }
+.bb-own__btn:active { transform: scale(.98); }
+.bb-own__btn:focus-visible, .bb-claim :focus-visible { outline: 2px solid var(--bb-ink); outline-offset: 3px; }
+.bb-own__i { flex: none; display: block; }
+/* Share is the primary in every state; claiming is the quiet text button beside it */
+.bb-own__text {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; margin-left: 2px; border: 0; border-radius: 8px; background: none; cursor: pointer;
+  font: 600 15px/1 var(--bb-sans); color: var(--bb-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+  transition: background-color 150ms var(--bb-ease-out);
+}
+.bb-own__text:hover { background: var(--bb-tint); }
+.bb-own__text:focus-visible { outline: 2px solid var(--bb-ink); outline-offset: 2px; }
+.bb-share__btn.is-primary { color: var(--bb-paper); background: var(--bb-ink); font-size: 17px; padding: 0 20px 0 16px; }
+.bb-share__btn.is-primary:hover, .bb-share__btn.is-primary[aria-expanded='true'] { background: var(--bb-ink); opacity: .88; }
+/* loading: quiet blocks where the words will be */
+.bb-skel { display: block; background: var(--bb-tint); border-radius: 6px; animation: bb-skel 1.4s ease-in-out infinite alternate; }
+.bb-skel--line { width: min(17em, 90%); height: 1.1em; margin-block: .12em; }
+.bb-skel--btn { width: 168px; height: 52px; border-radius: 10px; }
+.bb-skel--short { width: 104px; }
+.bb-skel--note { width: min(22em, 80%); height: .95em; margin-block: .25em; }
+@keyframes bb-skel { from { opacity: 1; } to { opacity: .55; } }
+
+/* the seal: a round ink stamp on the print's bottom-right. Fixed ink on both themes, with a paper rim so it holds on dark art */
+.bb-print > .bb-seal { position: absolute; z-index: 4; width: clamp(56px, 14%, 92px); height: auto; aspect-ratio: 1; overflow: visible;
+  transform: translate(-50%, -50%) rotate(-8deg); pointer-events: none; }
+.bb-print > .bb-seal[hidden] { display: none; }
+.bb-seal__rim { fill: hsl(40 12% 95%); }
+.bb-seal__disc { fill: hsl(30 8% 11%); }
+.bb-seal__ring { fill: none; stroke: hsl(40 12% 95%); stroke-width: 1.5; opacity: .55; }
+.bb-seal__k, .bb-seal__n { fill: hsl(40 12% 95%); font-family: var(--bb-mono); }
+.bb-seal__k { font-size: 11px; font-weight: 600; letter-spacing: .14em; }
+.bb-seal__n { font-size: 23px; font-weight: 700; letter-spacing: .02em; }
+.bb-seal { animation: bb-fade 200ms var(--bb-ease-out) both; }
+.bb-seal.is-stamp { animation: bb-stamp 280ms cubic-bezier(.2, .9, .25, 1) 260ms both; }
+@keyframes bb-stamp {
+  from { opacity: 0; transform: translate(-50%, -50%) rotate(-15deg) scale(1.35); }
+  40% { opacity: 1; }
+  to { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+}
+@keyframes bb-fade { from { opacity: 0; } }
+
+/* the claim sheet: a dialog on desktop, a bottom sheet on phones */
+.bb-claim {
+  padding: 0; border: 0; border-radius: 16px; color: var(--bb-ink); background: var(--bb-paper);
+  width: min(440px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain;
+  box-shadow: 0 1px 2px hsl(30 20% 10% / .10), 0 24px 64px -12px hsl(30 30% 10% / .38);
+}
+.bb-claim::backdrop { background: hsl(30 20% 6% / .42); }
+.bb-claim[open] { animation: bb-claim-in 200ms var(--bb-ease-out); }
+.bb-claim[open]::backdrop { animation: bb-fade 200ms var(--bb-ease-out); }
+:root[data-scheme='dark'] .bb-claim { background: var(--bb-tint); box-shadow: 0 24px 64px -12px hsl(0 0% 0% / .7); }
+:root.bb-claim-open { overflow: hidden; }
+:root[data-scheme='dark'] .bb-claim .bb-tag { background: var(--bb-tint-2); }
+@keyframes bb-claim-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes bb-sheet-up { from { transform: translateY(100%); } }
+.bb-claim__in { padding: 20px 22px 24px; }
+.bb-claim__head { display: grid; grid-template-columns: 48px minmax(0, 1fr) 44px; gap: 14px; align-items: center; }
+.bb-claim__face { width: 48px; height: 48px; display: block; line-height: 0; }
+.bb-claim__face svg { width: 100%; height: 100%; }
+.bb-claim__h { margin: 0; font: 700 22px/1.1 var(--bb-sans); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.bb-claim__sub { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--bb-ink-2); }
+.bb-claim__sub .bb-tag { margin-right: 4px; }
+.bb-claim__x { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; color: var(--bb-ink-2); background: transparent; cursor: pointer; align-self: start; margin: -6px -10px 0 0; }
+.bb-claim__x:hover { background: var(--bb-tint); color: var(--bb-ink); }
+:root[data-scheme='dark'] .bb-claim__x:hover { background: var(--bb-tint-2); }
+.bb-claim__step[hidden] { display: none; }
+.bb-claim__k { margin: 24px 0 12px; font: 600 12px/1 var(--bb-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--bb-ink-2); }
+.bb-claim__opts { display: grid; gap: 8px; }
+.bb-claim__opt, .bb-claim__wallet {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 14px; border: 0; border-radius: 12px;
+  color: var(--bb-ink); background: var(--bb-tint); text-align: left; cursor: pointer; font: inherit;
+  transition: background-color 150ms var(--bb-ease-out), transform 100ms var(--bb-ease-out);
+}
+.bb-claim__wallet { min-height: 52px; gap: 12px; font: 600 15px/1.2 var(--bb-sans); }
+.bb-claim__wallet img { width: 24px; height: 24px; border-radius: 6px; flex: none; }
+.bb-claim__wallets { display: grid; gap: 6px; padding-left: 14px; }
+.bb-claim__wallets[hidden] { display: none; }
+.bb-claim__opt:hover:not(:disabled), .bb-claim__wallet:hover:not(:disabled) { background: var(--bb-tint-2); }
+.bb-claim__opt:active:not(:disabled), .bb-claim__wallet:active:not(:disabled) { transform: scale(.99); }
+.bb-claim__opt:disabled { cursor: default; opacity: .6; }
+:root[data-scheme='dark'] .bb-claim__opt, :root[data-scheme='dark'] .bb-claim__wallet, :root[data-scheme='dark'] .bb-claim__input { background: var(--bb-tint-2); }
+:root[data-scheme='dark'] .bb-claim__opt:hover:not(:disabled), :root[data-scheme='dark'] .bb-claim__wallet:hover:not(:disabled) { background: hsl(30 7% 20%); }
+.bb-claim__opti, .bb-claim__optc { flex: none; display: block; }
+.bb-claim__optc { margin-left: auto; color: var(--bb-ink-2); }
+.bb-claim__optt { display: grid; gap: 3px; min-width: 0; }
+.bb-claim__optt b { font: 600 16px/1.2 var(--bb-sans); }
+.bb-claim__optt span { font-size: 13px; line-height: 1.35; color: var(--bb-ink-2); }
+.bb-claim__paste { display: grid; gap: 8px; padding: 6px 2px 2px; }
+.bb-claim__paste[hidden] { display: none; }
+.bb-claim__lab { font: 600 13px/1.3 var(--bb-sans); }
+.bb-claim__input {
+  width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 10px; color: var(--bb-ink); background: var(--bb-tint);
+  font: 16px/1.2 var(--bb-mono); letter-spacing: -.01em;
+}
+.bb-claim__input::placeholder { color: var(--bb-ink-2); }
+.bb-claim__input:focus-visible { outline: 2px solid var(--bb-ink); outline-offset: 2px; }
+.bb-claim__input[aria-invalid='true'] { box-shadow: inset 0 0 0 2px var(--bb-ink); }
+.bb-claim__err, .bb-claim__msg { margin: 0; font-size: 14px; line-height: 1.45; color: var(--bb-ink); font-weight: 500; }
+.bb-claim__err:empty, .bb-claim__msg:empty { display: none; }
+.bb-claim__msg { margin-top: 14px; }
+.bb-claim .bb-btn--primary { width: 100%; }
+.bb-claim__use { margin-top: 4px; }
+.bb-claim__to { margin: 0 0 14px; font-size: 15px; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; column-gap: .3em; }
+.bb-claim__to b { font-weight: 600; font-size: 14px; }
+.bb-claim__link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; margin: -10px 0; border: 0; background: none; cursor: pointer;
+  font: 500 14px/1 var(--bb-sans); color: var(--bb-ink-2); text-decoration: underline; text-underline-offset: 3px;
+}
+.bb-claim__link:hover { color: var(--bb-ink); }
+.bb-claim__link[hidden], .bb-claim__go[hidden], .bb-claim__other[hidden], .bb-claim__tx[hidden], .bb-claim__prog[hidden] { display: none; }
+.bb-claim__prog { display: grid; gap: 10px; padding-top: 4px; outline: none; }
+.bb-claim .bb-claim__prog:focus-visible { outline: none; }   /* a status, focused only so a screen reader lands on it */
+.bb-claim__bar { position: relative; display: block; height: 6px; border-radius: 3px; overflow: hidden; background: var(--bb-tint-2); }
+:root[data-scheme='dark'] .bb-claim__bar { background: hsl(30 7% 22%); }
+.bb-claim__bar > span { position: absolute; inset: 0 auto 0 0; width: 34%; border-radius: 3px; background: var(--bb-ink); animation: bb-bar 1.15s cubic-bezier(.45, 0, .55, 1) infinite; }
+.bb-claim__prog[data-state='done'] .bb-claim__bar > span { width: 100%; animation: none; transition: width 200ms var(--bb-ease-out); }
+.bb-claim__prog[data-state='slow'] .bb-claim__bar > span { animation-duration: 2.4s; }
+.bb-claim__prog[data-state='later'] .bb-claim__bar { display: none; }
+@keyframes bb-bar { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.bb-claim__progt { margin: 0; font: 500 15px/1.4 var(--bb-sans); }
+.bb-claim__tx { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -8px 0; width: fit-content; font-size: 14px; color: var(--bb-ink-2); text-underline-offset: 3px; }
+.bb-claim__tx:hover { color: var(--bb-ink); }
+.bb-claim__other { margin-top: 12px; }
+@media (max-width: 600px) {
+  .bb-claim { margin: auto 0 0; width: 100%; max-height: calc(100dvh - 24px); border-radius: 18px 18px 0 0; }
+  .bb-claim[open] { animation: bb-sheet-up 280ms cubic-bezier(.2, .8, .2, 1); }
+  .bb-claim__in { padding: 18px 18px calc(22px + env(safe-area-inset-bottom)); }
+  .bb-own { min-height: 148px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-portrait [data-title], .bb-portrait [data-line] { transition: none; }
+  .bb-skel { animation: none; }
+  .bb-seal, .bb-seal.is-stamp { animation: bb-fade 150ms linear both; }
+  .bb-claim[open], .bb-claim[open]::backdrop { animation: bb-fade 150ms linear; }
+  .bb-claim__bar > span { animation: none; width: 100%; opacity: .5; }
+  .bb-claim__opt, .bb-claim__wallet, .bb-own__btn, .bb-own__text { transition: none; }
+  .bb-claim__opt:active:not(:disabled), .bb-claim__wallet:active:not(:disabled), .bb-own__btn:active { transform: none; }
+}
+
+/* ---------------- v1.8: link your agent (assets/link.js). The sheet reuses the claim sheet's anatomy (.bb-claim);
+   the key mark sits on the seal's rim in ink and never changes the seal's colour. No hairlines; reduced motion = no movement. */
+.bb-seal__key[hidden] { display: none; }
+.bb-seal__key { pointer-events: auto; transform-box: fill-box; transform-origin: center; }
+.bb-seal__keyrim { fill: hsl(40 12% 95%); }
+.bb-seal__keydisc { fill: hsl(30 8% 11%); }
+.bb-seal__keyglyph { fill: none; stroke: hsl(40 12% 95%); stroke-width: 2.2; stroke-linecap: round; }
+.bb-seal__key.is-stamp { animation: bb-key-in 240ms var(--bb-ease-out) both; }
+@keyframes bb-key-in { from { opacity: 0; transform: scale(.6); } }
+/* the fingerprint in the note: a quiet button; the full key one click away */
+.bb-own__fp {
+  display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; padding: 0 6px; border: 0; border-radius: 8px; background: none; cursor: pointer;
+  font-size: 13px; color: var(--bb-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; vertical-align: baseline;
+}
+.bb-own__fp:hover { background: var(--bb-tint); }
+.bb-own__fp:focus-visible { outline: 2px solid var(--bb-ink); outline-offset: 2px; }
+.bb-own__key { display: block; margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--bb-ink); overflow-wrap: anywhere; user-select: all; }
+.bb-own__key[hidden] { display: none; }
+
+.bb-link { width: min(480px, calc(100vw - 32px)); }   /* the contract line fits on one line */
+.bb-link__p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.45; color: var(--bb-ink); text-wrap: pretty; }
+.bb-link__msg {
+  margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--bb-tint); color: var(--bb-ink);
+  font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all;
+}
+.bb-link__msg[hidden] { display: none; }
+:root[data-scheme='dark'] .bb-link__msg { background: var(--bb-tint-2); }
+.bb-link__msg:focus-visible { outline: 2px solid var(--bb-ink); outline-offset: 2px; }
+.bb-link__exp { margin: 8px 0 12px; font-size: 13px; line-height: 1.4; color: var(--bb-ink-2); }
+.bb-link__exp:empty { display: none; }
+.bb-link__copy { width: 100%; justify-content: center; }
+.bb-link__copy:disabled { opacity: .6; cursor: default; }
+.bb-link__paste { margin-top: 18px; padding: 0; }
+.bb-link__input { font-size: 14px; }
+.bb-link__now { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; margin: 18px 0 -4px; padding: 10px 12px 10px 14px; border-radius: 12px; background: var(--bb-tint); }
+.bb-link__now[hidden] { display: none; }
+:root[data-scheme='dark'] .bb-link__now { background: var(--bb-tint-2); }
+.bb-link__nowt { margin: 0; flex: 1 1 14em; font-size: 13.5px; line-height: 1.45; color: var(--bb-ink); }
+.bb-link__nowt .bb-mono { font-size: 12.5px; }
+.bb-link__unlink, .bb-link__keep, .bb-link__back { margin: 0; }
+.bb-link__keep[hidden], .bb-link__back[hidden], .bb-link__switch[hidden], .bb-claim__to[hidden], .bb-claim__opt[hidden] { display: none; }
+.bb-link__keep, .bb-link__back { margin-top: 10px; }
+.bb-link__ok { margin: 0 0 10px; font: 500 15px/1.45 var(--bb-sans); color: var(--bb-ink); }
+.bb-link__ok .bb-mono, .bb-link__nowt .bb-mono { white-space: nowrap; }
+.bb-link__ok .bb-mono { font-size: 13.5px; }
+.bb-link__ask { color: var(--bb-ink-2); }
+.bb-link__switch { width: 100%; justify-content: center; margin-top: 10px; }
+.bb-link .bb-claim__to { margin: 12px 0; }
+.bb-link .bb-claim__go { margin-top: 2px; }
+/* "I own this": the claim sheet's wallet list, inline, on its own line under the action row */
+.bb-own__wallets { flex: 1 0 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 6px; padding: 0; }
+.bb-own__wallets[hidden] { display: none; }
+.bb-own__wallets .bb-claim__wallet:focus-visible { outline: 2px solid var(--bb-ink); outline-offset: 2px; }
+.bb-own__mine:disabled { cursor: default; opacity: .6; }
+@media (max-width: 600px) { .bb-link { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .bb-seal__key.is-stamp { animation: bb-fade 150ms linear both; }
+  .bb-own__fp { transition: none; }
+}

@@ -1,0 +1,35 @@
+# Claim service
+
+Testnet only (Base Sepolia, 84532). The code refuses any other chain.
+
+| Route | What it does |
+|---|---|
+| `GET /api/name?n=<name>` | Says whether a name is free. Never signs. |
+| `POST /api/claim` | Mints a free name to an address. The service pays the gas. |
+| `GET /api/link?token=<id>` | Says whether an agent's key is linked to a buddy. Never signs. |
+| `POST /api/link` | Links or unlinks an agent's Ed25519 key, signed by the buddy's owner. |
+
+The header comment of each file in `api/` lists its request, responses and error codes.
+
+## Settings
+
+Set these in the host's environment, never in a file here.
+
+| Name | Used for |
+|---|---|
+| `BB_CHAIN_ID` | Must be `84532` |
+| `BB_RPC_URL` | Optional. The RPC must serve archive reads |
+| `BB_ATTESTER_KEY` | Signs claims |
+| `BB_RELAYER_KEY` | Pays gas for claims |
+| `BB_LINK_RELAYER_KEY` | Pays gas for links. Must differ from the other two |
+
+## Build and test
+
+```sh
+npm ci --ignore-scripts
+node test.mjs --pure   # no chain
+node test.mjs          # needs anvil (Foundry); forks Base Sepolia with anvil's test keys
+node bundle.mjs        # writes .deploy/api, one self-contained file per route
+```
+
+Run `bundle.mjs` from this folder. The bundles record module paths relative to where it runs.

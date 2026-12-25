@@ -1,0 +1,257 @@
+/* /setup/<platform> pages and the "Get the files" kit on /buddy. Same rules as bb.css: paper and ink, the
+   buddies bring the colour, no borders. The previews are <canvas>, drawn by kit.js, so what you see is the file. */
+
+/* ---------------------------------------------------------------- hero */
+.bb-setup__hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(16px, 4vw, 48px); }
+.bb-setup__title { font-weight: 700; font-size: clamp(40px, 6vw, 76px); line-height: .92; letter-spacing: -.045em; margin: 0 0 18px; max-width: 12ch; text-wrap: balance; }
+.bb-setup__lede { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.4; margin: 0; max-width: 40ch; text-wrap: pretty; }
+.bb-setup__fig { margin: 0; min-width: 0; }
+.bb-setup__cap { margin: 12px 0 0; font-size: 13px; color: var(--bb-ink-2); }
+
+.bb-setup__name { display: grid; gap: 8px; margin: 32px 0 0; max-width: 420px; }
+.bb-setup__label { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+.bb-setup__field { min-height: 48px; font-size: 18px; }
+.bb-setup__field::placeholder { color: var(--bb-ink-2); opacity: .7; }
+.bb-setup__field:focus-visible { outline: 2px solid var(--bb-ink); outline-offset: 2px; }
+.bb-setup__hint { margin: 0; font-size: 13px; color: var(--bb-ink-2); }
+
+/* the stage: the buddy in the platform's crop, then the same face where people meet it, small, beside a message */
+.bb-stage { background: var(--bb-tint); border-radius: 16px; padding: clamp(24px, 4vw, 40px) 20px; display: grid; justify-items: center; gap: 28px; }
+.bb-stage--three { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 28px; }
+.bb-crop { display: block; flex: none; line-height: 0; overflow: hidden; width: 96px; height: 96px; }
+.bb-crop canvas, .bb-pv { display: block; width: 100%; height: 100%; }
+.bb-crop[data-role='hero'] { width: 208px; height: 208px; }
+.bb-crop--circle { border-radius: 50%; }
+.bb-crop--squircle { border-radius: 22%; }   /* a stand-in for the host's own mask; the file itself is square */
+.bb-mock { display: flex; align-items: center; gap: 12px; background: var(--bb-paper); border-radius: 12px; padding: 10px 16px 10px 10px; width: min(100%, 320px); }
+.bb-mock__av.bb-crop { width: 44px; height: 44px; }
+.bb-mock__txt { display: grid; min-width: 0; line-height: 1.3; }
+.bb-mock__txt b { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-mock__msg { font-size: 14px; color: var(--bb-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-shape { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.bb-shape__k { font: 12px/1.2 var(--bb-mono); color: var(--bb-ink-2); }
+
+/* ---------------------------------------------------------------- files */
+.bb-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 760px; }
+.bb-file { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--bb-tint); border-radius: 12px; padding: 12px; }
+.bb-file__pv { display: block; width: 44px; height: 44px; line-height: 0; }
+.bb-file__pv--pad, .bb-file__pv--bleed { border-radius: 4px; overflow: hidden; }   /* the file is square: a thumbnail, not a crop */
+/* v1.4.1: the Teams outline icon (mono-32) is white on transparent, so it always sits on a fixed dark ground, both themes */
+.bb-file__pv--mono, .bb-mono4__sw { background: hsl(30 8% 13%); box-shadow: inset 0 0 0 1px hsl(30 6% 100% / .12); border-radius: 4px; }
+.bb-mono4 { margin: 16px 0 0; }
+.bb-mono4__sw { display: grid; place-items: center; width: 176px; height: 176px; border-radius: 12px; }
+.bb-mono4__sw canvas { width: 128px; height: 128px; image-rendering: pixelated; }   /* 32 px drawn at 4×, every pixel kept */
+.bb-file__txt { display: grid; gap: 2px; min-width: 0; }
+.bb-file__txt b { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.bb-file__txt .bb-mono { overflow-wrap: anywhere; }
+.bb-file__spec { font-size: 13px; color: var(--bb-ink-2); }
+
+.bb-dl {
+  font: 600 15px/1 var(--bb-sans); color: var(--bb-paper); background: var(--bb-ink); border: 0; border-radius: 10px;
+  min-height: 44px; min-width: 112px; padding: 0 18px; cursor: pointer; white-space: nowrap;
+  transition: opacity 150ms var(--bb-ease-out), transform 100ms var(--bb-ease-out);
+}
+.bb-dl:hover { opacity: .88; }
+.bb-dl:active { transform: scale(.98); }
+.bb-dl:focus-visible { outline: 2px solid var(--bb-ink); outline-offset: 3px; }
+.bb-dl[data-busy] { cursor: progress; }
+.bb-dl--size { font: 500 13px/1 var(--bb-mono); color: var(--bb-ink); background: var(--bb-paper); min-width: 60px; padding: 0 12px; border-radius: 8px; }
+.bb-dl--size:hover { opacity: 1; background: var(--bb-tint-2); }
+
+/* the full kit: one card per crop */
+.bb-kit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.bb-kit__card { background: var(--bb-tint); border-radius: 16px; padding: 20px; display: grid; grid-template-rows: auto auto 1fr; gap: 16px; align-content: start; min-width: 0; }
+.bb-kit__pv.bb-crop { width: 112px; height: 112px; }
+.bb-kit__name { font-size: 18px; font-weight: 700; letter-spacing: -.015em; margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.bb-kit__name .bb-mono { font-weight: 400; color: var(--bb-ink-2); font-size: 12px; }
+.bb-kit__txt p { margin: 0; font-size: 14px; color: var(--bb-ink-2); line-height: 1.45; }
+.bb-kit__sizes { display: flex; flex-wrap: wrap; gap: 8px; align-content: start; }
+.bb-setup__with { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin: 20px 0 0; font-size: 15px; }
+.bb-setup__with span { color: var(--bb-ink-2); }
+.bb-setup__with a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+
+/* ---------------------------------------------------------------- steps, agents, limits */
+.bb-steps { list-style: none; counter-reset: bb-step; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 64ch; }
+.bb-steps li { counter-increment: bb-step; position: relative; padding-left: 44px; min-height: 28px; padding-top: 2px; }
+.bb-steps li::before {
+  content: counter(bb-step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font: 600 13px/1 var(--bb-mono); background: var(--bb-ink); color: var(--bb-paper);
+}
+.bb-agents .bb-snip { max-width: 760px; }
+.bb-agents .bb-snip + .bb-snip { margin-top: 12px; }
+.bb-agents pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.bb-limits { width: 100%; }
+.bb-section .bb-table-wrap:has(.bb-limits) { max-width: 760px; }
+.bb-limits th[scope='row'] { font: 500 12px/1.3 var(--bb-mono); color: var(--bb-ink-2); text-align: left; vertical-align: top; padding: 11px 18px 9px 12px; width: 150px; white-space: nowrap; }
+.bb-limits tbody tr:nth-child(odd) th { background: var(--bb-tint); border-radius: 8px 0 0 8px; }
+.bb-limits tbody tr td:last-child { border-radius: 0 8px 8px 0; }
+.bb-quick code { white-space: nowrap; }
+.bb-stamp { margin: 16px 0 0; font-size: 13px; color: var(--bb-ink-2); max-width: 72ch; }
+.bb-stamp a { color: var(--bb-ink-2); }
+
+/* other platforms */
+.bb-setup__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.bb-setup__links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--bb-tint);
+  text-decoration: none; font-size: 15px; transition: background-color 150ms var(--bb-ease-out);
+}
+.bb-setup__links a:hover { background: var(--bb-tint-2); }
+.bb-setup__links a[aria-current='page'] { background: var(--bb-ink); color: var(--bb-paper); }
+
+/* ---------------------------------------------------------------- narrow */
+@media (max-width: 900px) {
+  .bb-setup__hero { grid-template-columns: minmax(0, 1fr); }
+  .bb-kit { grid-template-columns: minmax(0, 1fr); }
+  .bb-kit__card { grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto; }
+  .bb-kit__pv.bb-crop { width: 88px; height: 88px; }
+  .bb-kit__sizes { grid-column: 1 / -1; }
+}
+@media (max-width: 559px) {
+  .bb-crop[data-role='hero'] { width: 160px; height: 160px; }
+  .bb-file { grid-template-columns: 44px minmax(0, 1fr); }
+  .bb-file .bb-dl { grid-column: 1 / -1; width: 100%; }
+  .bb-limits th[scope='row'] { width: auto; white-space: normal; }
+  .bb-stage--three .bb-crop { width: 72px; height: 72px; }
+  .bb-stage--three { gap: 16px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-dl, .bb-setup__links a { transition: none; }
+  .bb-dl:active { transform: none; }
+}
+
+/* v1.2: the bleed file is a hard square. Show it square, with a faint dashed squircle over it where the
+   host app will round it, so it can't be mistaken for the tile (which is rounded by itself). */
+.bb-crop--bleed { position: relative; border-radius: 0; overflow: visible; }
+.bb-crop--bleed::after { content: ''; position: absolute; inset: 0; border-radius: 22%; border: 1.5px dashed var(--bb-paper); opacity: .85; pointer-events: none; mix-blend-mode: normal; }
+.bb-crop--bleed::before { content: ''; position: absolute; inset: 0; border-radius: 22%; border: 1.5px dashed var(--bb-ink); opacity: .35; pointer-events: none; transform: translate(.75px, .75px); }
+
+/* v1.4: the /setup index. One card per platform: this buddy in that app's own crop, the name, and what it takes.
+   Same surfaces as the file rows (tint, 12px), the whole card is the link. */
+.bb-plats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: 8px; }
+.bb-plat {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 72px; padding: 12px 16px 12px 12px;
+  border-radius: 12px; background: var(--bb-tint); color: inherit; text-decoration: none; transition: background-color 150ms var(--bb-ease-out);
+}
+.bb-plat:hover { background: var(--bb-tint-2); }
+.bb-plat:focus-visible { outline: 2px solid var(--bb-ink); outline-offset: 2px; }
+.bb-plat:active { transform: scale(.99); }
+.bb-plat__pv.bb-crop { width: 48px; height: 48px; }
+.bb-plat__txt { display: grid; gap: 2px; min-width: 0; }
+.bb-plat__txt b { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.bb-plat__txt span { font-size: 13px; color: var(--bb-ink-2); line-height: 1.35; }
+.bb-plats__note { margin-top: 28px; }
+.bb-tag--no { background: var(--bb-ink); color: var(--bb-paper); }
+@media (prefers-reduced-motion: reduce) { .bb-plat { transition: none; } .bb-plat:active { transform: none; } }
+
+/* v1.4: the slot for the animated loops (renderer 1.9). Visible, honest, and empty until 1.9 is frozen and live. */
+.bb-anim { margin: 16px 0 0; max-width: 760px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; border-radius: 12px; padding: 12px; border: 1.5px dashed color-mix(in srgb, var(--bb-ink) 22%, transparent); }
+.bb-anim__pv { width: 44px; height: 44px; border-radius: 8px; background: var(--bb-tint); }
+.bb-anim__txt { display: grid; gap: 2px; min-width: 0; font-size: 14px; }
+.bb-anim__txt b { font-size: 15px; font-weight: 600; }
+.bb-anim__txt span { color: var(--bb-ink-2); font-size: 13px; }
+.bb-plats > li { display: grid; }   /* every card in a row as tall as the tallest */
+.bb-section--group { padding-top: clamp(36px, 5vw, 56px); }
+.bb-section--group:first-of-type { padding-top: clamp(56px, 8vw, 104px); }
+.bb-section--group .bb-h3 { margin-bottom: 14px; }
+.bb-setup__sub { margin: 36px 0 12px; }
+.bb-setup__links a { min-width: 44px; justify-content: center; box-sizing: border-box; }   /* v1.4: a one-letter name (X) still makes a 44px target */
+
+/* v1.4.1: a checklist inside a step (onchain setAgentWallet): plain bullets, not numbered steps */
+.bb-steps .bb-checks { list-style: disc; margin: 8px 0; padding-left: 20px; display: grid; gap: 6px; }
+.bb-steps .bb-checks li { counter-increment: none; padding: 0; min-height: 0; overflow-wrap: anywhere; }
+.bb-steps .bb-checks li::before { content: none; }
+
+/* ---------------------------------------------------------------- v1.5: hand it to your agent (setup pages) */
+.bb-setup__hero:has(.bb-hand) { align-items: start; }   /* the intro is tall now: the figure sits with the title */
+.bb-hand { margin-top: 36px; }
+.bb-hand__h { font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -.015em; margin: 0 0 6px; }
+.bb-hand__intro { margin: 0 0 14px; font-size: 15px; line-height: 1.45; color: var(--bb-ink-2); max-width: 56ch; }
+.bb-hand__box { background: var(--bb-tint); border-radius: 14px; padding: 18px 18px 18px 20px; display: grid; gap: 16px; justify-items: start; }
+.bb-hand__prompt { margin: 0; font: 13.5px/1.6 var(--bb-mono); color: var(--bb-ink); white-space: pre-wrap; overflow-wrap: break-word; user-select: all; -webkit-user-select: all; }
+.bb-hand__copy {
+  font: 600 16px/1 var(--bb-sans); color: var(--bb-paper); background: var(--bb-ink); border: 0; border-radius: 10px;
+  min-height: 48px; min-width: 156px; padding: 0 22px; cursor: pointer; white-space: nowrap;
+  transition: opacity 150ms var(--bb-ease-out), transform 100ms var(--bb-ease-out);
+}
+.bb-hand__copy:hover { opacity: .88; }
+.bb-hand__copy:active { transform: scale(.98); }
+.bb-hand__copy:focus-visible { outline: 2px solid var(--bb-ink); outline-offset: 3px; }
+.bb-hand__tested { margin: 10px 0 0; font: 12.5px/1.4 var(--bb-mono); color: var(--bb-ink-2); }
+.bb-hand__or { font-weight: 700; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; letter-spacing: -.02em; margin: 0; padding-top: clamp(56px, 8vw, 96px); }
+.bb-hand__or + .bb-section--tight { padding-top: 20px; }
+.bb-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 560px) {
+  .bb-hand__box { padding: 14px; border-radius: 12px; }
+  .bb-hand__prompt { font-size: 12.5px; }
+  .bb-hand__copy { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-hand__copy { transition: none; }
+  .bb-hand__copy:active { transform: none; }
+}
+
+/* ---------------- v1.6: animated loops ([data-bb-anim], assets/anim-ui.js). The dashed "coming soon" slot becomes a
+   tinted card: the loop on the left (its still under reduced motion), the mode picker and the files on the right. */
+.bb-anim[data-ready] { border: 0; background: var(--bb-tint); grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 12px 20px; padding: 16px; max-width: 760px; }
+.bb-anim[data-ready] .bb-anim__pv { width: 112px; height: 112px; grid-row: span 2; background: none; border-radius: 10px; overflow: hidden; line-height: 0; }
+.bb-anim__img { display: block; width: 100%; height: 100%; }
+.bb-anim__ctl { grid-column: 2; display: grid; gap: 12px; min-width: 0; }
+.bb-anim__pick { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.bb-anim__select { width: auto; min-height: 44px; padding-right: 12px; font-size: 16px; }
+.bb-anim__files { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bb-anim__file { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--bb-paper); border-radius: 10px; padding: 10px 12px; }
+.bb-anim__ftxt { display: grid; gap: 2px; min-width: 0; }
+.bb-anim__ftxt b { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.bb-anim__ftxt .bb-mono { font-size: 12px; overflow-wrap: anywhere; }
+a.bb-dl { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.bb-anim__na { font-size: 13px; color: var(--bb-ink-2); text-align: right; max-width: 15ch; }
+.bb-anim--kit { margin-top: 12px; }
+.bb-anim--kit[data-ready] { max-width: none; }
+.bb-anim--kit[data-ready] .bb-anim__files { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+@media (max-width: 559px) {
+  .bb-anim[data-ready] { grid-template-columns: 72px minmax(0, 1fr); padding: 12px; }
+  .bb-anim[data-ready] .bb-anim__pv { width: 72px; height: 72px; grid-row: auto; }
+  .bb-anim__ctl { grid-column: 1 / -1; }
+  .bb-anim__file { grid-template-columns: minmax(0, 1fr); }
+  .bb-anim__file .bb-dl { width: 100%; }
+  .bb-anim__na { text-align: left; max-width: none; }
+}
+.bb-anim__host { margin: 0; }
+.bb-anim__host .bb-mono { font-size: 12px; overflow-wrap: anywhere; }
+
+/* ---------------- v1.6.1: compact download rows on phones (assets/dl-face.js). At ≤600px every file row is one line of
+   work: the name and spec on the left, a 44 × 44 icon-only Download on the right (the word hides; the aria-label names
+   the file). Rows stay separated by whitespace on a tint, never hairlines. Desktop is unchanged: the icons only show here. */
+.bb-dl__i { display: none; flex: none; }
+@keyframes bb-dl-nudge { from { transform: translateY(-1.5px); } to { transform: translateY(1.5px); } }
+@media (max-width: 600px) {
+  .bb-dl:has(.bb-dl__t) { width: 44px; min-width: 44px; height: 44px; padding: 0; display: inline-grid; place-items: center; border-radius: 10px; }
+  .bb-dl:has(.bb-dl__t) .bb-dl__t { display: none; }
+  .bb-dl:has(.bb-dl__t) > .bb-dl__i { grid-area: 1 / 1; }
+  .bb-dl:not([data-state='saved']) > .bb-dl__i--arrow, .bb-dl[data-state='saved'] > .bb-dl__i--check { display: block; }
+  .bb-dl[data-state='busy'] > .bb-dl__i--arrow { animation: bb-dl-nudge 420ms var(--bb-ease-out) infinite alternate; }
+  .bb-dl[data-state='error'] { background: var(--bb-ink-2); }
+
+  /* the animated card's rows */
+  .bb-anim__file { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 8px 8px 8px 12px; }
+  .bb-anim__file .bb-dl { width: 44px; }
+  .bb-anim__ftxt { gap: 1px; line-height: 1.3; }
+  .bb-anim__ftxt b { font-size: 15px; }
+  /* file names wrap at their hyphens, not mid-word (the hosted URL keeps wrapping anywhere) */
+  .bb-anim__ftxt .bb-mono, .bb-file__txt [data-fname] { font-size: 12px; overflow-wrap: break-word; }
+  .bb-anim__ftxt .bb-file__spec { font-size: 12.5px; }
+  .bb-anim__ftxt .bb-file__spec, .bb-file__txt .bb-file__spec { text-wrap: pretty; }
+  .bb-anim__files { gap: 6px; grid-template-columns: minmax(0, 1fr); }
+  .bb-files { grid-template-columns: minmax(0, 1fr); }
+  .bb-anim__na { text-align: right; max-width: 11ch; font-size: 12.5px; }
+
+  /* the static file rows (setup pages): the preview, the name, the button, all on one row */
+  .bb-file { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; padding: 8px 8px 8px 10px; }
+  .bb-file .bb-dl { grid-column: auto; width: 44px; }
+  .bb-file__txt b { font-size: 15px; }
+  .bb-file__txt { line-height: 1.3; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .bb-dl[data-state='busy'] > .bb-dl__i--arrow { animation: none; opacity: .55; }
+}

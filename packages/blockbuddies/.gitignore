@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+.env
+.env*
+*.tgz
+.DS_Store
+npm-debug.log*
+
+# The name lists ship as src/names.js; never keep a second copy under test/.
+test/names.js

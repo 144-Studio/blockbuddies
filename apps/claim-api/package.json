@@ -1,0 +1,17 @@
+{
+  "name": "block-buddies-claim-api",
+  "private": true,
+  "type": "module",
+  "description": "Block Buddies TESTNET claim server (Base Sepolia 84532): GET /api/name, POST /api/claim, GET|POST /api/link",
+  "scripts": {
+    "test": "node test.mjs",
+    "bundle": "node bundle.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "1.9.1",
+    "viem": "2.57.10"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
