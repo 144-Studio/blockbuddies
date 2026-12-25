@@ -19,10 +19,16 @@ npm test --prefix packages/blockbuddies
 
 npm ci --ignore-scripts --prefix apps/claim-api
 node apps/claim-api/test.mjs --pure
-node apps/site/build.mjs
+node apps/site/build.mjs --changed
 ```
 
 The genome (v1) and the names (v1) are frozen: a change to either would change buddies people already have.
 
-The package is MIT licensed (see its `LICENSE`). The Block Buddies name and marks are not
-(see [`TRADEMARKS.md`](packages/blockbuddies/TRADEMARKS.md)).
+## License
+
+- **Code:** [MIT](LICENSE). That covers the package, website, claim service, contracts and word lists.
+- **Art** (the buddies the code draws): [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Not covered by either:** the Block Buddies name, wordmark and logo, and the ABX name and mark. See
+  [`TRADEMARKS.md`](packages/blockbuddies/TRADEMARKS.md).
+
+Third-party code and files, such as the packages this repo depends on, keep their own licenses.

@@ -1,14 +1,15 @@
 # Site
 
-`public/` is the site as it is served, v1.8.4. Edit the files there directly.
+`public/` is the site as it is served: v1.8.4, plus any changes waiting for the next deploy. Edit the files there directly.
 
 ```sh
 npm ci --ignore-scripts --prefix apps/claim-api   # once
-node apps/site/build.mjs                          # writes apps/site/dist
+node apps/site/build.mjs --changed                # writes apps/site/dist
 ```
 
 The build copies `public/`, bundles the claim service into `dist/api/`, and compares every file with
-`v1.8.4.sha256`. After an intended change, run it with `--changed` to list what differs.
+`v1.8.4.sha256`. `--changed` lists what differs, and fails only if a published image changed or is missing. Without it,
+any difference fails.
 
 - `public/r/` holds published image files at permanent addresses. Never change or remove one.
   `public/r/PUBLISHED.json` lists them.
