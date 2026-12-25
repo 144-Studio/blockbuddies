@@ -1,4 +1,5 @@
 # Published bytes are checked by hash: never convert line endings.
 * -text
-apps/site/public/** linguist-generated
+apps/site/public/r/** linguist-generated
+apps/site/public/og/** linguist-generated
 packages/blockbuddies/test/published/** linguist-generated
