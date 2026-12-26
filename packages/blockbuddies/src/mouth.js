@@ -318,6 +318,8 @@ export const PHRASE_SYL = [3, 9];
 export const PAUSE_MS = [200, 600];
 /** Reduced motion: hold each pose this long and snap (no tween, no face bounce, no blinks). */
 export const REDUCED_HOLD = 280;
+/** The longest utterance. Not exported, so render.js repeats it (the package root exports all of this file): keep them equal. */
+const SPEECH_MAX_MS = 600000;
 /** The 1.9 loop's two phrases in a 3.0s loop: also the default babble when render() gets no speech. */
 export const LOOP_MS = 3000;
 export const LOOP_WINDOWS = [[200, 1200], [1600, 2600]];
@@ -382,6 +384,8 @@ function phrasesOf(text) {
  *   blinkMs  how long a blink lasts (render.js BLINK_MS): no blink starts too late to finish
  */
 export function sequence({ seed = 0, text = null, ms = 3000, windows = null, tempo = 1, expr = 1, blinkMs = 180 } = {}) {
+  ms = !Number.isFinite(+ms) ? 3000 : +ms > SPEECH_MAX_MS ? SPEECH_MAX_MS : ms;
+  if (!Number.isFinite(+tempo)) tempo = 1;
   const R = rng(seed), phrases = [], syllables = [], blinks = [];
   const planned = text ? phrasesOf(text) : null;
   const plan = i => {

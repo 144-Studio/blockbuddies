@@ -5,6 +5,8 @@
 // motion) bounce 1.5% on every syllable, everyone else 3% on stressed syllables only.
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { genome, hashFromId, contrast, stream, css } from '../src/genome.js';
@@ -407,6 +409,81 @@ if (!isMainThread) {
       }
     }
     return `${seen} drawn blinks`;
+  });
+  // Runs checks (JS expressions) in their own processes, with a time limit; g is buddy-1.
+  const inOwnProcess = cases => {
+    const src = f => JSON.stringify(new URL(`../src/${f}.js`, import.meta.url).href);
+    for (let k = 0; k < 8; k++) {
+      const list = cases.filter((_, i) => i % 8 === k);
+      const code = `import { render, speechLength, speechBlinks } from ${src('render')}; import { sequence } from ${src('mouth')}; import { genome, hashFromId } from ${src('genome')}; const g = genome(hashFromId('buddy-1')), bad = [];\n${list.map(c => `if (!(${c})) bad.push(${JSON.stringify(c)});`).join('\n')}\nconsole.log(JSON.stringify(bad));`;
+      const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { timeout: 30000, encoding: 'utf8' });
+      assert(!r.error && r.status === 0, `${r.error ? r.error.code : r.stderr.slice(0, 300)} in: ${list.join(' | ').slice(0, 600)}`);
+      assert(r.stdout.trim() === '[]', r.stdout.slice(0, 600));
+    }
+    return `${cases.length} cases`;
+  };
+  await test('speech.ms: a finite number up to 600,000; anything else counts as not given', () => {
+    const len = (ms, o = "seed: 'a'") => `speechLength(g, { ${o}, ms: ${ms} })`, text = "text: 'Hi there.'";
+    return inOwnProcess([
+      ...Object.entries({ Infinity: 6000, '-Infinity': 6000, NaN: 6000, "'Infinity'": 6000, "'abc'": 6000, "''": 6000, null: 6000, undefined: 6000, 0: 6000, '-5': 1000, 999: 1000, 1000: 1000, "'3000'": 3000,
+        599999: 599999, 600000: 600000, 600001: 600000, "'600001'": 600000, '1e9': 600000, 'Number.MAX_VALUE': 600000 }).map(([ms, want]) => `${len(ms)} === ${want}`),
+      ...['Infinity', '-Infinity', 'NaN', "'abc'", '-5', '0', 'undefined'].map(ms => `${len(ms, text)} === speechLength(g, { ${text} })`),
+      ...Object.entries({ 599999: 599999, 600000: 600000, 600001: 600000, '1e9': 600000 }).map(([ms, want]) => `${len(ms, text)} === ${want}`),
+      ...['Infinity', 'NaN', '-5', "'abc'", '1e9'].map(ms => `render(g, { state: 'speaking', size: 96, t: 500, speech: { seed: 'a', ms: ${ms} } }).startsWith('<svg')`),
+    ]);
+  });
+  await test('speech.ms: render.js and mouth.js have the same limit', () => {
+    const limit = f => (readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8').match(/^const SPEECH_MAX_MS = (\d+);/m) || [])[1];
+    assert(limit('render') === '600000' && limit('mouth') === '600000', `render.js ${limit('render')}, mouth.js ${limit('mouth')}`);
+    assert(R.speechLength(genome(H(1)), { seed: 'a', ms: 1e9 }) === 600000 && sequence({ seed: 'a', ms: 1e9 }).ms === 600000, 'the limit is not applied');
+  });
+  await test('speech.ms: valid lengths talk exactly as in 1.10.1', () => {
+    const text = { text: 'Hi there.' };
+    for (let i = 0; i < 20; i++) for (const o of [{ seed: 'a' }, text]) for (const ms of [-5, 0, 1000, 2500, '3000', 6000, 45000, 600000]) for (const t of [0, 333, 1700, 5200]) {
+      const b = genome(H(i)), sp = { ...o, ms };
+      assert(JSON.stringify(speechAt(b, 96, sp, t)) === JSON.stringify(V101.speechAt(b, 96, sp, t)), `buddy-${i} ms ${ms} t ${t} differs from 1.10.1`);
+    }
+  });
+  await test('speech and time numbers: a value that is not finite counts as not given, and a very large one still draws', () => {
+    const sp = "speech: { seed: 'a' }", talk = `state: 'speaking', size: 96, ${sp}`;
+    const same = (a, b) => `JSON.stringify(${a}) === JSON.stringify(${b})`, clean = o => `!/NaN|Infinity/.test(render(g, { ${o} }))`;
+    const cases = [
+      ...['Infinity', 'NaN', "'abc'", '-Infinity'].map(v => same(`sequence({ seed: 'a', ms: ${v} })`, "sequence({ seed: 'a' })")),
+      ...['600001', '1e9', "'1e9'"].map(v => same(`sequence({ seed: 'a', ms: ${v} })`, "sequence({ seed: 'a', ms: 600000 })")),
+      ...['Infinity', 'NaN', "'abc'"].map(v => same(`sequence({ seed: 'a', tempo: ${v} })`, "sequence({ seed: 'a' })")),
+      ...['Infinity', '1e9'].map(v => `speechLength(g, { seed: 'a', ms: ${v} }) <= 600000`),
+      ...['Infinity', '1.78e12'].map(v => same(`speechBlinks(g, { seed: 'a' }, ${v})`, "speechBlinks(g, { seed: 'a' }, 3600000)")),
+      ...['Infinity', '-Infinity', 'NaN', "'abc'"].flatMap(v => [...STATES.map(s => `state: '${s}'`), ...MOODS.map(m => `mood: '${m}'`)].map(o => `render(g, { size: 96, ${sp}, ${o}, t: ${v} }) === render(g, { size: 96, ${sp}, ${o}, t: 0 })`)),
+      ...['1e12', '1.78e12', 'Number.MAX_SAFE_INTEGER'].flatMap(v => [clean(`${talk}, t: ${v}`), ...STATES.map(s => clean(`state: '${s}', size: 96, t: ${v}`))]),
+      clean(`state: 'idle', size: 96, t: 100, from: { ${talk}, t: Infinity }`),
+    ];
+    return inOwnProcess(cases);
+  });
+  await test('speech and time numbers: normal ones give the same output as 1.11.0 (pinned)', () => {
+    const talk = createHash('sha256'), blinks = createHash('sha256'), seq = createHash('sha256'), text = 'Hi there. All tests pass!';
+    for (let i = 0; i < 20; i++) {
+      const g = genome(H(i));
+      for (const t of [0, 333, 1700, 5200, 60000, 1800000, 3599000, 3599999, 3600000]) talk.update(render(g, { state: 'speaking', size: 96, t, speech: { seed: 'a' } }));
+      blinks.update(JSON.stringify(R.speechBlinks(g, { seed: 'a' }, 3600000)));
+    }
+    for (const o of [{}, { ms: 0 }, { ms: null }, { ms: '3000' }, { ms: -5 }, { ms: 1000 }, { ms: 45000 }, { ms: 600000 }, { text }, { text, ms: 0 }, { text: 'Hi', ms: 9000 }, { ms: 6000, tempo: 0.8 },
+      { ms: 6000, tempo: 1.3, expr: 1.1 }, { ms: 6000, tempo: '1.2' }, { ms: 6000, tempo: 0 }, { ms: 3000, windows: [[120, 1300], [1700, 2700]] }]) seq.update(JSON.stringify(sequence({ seed: 'a', ...o })));
+    assert(talk.digest('hex') === '9d1fea68ea1a59497a30402e840e90101aa7365be003031f0e4943490f32f532', 'speaking renders moved');
+    assert(blinks.digest('hex') === '8106a4812c447a86df10e9b4e5bcd310b7b2a2af97d897fd6a863a0258980e40', 'blinks moved');
+    assert(seq.digest('hex') === '6217f12d83c285811df494ea787994e89c544aa6b82a3d49960a57388a32e1f1', 'sequences moved');
+  });
+  await test('seeded speech past an hour: every buddy still blinks within its longest blink period', () => {
+    let worst = 0;
+    const speech = { seed: 'q1' }; // a babble with no blinks of its own, so only the resting ones can show
+    for (let i = 0; i < 20; i++) for (const from of [3600001, 1.78e12]) {
+      const g = genome(H(i)), max = { calm: 9000, bright: 6000, sly: 7000 }[behaviour(g).temperament];
+      for (let t = 0; t < 6000; t += 20) assert(speechAt(g, 96, speech, t).blink === 1, `buddy-${i}: this babble blinks by itself`);
+      let wait = 0;
+      while (wait <= max && Math.min(...pose(g, { state: 'speaking', size: 96, t: from + wait, speech }).pose.blinkY) >= 0.5) wait += 20;
+      assert(wait <= max, `buddy-${i} from ${from}: no blink in ${max} ms`);
+      worst = Math.max(worst, wait / max);
+    }
+    return `longest wait ${Math.round(worst * 100)}% of the period`;
   });
   await test("1.10.2 speech { hold: 'half' }: one half-open shape (the reduced player's unstressed shape; the small rig's half), no bounce, no blinks, never moves", () => {
     for (let i = 0; i < 100; i++) for (const size of [24, 36, 96, 160]) {

@@ -51,8 +51,8 @@
   "integrity": {
     "src/index.js": "sha384-HWFXbOi7b4Rlvxjg+rrGwLlPniisIVa4BfF4WDMxEbq4DRbbm4+R/+paEEqJddYD",
     "src/genome.js": "sha384-U/Xd2aE4Fg0HNqEgxxyO/C3AtlTmbwO6pX5ooHlwN7GLUDSV6KEI3Q4o5Rn7hGjd",
-    "src/render.js": "sha384-XhsmvWM2HU/v/N/RXRhrB/Xk/bbzV/FjwA+Gq2LX5KJKF2h/ibWvt6ymFNp3Re9s",
-    "src/mouth.js": "sha384-SWiIxMcpiOSJ5P6OamXnRiyzOba8dNPK8cmtesMd2IsfLZZHQATrqZimZm+ZJkWm",
+    "src/render.js": "sha384-VPwAmOweQ5AMU+u2lVIkNmmN/GzRfNvb6TbfrFmqbe6okG23OnV7g6bc7Hvfq6oZ",
+    "src/mouth.js": "sha384-X5v4ydosgJ3RdFcsR//0hXoJe/OvMHE1PGffnnE6tId9FPC3ohUo+zGcakfez2cF",
     "src/names.js": "sha384-kjmHbHIW1g9//7YE5JwadWvmwnDcHpAfIqLbPbb5SUS4rfMgMit5RnmdS13PhbNe",
     "src/life.js": "sha384-dY8x7d16LS9HDjwbYVXI2gwZ0y162rkGFG4XpmfG9q3ycNhcD/cSALHpdU4n8auC",
     "src/toy.js": "sha384-X4dsOXfdA5A9TV9E0TPbtQU/HdcehKnLjb1OhUQQgxu6vnXcudUdpTZpZRAKOhOq",
@@ -85,7 +85,7 @@
     "name": "Block Buddies",
     "creator": "144 Studio",
     "url": "https://blockbuddies.io/",
-    "version": "blockbuddies 1.11.0 (genome v1, names v1)",
+    "version": "blockbuddies 1.11.1 (genome v1, names v1)",
     "published": "https://blockbuddies.io/r/PUBLISHED.json",
     "license": "CC0-1.0"
   },

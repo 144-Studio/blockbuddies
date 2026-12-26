@@ -1137,7 +1137,7 @@ export function pose(g, opts = {}) {
   const motion = MOTION_MODES.includes(opts.motion) ? opts.motion : 'full', still = motion === 'still';
   const list = !!opts.list || size <= 32, engaged = !!(opts.hover || opts.focus);
   const X = resolveExpression(opts), R = rigOf(g), Bh = behaviour(g);
-  const t = Math.max(0, +opts.t || 0);
+  const t = Number.isFinite(+opts.t) ? Math.max(0, +opts.t) : 0;
   const looping = !still && LOOP_STATES.has(X.state) && (engaged || (!list && size >= 48));
   const rest = !!opts.rest; // 1.8: export stills: the mode's face and banner on the rest-pose body
   // 1.10: speaking talks (the sequencer) wherever it used to loop; still motion talks in snaps; a still never talks
@@ -1380,12 +1380,15 @@ const SPEAKERS = new Map();
  *   none                 the buddy's own babble loop: seed `${hash}:loop`, 3.0s, two phrases (the 1.9 loop's)
  *   { seed, ms }         a babble, looped every ms (default 6000)
  *   { text, seed? }      lip-syncs the text once (seed default `${hash}:say`), then rests on the closed line
+ * ms is a finite number, at most SPEECH_MAX_MS; anything else counts as not given.
  */
+const SPEECH_MAX_MS = 600000; // the same as in mouth.js
 function speakerOf(g, sp = null) {
   const S = mouthStyle(g.hash), text = sp && sp.text ? String(sp.text).slice(0, 2000) : null;
   const dflt = !sp || (sp.seed == null && !text);
   const seed = dflt ? `${g.hash}:loop` : sp.seed != null ? String(sp.seed) : `${g.hash}:say`;
-  const ms = dflt ? LOOP_MS : text ? Math.max(0, +sp.ms || 0) : Math.max(1000, +sp.ms || 6000);
+  const given = dflt ? 0 : +sp.ms, want = Number.isFinite(given) ? Math.min(given, SPEECH_MAX_MS) : 0;
+  const ms = dflt ? LOOP_MS : text ? Math.max(0, want) : Math.max(1000, want || 6000);
   const key = `${g.hash}|${seed}|${ms}|${text}`;
   let v = SPEAKERS.get(key);
   if (!v) {
@@ -1431,11 +1434,14 @@ function heldHalf(g, size) {
  *     the period forces the clock's first, a sequencer blink within 1.5 s after it is dropped, as is one within 1.5 s of
  *     another across a babble's loop wrap: no double blinks);
  *   - sly winks as it does at rest (its wink share, its side), seeded per clock blink.
- * A text runs its clock only while it plays (to the end of its sequence); a babble runs it for as long as it is held.
+ * A text runs its clock only while it plays (to the end of its sequence); a babble runs it for its first hour
+ * (SPEAK_CLOCK_MS). After that the resting blinks take over; they come straight from t and do not line up with the pauses.
  * Pure: the blinks are a function of the buddy and the utterance (built once, from t = 0, and cached with the speaker).
  */
 export const SPEAK_BLINK_SNAP = 1000;
 const SPEAK_BLINK_MIN = 1500;
+/** The blink clock covers the first hour of an utterance; then the resting blinks take over. */
+const SPEAK_CLOCK_MS = 3600000;
 const clockedSpeech = sp => !!sp && !sp.hold && (sp.seed != null || !!(sp.text && String(sp.text)));
 function speechClock(g, sp) {
   const v = speakerOf(g, sp);
@@ -1472,7 +1478,8 @@ function speechClock(g, sp) {
     }
     return { at: at == null ? Math.round(hi) : at, pause: false };
   };
-  C.extend = until => {
+  C.extend = to => {
+    const until = Math.min(to, SPEAK_CLOCK_MS);
     while (!C.done && (C.first || C.prev <= until)) {
       const P = Bh.blinkPeriod, nom = C.first ? Bh.blinkOffset : C.prev + P;
       const lo = Math.max(nom - SPEAK_BLINK_SNAP, C.first ? 0 : C.prev + SPEAK_BLINK_MIN), hi = Math.min(nom + SPEAK_BLINK_SNAP, C.prev + C.Tmax);
@@ -1498,24 +1505,25 @@ function speechClock(g, sp) {
   return C;
 }
 /**
- * 1.10.2: the blinks an utterance gets, up to `upTo` ms of speaking: [{ at, src: 'clock' | 'speech', pause, wink }] in
- * time order. 'speech' blinks are the sequencer's own (already in speechAt().blink); 'clock' ones are the temperament's.
+ * 1.10.2: the blinks an utterance gets, up to `upTo` ms of speaking (at most the first hour):
+ * [{ at, src: 'clock' | 'speech', pause, wink }] in time order. 'speech' blinks are the sequencer's own (already in speechAt().blink); 'clock' ones are the temperament's.
  * null for the default babble loop (no clock). For tests and tooling; pose() draws them.
  */
 export function speechBlinks(g, sp, upTo) {
   if (!clockedSpeech(sp)) return null;
+  upTo = Math.min(upTo, SPEAK_CLOCK_MS);
   const C = speechClock(g, sp), v = speakerOf(g, sp), L = v.loop ? v.ms : Infinity, sb = v.sp.seq.blinks;
   C.extend(upTo);
   const out = C.list.filter(b => b.at <= upTo).map(b => ({ at: b.at, src: 'clock', pause: b.pause, wink: b.wink }));
   for (let c = 0; (v.loop ? c * L : 0) <= upTo && (v.loop || c === 0); c++) for (const b of sb) { const at = v.loop ? b + c * L : b; if (at <= upTo && !C.mute.includes(at)) out.push({ at, src: 'speech', pause: true, wink: null }); }
   return out.sort((a, b) => a.at - b.at);
 }
-/** The clock's eye openness at ts ms into speaking: { active, mute, blink: [l, r] | null }; active while the clock runs, mute
- * over a sequencer blink it dropped. */
+/** The clock's eye openness at ts ms into speaking: { active, mute, blink: [l, r] | null }; active while the clock runs
+ * (at most the first hour; the resting blinks are off while it does), mute over a sequencer blink it dropped. */
 function speechClockAt(g, sp, ts) {
   const C = speechClock(g, sp);
   C.extend(ts);
-  const active = ts <= C.end, mute = C.mute.some(x => ts >= x && ts < x + BLINK_MS);
+  const active = ts <= C.end && ts <= SPEAK_CLOCK_MS, mute = C.mute.some(x => ts >= x && ts < x + BLINK_MS);
   for (let i = C.list.length - 1; i >= 0; i--) {
     const b = C.list[i];
     if (b.at > ts) continue;
