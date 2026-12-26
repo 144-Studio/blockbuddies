@@ -58,13 +58,16 @@ function restOf(style, side, tilt) {
   throw new Error(`mouth: unknown style ${style}`);
 }
 
+/** A cache key as its own string: one built from the caller's can keep theirs alive. Longer keys than KEY_MAX aren't cached. */
+const KEY_MAX = 1000, ownKey = s => JSON.parse(JSON.stringify(s));
 const STYLE_CACHE = new Map();
 /**
  * The mouth personality. Pure function of the hash. Draw order is frozen with the label:
  * style, side, width, curve, tilt, lop, tempo, expressiveness, seed.
  */
 export function mouthStyle(hash) {
-  if (STYLE_CACHE.has(hash)) return STYLE_CACHE.get(hash);
+  const key = String(hash);
+  if (STYLE_CACHE.has(key)) return STYLE_CACHE.get(key);
   const R = stream(hash, MOUTH_LABEL);
   const names = Object.keys(STYLES), wts = names.map(n => STYLES[n].weight);
   let x = R() * wts.reduce((a, b) => a + b, 0), style = names[names.length - 1];
@@ -80,8 +83,10 @@ export function mouthStyle(hash) {
   const r = restOf(style, side, tilt);
   const rest = { ...r, w: r.w * ws, c: r.c * cs, tl: r.tl * cs, tr: r.tr * cs };
   const S = { style, label: STYLES[style].label, side, ws, cs, tilt, lop, tempo, expr, seed, rest };
-  if (STYLE_CACHE.size > 4000) STYLE_CACHE.clear();
-  STYLE_CACHE.set(hash, S);
+  if (key.length <= KEY_MAX) {
+    if (STYLE_CACHE.size > 4000) STYLE_CACHE.clear();
+    STYLE_CACHE.set(ownKey(key), S);
+  }
   return S;
 }
 
@@ -320,6 +325,8 @@ export const PAUSE_MS = [200, 600];
 export const REDUCED_HOLD = 280;
 /** The longest utterance. Not exported, so render.js repeats it (the package root exports all of this file): keep them equal. */
 const SPEECH_MAX_MS = 600000;
+/** The most text (characters, the same as in render.js) and the most windows sequence() reads. */
+const TEXT_MAX = 2000, WINDOWS_MAX = 2000;
 /** The 1.9 loop's two phrases in a 3.0s loop: also the default babble when render() gets no speech. */
 export const LOOP_MS = 3000;
 export const LOOP_WINDOWS = [[200, 1200], [1600, 2600]];
@@ -377,15 +384,16 @@ function phrasesOf(text) {
 /**
  * sequence({ seed, text, ms, windows, tempo, expr, blinkMs }) -> { seed, ms, phrases, syllables, keys, blinks }
  *   seed     any string or number (per utterance)
- *   text     optional words to lip-sync; else it babbles
+ *   text     optional words to lip-sync (the first 2,000 characters); else it babbles
  *   ms       length (babble fills it; text runs as long as it needs unless ms caps it)
- *   windows  optional [[t0, t1], ...]: one phrase per window, timed to fill it (the 1.9 loop's two phrases)
+ *   windows  optional [[t0, t1], ...]: one phrase per window, timed to fill it (the 1.9 loop's two phrases); the first 2,000
  *   tempo    syllable rate factor (mouthStyle().tempo); expr amplitude factor (mouthStyle().expr)
  *   blinkMs  how long a blink lasts (render.js BLINK_MS): no blink starts too late to finish
  */
 export function sequence({ seed = 0, text = null, ms = 3000, windows = null, tempo = 1, expr = 1, blinkMs = 180 } = {}) {
   ms = !Number.isFinite(+ms) ? 3000 : +ms > SPEECH_MAX_MS ? SPEECH_MAX_MS : ms;
   if (!Number.isFinite(+tempo)) tempo = 1;
+  if (text) text = String(text).slice(0, TEXT_MAX);
   const R = rng(seed), phrases = [], syllables = [], blinks = [];
   const planned = text ? phrasesOf(text) : null;
   const plan = i => {
@@ -410,7 +418,7 @@ export function sequence({ seed = 0, text = null, ms = 3000, windows = null, tem
     const n = ph.syl.length;
     let durs = ph.syl.map((s, j) => clamp((SYL_MS[0] + R() * (SYL_MS[1] - SYL_MS[0])) / tempo, SYL_MS[0] * 0.85, SYL_MS[1] * 1.1) * (s.stress ? 1.2 : 1) * (j === n - 1 ? 1.35 : 1));
     if (windows) {
-      if (!windows[i]) break;
+      if (!windows[i] || i >= WINDOWS_MAX) break;
       const [w0, w1] = windows[i], sum = durs.reduce((a, b) => a + b, 0);
       durs = durs.map(d => (d * (w1 - w0)) / sum); t = w0;
     } else if (!planned && t + durs.reduce((a, b) => a + b, 0) > ms - 120) break;

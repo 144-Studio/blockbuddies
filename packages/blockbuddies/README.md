@@ -15,13 +15,13 @@ Node, Deno, Bun and workers.
 ## Install
 
 ```sh
-npm install --save-exact blockbuddies@1.11.1
+npm install --save-exact blockbuddies@1.11.2
 ```
 
 Pin the exact version. A new renderer version can change pixels, so upgrade on purpose.
-Package 1.11.1 checks the numbers given for speech and time. The renderer is still `bb-render 1.10.2`, and every
-buddy draws exactly as in 1.11.0. The one exception: after an hour of non-stop seeded speech, a buddy goes back to
-its resting blinks.
+Package 1.11.2 checks the numbers given for speech and time, and tightens the limits on speech. The renderer is still
+`bb-render 1.10.2`, and every buddy draws exactly as in 1.11.0. The one exception: after an hour of non-stop seeded
+speech, a buddy goes back to its resting blinks.
 
 ## Give an agent its buddy
 

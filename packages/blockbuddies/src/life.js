@@ -29,6 +29,8 @@ export const PACE = {
 };
 const between = (R, [a, b]) => a + R() * (b - a);
 const hashOf = x => (typeof x === 'string' ? x : x.hash);
+/** A cache key as its own string: one built from the caller's can keep theirs alive. Longer keys than KEY_MAX aren't cached. */
+const KEY_MAX = 1000, ownKey = s => JSON.parse(JSON.stringify(s));
 const cache = new Map();
 
 /** The segments of window k: [{ at, end, state, mood, event }] covering [k·W, (k+1)·W). Pure. */
@@ -59,8 +61,10 @@ export function lifeWindow(g, k, seed = 0) {
     push(between(R, P.gap), {});
   }
   if (t < end) push(end - t, {});
-  if (cache.size > 4000) cache.clear();
-  cache.set(key, segs);
+  if (key.length <= KEY_MAX) {
+    if (cache.size > 4000) cache.clear();
+    cache.set(ownKey(key), segs);
+  }
   return segs;
 }
 
@@ -99,8 +103,10 @@ export function soloOffset(g, seed = 0) {
       off = Math.floor(s.at - d) - P; found = true;
     }
   }
-  if (soloCache.size > 4000) soloCache.clear();
-  soloCache.set(key, off);
+  if (key.length <= KEY_MAX) {
+    if (soloCache.size > 4000) soloCache.clear();
+    soloCache.set(ownKey(key), off);
+  }
   return off;
 }
 /** A solo toy's schedule, on the caller's clock: t => lifeAt's expression with `until` back on that clock. */

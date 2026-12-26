@@ -1347,14 +1347,16 @@ export function blockAt(g, x, y, size = 96) {
 /* ---------------------------------------------------------------- 1.10: mouths (speaking only) */
 
 /** Is a point of the drawing (0..100, face-group coordinates) inside the face shape? (the mini rig: its inset face) */
-function inFace(g, mini, x, y) {
-  const D = g.derived, fb = D.blocks[D.fbI];
+function inFace(D, mini, x, y) {
+  const fb = D.blocks[D.fbI];
   let u, v;
   if (mini) { const o = (1 - MINI_INSET) / 2; u = (x / 100 - o) / MINI_INSET; v = (y / 100 - o) / MINI_INSET; }
   else { u = ((x / 100) * D.n - fb.c) / fb.w; v = ((y / 100) * D.n - fb.r) / fb.h; }
   const [pu, pv] = unrot([u, v], fb.rot);
   return insidePrim(fb.prim, pu, pv);
 }
+/** A cache key as its own string: one built from the caller's can keep theirs alive. Longer keys than KEY_MAX aren't cached in PLACES. */
+const KEY_MAX = 1000, ownKey = s => JSON.parse(JSON.stringify(s));
 const PLACES = new Map();
 /**
  * Where this buddy's speaking mouth sits at this size (mouth.js fitMouth on this renderer's eyes and face), cached per
@@ -1364,17 +1366,21 @@ export function mouthPlace(g, size) {
   const key = `${g.hash}${g.variant ? ':' + g.variant.id : ''}@${size}`;
   if (PLACES.has(key)) return PLACES.get(key);
   const D = g.derived, mini = size < MINI_SIZE, { eyes: E, e, sp } = eyeBoxes(g, size), T = lineStroke(e, size);
-  const ex = ((E[0].cx + E[1].cx) / 2) * 100, inside = (x, y) => inFace(g, mini, x, y);
+  const ex = ((E[0].cx + E[1].cx) / 2) * 100, inside = (x, y) => inFace(D, mini, x, y);
   const pl = fitMouth({
     S: mouthStyle(g.hash), size, caps: eyeCaps(E, T, BLINK_WIDEN), ex, ey: E[0].cy * 100, eh: E[0].h * 100,
     lo: (E[0].cx - E[0].w / 2) * 100 - ex, hi: (E[1].cx + E[1].w / 2) * 100 - ex, A0: 0.3 * sp * 100, T, inside,
   });
   Object.assign(pl, { mini, inside, lips: css(D.face.color), open: css((mini && g.variant && g.variant.mini) || D.blocks[D.fbI].tone) });
-  if (PLACES.size > 6000) PLACES.clear();
-  PLACES.set(key, pl);
+  if (key.length <= KEY_MAX) {
+    if (PLACES.size > 6000) PLACES.clear();
+    PLACES.set(ownKey(key), pl);
+  }
   return pl;
 }
-const SPEAKERS = new Map();
+/** The players in use. The cache holds at most 512, and at most SPEAKERS_MAX of speech (ms) plus key characters. */
+const SPEAKERS = new Map(), SPEAKERS_MAX = 6000000;
+let speakersHeld = 0;
 /**
  * The player for an utterance. speech (pose/render opts.speech):
  *   none                 the buddy's own babble loop: seed `${hash}:loop`, 3.0s, two phrases (the 1.9 loop's)
@@ -1393,9 +1399,13 @@ function speakerOf(g, sp = null) {
   let v = SPEAKERS.get(key);
   if (!v) {
     const seq = sequence({ seed, text, ms, windows: dflt ? LOOP_WINDOWS : null, tempo: S.tempo, expr: S.expr, blinkMs: BLINK_MS });
+    seq.seed = seq.text = null; // the player doesn't need them, and they can keep the caller's whole string alive
     v = { sp: speaker(seq, S, { blink: blinkOpen }), loop: !text, ms: seq.ms };
-    if (SPEAKERS.size > 512) SPEAKERS.clear();
-    SPEAKERS.set(key, v);
+    const held = v.ms + key.length;
+    if (held <= SPEAKERS_MAX) { // one too big to keep leaves the others in place
+      if (SPEAKERS.size >= 512 || speakersHeld + held > SPEAKERS_MAX) { SPEAKERS.clear(); speakersHeld = 0; }
+      SPEAKERS.set(ownKey(key), v); speakersHeld += held;
+    }
   }
   return v;
 }

@@ -13,6 +13,7 @@ import { genome, hashFromId, contrast, stream, css } from '../src/genome.js';
 import * as R from '../src/render.js';
 import * as OLD from './render-1.8.2.js';
 import * as V101 from './render-1.10.1.js';
+import { lifeAt, soloOffset } from '../src/life.js';
 import { Raster } from './raster.js';
 import {
   mouthStyle, mouthParams, speakShapes, outlinePts, eyeCaps, gapTo, gapFloor, insideFace, clampSide, mouthLook, fitParams,
@@ -458,6 +459,73 @@ if (!isMainThread) {
       clean(`state: 'idle', size: 96, t: 100, from: { ${talk}, t: Infinity }`),
     ];
     return inOwnProcess(cases);
+  });
+  await test('speech limits: many long utterances and long seeds fit in a small heap, and draw the same afterwards', () => {
+    const src = f => JSON.stringify(new URL(`../src/${f}.js`, import.meta.url).href);
+    const code = `import { render, speechLength } from ${src('render')}; import { genome, hashFromId } from ${src('genome')};
+      const g = genome(hashFromId('buddy-1')), draw = () => render(g, { state: 'speaking', size: 96, t: 4321, speech: { seed: 'a' } }), before = draw();
+      for (let i = 0; i < 100; i++) speechLength(g, { seed: 'm' + i, ms: 600000 });
+      for (let i = 0; i < 150; i++) speechLength(g, { seed: String(i).padEnd(2e6, 'x') });
+      console.log(draw() === before);`;
+    const r = spawnSync(process.execPath, ['--max-old-space-size=200', '--input-type=module', '-e', code], { timeout: 60000, encoding: 'utf8' });
+    assert(!r.error && r.status === 0 && r.stdout.trim() === 'true', r.error ? r.error.code : `exit ${r.status} ${r.stdout.trim()} ${r.stderr.slice(0, 200)}`);
+  });
+  await test("caches: none of them keeps the caller's whole string, not even through a short piece of it", () => {
+    const src = f => JSON.stringify(new URL(`../src/${f}.js`, import.meta.url).href);
+    // large strings can sit outside the heap, so external memory counts too
+    const code = `import { render, speechLength } from ${src('render')}; import { genome, hashFromId } from ${src('genome')};
+      import { mouthStyle } from ${src('mouth')}; import { lifeAt, soloOffset } from ${src('life')};
+      const h = hashFromId('buddy-1'), g = genome(h), held = () => { gc(); gc(); const m = process.memoryUsage(); return (m.heapUsed + m.external) / 1e6; };
+      let n = 0; // every string is new: 5 MB each
+      const big = (head = '') => Buffer.from((head + 'v' + n++ + '-').padEnd(5e6, 'x')).toString('latin1'), cut = () => big().slice(0, 40), cutHash = () => big(hashFromId('h' + n)).slice(0, 66);
+      const talk = (v, speech) => render(v, { state: 'speaking', size: 96, t: 500, speech });
+      const cases = {
+        'text': () => talk(g, { text: big() }), 'text, cut': () => talk(g, { text: cut() }),
+        'seed': () => talk(g, { seed: big() }), 'seed, cut': () => talk(g, { seed: cut() }), 'speechLength seed, cut': () => speechLength(g, { seed: cut() }),
+        'variant': () => talk(genome(h, { variant: big() })), 'variant, cut': () => talk(genome(h, { variant: cut() })),
+        'life seed': () => lifeAt(g, 5000, big()), 'life seed, cut': () => lifeAt(g, 5000, cut()), 'life hash, cut': () => lifeAt(cutHash(), 5000),
+        'solo seed': () => soloOffset(g, big()), 'solo seed, cut': () => soloOffset(g, cut()),
+        'genome hash, cut': () => talk(genome(cutHash())), 'mouthStyle hash, padded': () => mouthStyle(hashFromId('p' + n++).padEnd(5e6, ' ')), 'mouthStyle hash, cut': () => mouthStyle(cutHash()),
+      };
+      talk(g); lifeAt(g, 5000); soloOffset(g);
+      const out = {};
+      for (const [k, f] of Object.entries(cases)) { const before = held(); for (let i = 0; i < 20; i++) f(); out[k] = Math.round(held() - before); }
+      console.log(JSON.stringify(out));`;
+    const r = spawnSync(process.execPath, ['--expose-gc', '--input-type=module', '-e', code], { timeout: 120000, encoding: 'utf8' });
+    assert(!r.error && r.status === 0, r.error ? r.error.code : r.stderr.slice(0, 200));
+    const out = Object.entries(JSON.parse(r.stdout)), bad = out.filter(([, mb]) => mb >= 40);
+    assert(out.length === 15 && !bad.length, `20 strings of 5 MB: ${bad.map(([k, mb]) => `${k} held ${mb} MB`).join('; ')}`);
+    return `${out.length} ways, 20 strings of 5 MB each: at most ${Math.max(...out.map(x => x[1]))} MB held`;
+  });
+  await test('caches: an id, seed or hash too long to cache still gives the same answer every time', () => {
+    const long = 'x'.repeat(5000), g = genome(H(1)), v = genome(H(1), { variant: long }), draw = () => render(v, { state: 'speaking', size: 96, t: 4321 });
+    assert(draw() === draw(), 'variant');
+    assert(JSON.stringify(lifeAt(g, 5000, long)) === JSON.stringify(lifeAt(g, 5000, long)) && soloOffset(g, long) === soloOffset(g, long), 'life');
+    assert(JSON.stringify(mouthStyle(H(1).padEnd(5000, ' '))) === JSON.stringify(mouthStyle(H(1))), 'mouthStyle');
+  });
+  await test('speech limits: the speaker cache holds at most 512, and one too big to keep leaves the others in place', () => {
+    const { set } = Map.prototype, g = genome(H(1));
+    let cache = null, most = 0;
+    Map.prototype.set = function (k, v) { const r = set.call(this, k, v); if (typeof k === 'string' && k.startsWith(`${g.hash}|cache-`)) { cache = this; most = Math.max(most, this.size); } return r; };
+    try {
+      R.speechLength(g, { seed: 'cache-a' });
+      const key = [...cache.keys()].find(k => k.startsWith(`${g.hash}|cache-a|`)), kept = cache.get(key), size = cache.size;
+      assert(kept, 'a normal speaker is not cached');
+      R.speechLength(g, { seed: 'cache-big'.padEnd(6000001, 'x') });
+      assert(cache.get(key) === kept && cache.size === size, 'an oversized speaker changed the cache');
+      for (let i = 0; i < 1100; i++) R.speechLength(g, { seed: `cache-${i}`, ms: 1000 });
+      assert(most === 512, `the cache held ${most}`);
+    } finally { Map.prototype.set = set; }
+  });
+  await test('speech limits: sequence() reads the first 2,000 characters and the first 2,000 windows', () => {
+    const text = 'Hi there. '.repeat(1000), windows = Array.from({ length: 5000 }, (_, i) => [i * 300, i * 300 + 200]), same = (a, b) => JSON.stringify(sequence(a)) === JSON.stringify(sequence(b));
+    for (const ms of [0, 3000, 600000]) {
+      assert(same({ seed: 'a', text, ms }, { seed: 'a', text: text.slice(0, 2000), ms }), `text, ms ${ms}`);
+      assert(same({ seed: 'a', windows, ms }, { seed: 'a', windows: windows.slice(0, 2000), ms }), `windows, ms ${ms}`);
+    }
+    for (const [t, s] of [[12345, '12345'], [['Hi there', 'now'], 'Hi there,now']]) assert(same({ seed: 'a', text: t }, { seed: 'a', text: s }), `text ${s} as a ${typeof t}`);
+    assert(sequence({ seed: 'a', windows, ms: 600000 }).phrases.length === 2000, 'windows are not capped at 2,000');
+    assert(!same({ seed: 'a', text: text.slice(0, 1990), ms: 0 }, { seed: 'a', text: text.slice(0, 2000), ms: 0 }), 'text is cut before 2,000');
   });
   await test('speech and time numbers: normal ones give the same output as 1.11.0 (pinned)', () => {
     const talk = createHash('sha256'), blinks = createHash('sha256'), seq = createHash('sha256'), text = 'Hi there. All tests pass!';
