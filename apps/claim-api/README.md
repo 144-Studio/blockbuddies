@@ -18,9 +18,9 @@ Set these in the host's environment, never in a file here.
 | Name | Used for |
 |---|---|
 | `BB_CHAIN_ID` | Must be `84532` |
-| `BB_RPC_URL` | Optional. The RPC must serve archive reads |
+| `BB_RPC_URL` | The RPC, which must serve archive reads. Defaults to `https://sepolia.base.org`, where some claims and links get a 503: checking a full day of logs takes too many calls there |
 | `BB_ATTESTER_KEY` | Signs claims |
-| `BB_RELAYER_KEY` | Pays gas for claims |
+| `BB_RELAYER_KEY` | Pays gas for claims. Must differ from `BB_ATTESTER_KEY` |
 | `BB_LINK_RELAYER_KEY` | Pays gas for links. Must differ from the other two |
 
 ## Build and test

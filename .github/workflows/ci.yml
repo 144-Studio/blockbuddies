@@ -1,0 +1,100 @@
+name: ci
+
+# Checks only: nothing here publishes or deploys. No job has secrets, and nothing runs on pull_request_target.
+# Actions are pinned by commit SHA.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  package:
+    name: package (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        node: [20.20.2, 22.23.4, 24.22.2]
+    defaults:
+      run:
+        working-directory: packages/blockbuddies
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: no install scripts, no dependencies, only the expected files
+        run: |
+          npm run check
+          test ! -e package-lock.json
+          test ! -e node_modules
+      - run: npm test
+      - run: npm run smoke
+      - name: the packed file installs and draws a buddy
+        run: |
+          mkdir "$RUNNER_TEMP/scratch"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          cp scripts/smoke.mjs "$RUNNER_TEMP/scratch/"
+          cd "$RUNNER_TEMP/scratch"
+          npm init -y > /dev/null
+          npm install --ignore-scripts "$RUNNER_TEMP"/blockbuddies-*.tgz
+          node smoke.mjs
+
+  site:
+    name: site and claim service
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2 # the pull request's merge commit and its parents
+      - name: published images are only ever added
+        if: github.event_name == 'pull_request'
+        run: |
+          # HEAD^1 is the base branch. --no-renames shows a rename as a deletion.
+          changed=$(git diff --no-renames --diff-filter=a --name-status HEAD^1 HEAD -- apps/site/public/r ':(exclude)apps/site/public/r/PUBLISHED.json')
+          if [ -n "$changed" ]; then
+            echo "Files in apps/site/public/r are permanent. This pull request changes or removes:"
+            echo "$changed"
+            exit 1
+          fi
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.22.2
+      - name: the genome and names copies match the package
+        run: |
+          cmp packages/blockbuddies/src/genome.js apps/site/public/vendor/genome.js
+          cmp packages/blockbuddies/src/names.js apps/site/public/vendor/names.js
+          cmp packages/blockbuddies/src/names.js apps/names/names.js
+          cmp packages/blockbuddies/src/names.js apps/fn-card/card/vendor/names.js
+      - run: npm ci --ignore-scripts --prefix apps/claim-api
+      - run: node apps/claim-api/test.mjs --pure
+      - run: node apps/site/build.mjs --changed
+
+  contracts:
+    name: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.7.1
+      - run: forge soldeer install
+      - run: forge test --no-match-path 'test/*.fork.t.sol'

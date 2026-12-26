@@ -1,0 +1,30 @@
+name: Bug
+description: Something is broken or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Found a security problem? Please don't post it here. Use **Report a vulnerability** on the Security tab."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is it?
+      options: [npm package, Website, Claiming or linking, Contracts, Docs, Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: If a buddy looks wrong, include its name.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+  - type: input
+    id: versions
+    attributes:
+      label: Version
+      description: Package version, and your browser or Node version

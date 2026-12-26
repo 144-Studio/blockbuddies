@@ -1,7 +1,8 @@
 // Builds the site into apps/site/dist: the static files in public/ plus the claim API bundles from ../claim-api.
 //   npm ci --ignore-scripts --prefix apps/claim-api     (once)
 //   node apps/site/build.mjs                            build, then compare every file with v1.8.4.sha256
-//   node apps/site/build.mjs --changed                  build after an intended change: list differences, don't fail
+//   node apps/site/build.mjs --changed                  build after an intended change: list differences, and fail only if a published
+//                                                       image in r/ changed or went missing
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -30,3 +31,6 @@ const diff = [
 ];
 console.log(diff.length ? diff.join('\n') : `${got.size} files, all identical to v1.8.4`);
 if (diff.length && !process.argv.includes('--changed')) process.exit(1);
+// r/ is permanent. PUBLISHED.json is its list, which grows.
+const broken = diff.filter(l => /^(missing|changed) +r\//.test(l) && !l.endsWith(' r/PUBLISHED.json'));
+if (broken.length) { console.error(`published images must never change:\n${broken.join('\n')}`); process.exit(1); }
