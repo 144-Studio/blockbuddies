@@ -1,4 +1,4 @@
-// v1.8: Link your agent (research/link-your-agent-brief.md: security's M1–M4, the canonical message, the final rules).
+// v1.8: Link your agent.
 // Imported by claim.js, which owns the status line; this module owns the link state, the key mark and the link sheet.
 // No innerHTML, no inline styles or handlers. Nothing pasted here is ever sent, logged, stored or shown back.
 //

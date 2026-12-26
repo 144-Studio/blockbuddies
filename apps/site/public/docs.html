@@ -115,8 +115,8 @@ GET /r/1.4/&lt;hash&gt;.svg                 <span class="c">pinned renderer vers
 
     <h2 id="core">Core</h2>
     <p>Zero dependencies, no network, no DOM, no clock, no <code>Math.random</code>. These are the signatures of the renderer this site runs.</p>
-<pre class="bb-code">npm install --save-exact blockbuddies@1.11.0</pre>
-    <p>Pin the exact version. A new version can change pixels, so upgrade on purpose.</p>
+<pre class="bb-code">npm install --save-exact blockbuddies@1.11.2</pre>
+    <p>Pin the exact version. A new version can change pixels, so upgrade on purpose. The package and the renderer have separate version numbers. The renderer's only changes when the drawing does.</p>
 <pre class="bb-code">import { nicknameForId, nameHash } from "blockbuddies/names";
 import { genome, render } from "blockbuddies";
 
@@ -133,6 +133,7 @@ render(g, { art: true, size: 1000 });               <span class="c">// the print
       <li><code>list: true</code> (or any size ≤ 32) never loops. <code>hover</code> or <code>focus</code> lets a loop run.</li>
       <li><code>motion</code>: <code>full</code>, <code>active-only</code> or <code>still</code>. Use <code>still</code> under reduced motion: every pose and glyph stays, only movement goes.</li>
     </ul>
+    <p>The buddies you draw are <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: use them for anything. That doesn't cover the Block Buddies <a href="/TRADEMARKS.md">name or logo</a>. The code is under the <a href="/LICENSE">MIT license</a>.</p>
 
     <h2 id="react">React <span class="bb-tag">not published yet</span></h2>
 <pre class="bb-code"><span class="c">// BlockBuddy and useLiveState are in the React package (not published yet)</span>

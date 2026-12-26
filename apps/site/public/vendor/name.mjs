@@ -1,4 +1,4 @@
-// M-013 name rules for the any-name share card (security conditions 1–3, decisions.md 2026-10-21 22:40).
+// Name rules for typed names (the claim service uses check()).
 //
 //   check(raw) → { ok: false }                              404, no card (condition 1)
 //              | { ok: true, slug, name, blocked: false }   draw it
@@ -22,8 +22,7 @@ const URLISH = new Set(['http', 'https', 'www']);
 
 // Condition 2, whole words (or whole phrases) that get the generic card: slurs, sexual and hate words, and
 // impersonation (AI vendors and products, platforms, this studio and its people, staff-sounding words).
-// Kept short and plain on purpose; security-auditor owns additions. Sources: names/rules.mjs BAD (the slur and
-// explicit part), names.js JUNCTION, FREEZE-REVIEW.md M6.
+// Kept short and plain on purpose.
 const words = s => s.trim().split(/\s+/);
 export const BLOCK_WORDS = new Set(words(`
   nigger nigga niggers negro coon coons jigaboo spic spick wetback beaner chink gook jap kike yid gyp wop dago kraut
@@ -46,13 +45,13 @@ export const BLOCK_SUBSTRINGS = words(`nigg fuck shit faggot whore dildo jizz hi
   anthropic openai chatgpt claude`);
 
 // A joined entry (killyourself, privatekey, dmme) also catches the spaced form: spans() joins adjacent words.
-// Scam cards (security must-fix 2): a domain word or a crypto-scam word, as a whole word (or several words run together,
+// Scam cards: a domain word or a crypto-scam word, as a whole word (or several words run together,
 // "Air Drop" = airdrop) → the generic card. Whole words only: "sol" must not hit "solar", "io" must not hit "ion".
 export const DOMAIN_WORDS = new Set(words(`com net org io xyz app link site`));
 export const SCAM_WORDS = new Set(words(`airdrop claim giveaway reward bonus presale whitelist mint seed phrase seedphrase wallet
   drainer connect verify send eth btc usdt sol privatekey secretkey mnemonic rugpull drain dmme recover refund unlock`));
 
-// Leetspeak (security must-fix 1): the block checks also run on folded copies. 1 is tried as both i and l, and each
+// Leetspeak: the block checks also run on folded copies. 1 is tried as both i and l, and each
 // copy is tried with and without v→u (so "fvck" folds, and "pr1vate" still reads private).
 // $ and @ never get past condition 1, but fold them anyway in case that filter ever loosens.
 const LEET = { 0: 'o', 3: 'e', 4: 'a', 5: 's', 7: 't', 8: 'b', 9: 'g', $: 's', '@': 'a' };
@@ -76,7 +75,7 @@ function hit(v, wordSets, phrases, substrings) {
     || substrings.some(s => v.replace(/ /g, '').includes(s));
 }
 
-// Generator names that still get the generic card (security, 2026-10-22): "swankeris" / "swankermine" read as wanker.
+// Generator names that still get the generic card: "swankeris" / "swankermine" read as wanker.
 export const ALWAYS_BLOCK = new Set(['swank eris', 'swank ermine']);
 
 // Slurs and impersonation (condition 2). check() skips both lists for a name the frozen generator can produce (two list
@@ -85,7 +84,7 @@ export const ALWAYS_BLOCK = new Set(['swank eris', 'swank ermine']);
 export function blocked(n) {
   return variants(n).some(v => hit(v, [BLOCK_WORDS, PHRASES_JOINED], BLOCK_PHRASES, BLOCK_SUBSTRINGS));
 }
-// Domains and crypto scams (must-fix 2).
+// Domains and crypto scams.
 export function scammy(n) {
   return variants(n).some(v => hit(v, [DOMAIN_WORDS, SCAM_WORDS], [], []));
 }

@@ -1,6 +1,6 @@
 // v1.5: the "Hand it to your agent" prompt for a /setup/<key> page. Pure, no DOM: setup.js uses it on the page and
 // tools/prompt-run.mjs uses it in the tests, so the text we test is the text people copy.
-// A name only reaches the prompt through safeName (security, v1.5.1): the any-name card's own check() (vendor/name.mjs,
+// A name only reaches the prompt through safeName: the any-name card's own check() (vendor/name.mjs,
 // a read-only copy of fn-card/lib/name.mjs: the strict character filter, names v1 normalize, the leet fold, the slur,
 // impersonation, domain and scam lists, ALWAYS_BLOCK), then at most 3 words. Anything refused, blocked or longer gives
 // the default buddy, and nothing of what was typed is echoed. One name filter for the card and the prompt.
