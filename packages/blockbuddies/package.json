@@ -1,6 +1,6 @@
 {
   "name": "blockbuddies",
-  "version": "1.11.0",
+  "version": "1.11.2",
   "description": "Block Buddies: a deterministic genome, a zero-dependency SVG renderer and the frozen v1 names for little block avatars. bb-render 1.10.2, genome v1, names v1.",
   "license": "MIT",
   "author": "144 Studio, LLC",

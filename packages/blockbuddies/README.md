@@ -15,12 +15,13 @@ Node, Deno, Bun and workers.
 ## Install
 
 ```sh
-npm install --save-exact blockbuddies@1.11.0
+npm install --save-exact blockbuddies@1.11.2
 ```
 
 Pin the exact version. A new renderer version can change pixels, so upgrade on purpose.
-Package 1.11.0 adds `blockbuddies/names`; the renderer is still `bb-render 1.10.2`, so every
-buddy draws exactly as in 1.10.2.
+Package 1.11.2 checks the numbers given for speech and time, and tightens the limits on speech. The renderer is still
+`bb-render 1.10.2`, and every buddy draws exactly as in 1.11.0. The one exception: after an hour of non-stop seeded
+speech, a buddy goes back to its resting blinks.
 
 ## Give an agent its buddy
 
@@ -72,7 +73,10 @@ render(g, { size: 96, art: true });           // full poster art (print, paper, 
 `render(g, opts)` options: `size` (px, default 36; under 24 draws the mini face crop),
 `scheme` (`'light'` | `'dark'`: the page behind it; the tile itself looks the same on both, scheme sets the backdrop and the art margin), `state`, `mood`, `event` (`'celebrate'`), `crop`
 (`'tile'` | `'pad'` | `'bleed'`), `t` and `motion` (`'full'` | `'active-only'` | `'still'`)
-for animation frames, `speech` (`{ seed, text }`) for lip sync, `art`, `caption`.
+for animation frames, `speech` (`{ seed, text, ms }`, `ms` up to 600,000) for lip sync, `art`, `caption`.
+
+**Pass `render` only objects made by `genome()`.** To draw someone else's buddy, take its hash and call
+`genome(hash)` yourself. Never pass on a genome object you were sent.
 
 The header comment of each file in `src/` documents the full API.
 
