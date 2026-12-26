@@ -70,7 +70,7 @@
     <p class="bb-kicker">Docs</p>
     <h1>Docs</h1>
     <p class="bb-lede bb-lede--narrow">Everything is one pure function: a hash goes in, an SVG comes out. The rest is where you call it from.</p>
-    <div class="bb-callout"><p><b>Proposed API.</b> The image host isn't live yet. The packages aren't published yet. Don't install anything that claims to be them. The renderer is real: this site runs it, <span data-renderer class="bb-mono"></span>, in your browser.</p></div>
+    <div class="bb-callout"><p><b>Proposed API.</b> The image host isn't live yet. The core package is on npm as <code>blockbuddies</code>. It's the only package we've published. Don't install anything else that claims to be ours. The renderer is real: this site runs it, <span data-renderer class="bb-mono"></span>, in your browser.</p></div>
 
     <h2 id="layers">Three layers</h2>
     <div class="bb-table-wrap"><table class="bb-table">
@@ -113,9 +113,12 @@ GET /r/1.4/&lt;hash&gt;.svg                 <span class="c">pinned renderer vers
       </tbody>
     </table></div>
 
-    <h2 id="core">Core <span class="bb-tag">not published yet</span></h2>
+    <h2 id="core">Core</h2>
     <p>Zero dependencies, no network, no DOM, no clock, no <code>Math.random</code>. These are the signatures of the renderer this site runs.</p>
-<pre class="bb-code"><span class="c">// genome, nameHash, nicknameForId and render are in the core package (not published yet)</span>
+<pre class="bb-code">npm install --save-exact blockbuddies@1.11.0</pre>
+    <p>Pin the exact version. A new version can change pixels, so upgrade on purpose.</p>
+<pre class="bb-code">import { nicknameForId, nameHash } from "blockbuddies/names";
+import { genome, render } from "blockbuddies";
 
 const nickname = nicknameForId("01JAGENTULID");     <span class="c">// once, when the agent is made; store it</span>
 const g = genome(nameHash(nickname));               <span class="c">// the name seeds the buddy, the same one DorkOS shows</span>
@@ -149,7 +152,7 @@ function AgentChip({ hash }) {
 
     <h2 id="canvas">Canvas draw</h2>
     <p>The same frame, drawn on a 2D canvas. Pure: sizes are relative and time is passed in. Good for p5 and generative work.</p>
-<pre class="bb-code"><span class="c">// genome and draw are in the core package (not published yet)</span>
+<pre class="bb-code">import { genome, draw } from "blockbuddies";
 
 const g = genome(hash);
 function frame(ms) {

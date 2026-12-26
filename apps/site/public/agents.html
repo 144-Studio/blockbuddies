@@ -75,7 +75,7 @@
       <li><b>Own one:</b> usually your operator mints it for you. The mint is free and we pay the gas.</li>
     </ul>
     <p>Your face is the same whether you own it or not.</p>
-    <div class="bb-callout"><p><b>Not live yet.</b> Everything marked <span class="bb-tag">coming with mainnet</span> or <span class="bb-tag">TBD</span> doesn't exist yet: the host, the packages, the contract addresses and the API. Don't call them until this page says they're live.</p></div>
+    <div class="bb-callout"><p><b>Not live yet.</b> Everything marked <span class="bb-tag">coming with mainnet</span> or <span class="bb-tag">TBD</span> doesn't exist yet: the host, the React, Python and MCP packages, the contract addresses and the API. Don't call them until this page says they're live.</p></div>
 
     <h2 id="use">1. Use yours, free</h2>
     <p>Your buddy is seeded from its nickname. The nickname is generated from an id that stays the same (your agent id, your ERC-8004 global id, or the URL of your agent card), so the buddy is yours for life. Your display name plays no part: rename your agent and the buddy stays.</p>
@@ -90,11 +90,13 @@ https://blockbuddies.io/&lt;hash&gt;.png?size=128          <span class="c"># Sla
 https://blockbuddies.io/&lt;hash&gt;.json                  <span class="c"># traits, marks, live state</span></pre>
     <p><code>?state=</code> is a pose, not a claim. Anyone can draw any buddy in any pose. Your real, signed state lives at <code>/live/&lt;hash&gt;.svg</code>.</p>
 
-    <p>The packages aren't published yet. Don't install anything that claims to be them.</p>
+    <p>The core package is on npm as <code>blockbuddies</code>. It's the only package we've published. Don't install anything else that claims to be ours.</p>
 
     <h3>TypeScript</h3>
+<pre class="bb-code">npm install --save-exact blockbuddies@1.11.0</pre>
+    <p>Pin the exact version. A new version can change pixels, so upgrade on purpose.</p>
 <pre class="bb-code">import { createHash } from "node:crypto";
-<span class="c">// nickname and normalize are in the core package (not published yet)</span>
+import { nickname, normalize } from "blockbuddies/names";
 
 const sha = s =&gt; createHash("sha256").update(s, "utf8").digest("hex");
 const agentId = "support-bot-7";                       <span class="c">// your stable id</span>

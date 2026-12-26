@@ -28,7 +28,7 @@ npm run check --prefix packages/blockbuddies
 
 npm ci --ignore-scripts --prefix apps/claim-api
 node apps/claim-api/test.mjs --pure
-node apps/site/build.mjs --changed    # lists every file that differs from v1.8.4
+node apps/site/build.mjs --changed    # lists every file that differs from v1.8.5
 ```
 
 For contracts, see `contracts/README.md`.
