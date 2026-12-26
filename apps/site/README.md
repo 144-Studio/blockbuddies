@@ -15,3 +15,21 @@ any difference fails.
   `public/r/PUBLISHED.json` lists them.
 - `public/vendor/` is the copy of the renderer, names and exporters that the pages load.
 - `public/vercel.json` holds the headers, redirects and function limits.
+
+## Checks
+
+`checks/` makes sure that a change to the site doesn't break what people already use. CI runs all of it. After a build:
+
+```sh
+node --test apps/site/checks/checks.test.mjs       # the checks' own tests
+node apps/site/checks/addresses.mjs                # every published page, in-page link, file and redirect still works
+node apps/site/checks/seo.mjs                      # titles, share tags and the sitemap
+npm ci --ignore-scripts --prefix apps/site/checks  # once
+node apps/site/checks/a11y.mjs                     # axe-core in your own Chrome, in light and dark
+```
+
+- **Added a page?** Run `addresses.mjs update` to save its address. The list never drops an entry by itself.
+- **Changed a documentation page's title or tags on purpose?** Run `seo.mjs update`.
+- **`addresses.mjs live <origin>`** checks the same list against a running site.
+- **`addresses.mjs compare <build> <build>`** lists every file that differs between two builds.
+- **Accessibility problems we already know about** are in `checks/config.mjs`. Fix one and delete it; don't add to the list.

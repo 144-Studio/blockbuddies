@@ -1,55 +1,76 @@
 # Site migration plan
 
-**Goal:** the same site at the same addresses, built with Next.js and Fumadocs. **Not started.** The live site stays on
-the static files in `apps/site/public` until step 5.
+**Goal:** the documentation pages, at the same addresses, built with Next.js and Fumadocs. The claim pages stay as they
+are, and the documentation pages gain the most: a shared source, navigation and search.
+
+**Status:** the baseline checks are in place (step 1). No page has moved, and the live site still comes from
+`apps/site/public`. The reasons are in [the decision record](adr/0001-nextjs-and-fumadocs.md).
+
+## What moves
+
+| Pages | Built by | Security policy |
+|---|---|---|
+| `/docs`, `/agents`, `/setup` and the 19 guides at `/setup/<platform>` | Next.js | One per page (below) |
+| Home, `/buddy`, the 298 buddy pages at `/b/<name>`, the 404 page | No change | No change |
+| The claim service at `/api/name`, `/api/claim` and `/api/link` | No change | No change |
+| Everything else: `/r/`, `/og/`, `/assets/`, `/vendor/`, `/setup/*.md`, `llms.txt`, icons | Copied as it is | No change |
+
+One script joins the two sets of files into `apps/site/dist`.
+
+**A link from a new page to any other page loads that page in full.** Next.js can change pages without a reload, and the
+browser would then keep the first page's policy. The build fails if a new page uses Next.js's own link component for an
+address outside the 22.
 
 ## What must not change
 
-| Today | Rule |
-|---|---|
-| Page addresses, with no `.html` and no trailing slash | Same address, same status code |
-| 298 buddy pages at `/b/<name>` | Same address, title, share image and structured data. The `.png` beside each page stays too |
-| Setup guides at `/setup/<name>`, and their agent versions at `/setup/<name>.md` | Both stay. The `.md` files stay byte-identical |
-| Images in `/r/`, share cards in `/og/` | Served as plain files, byte-identical, with the same headers |
-| `/api/name`, `/api/claim`, `/api/link` | Same built files, same limits |
-| 614 redirects and 11 header rules in `vercel.json` | Same results |
-| `llms.txt`, `sitemap.xml`, `robots.txt`, icons | Same addresses |
+`apps/site/checks` holds the list and fails when something on it stops working. See [the site's README](../apps/site/README.md).
 
-## Decide first: scripts and the security policy
+- **Addresses:** every page, with no `.html` and no trailing slash. Every file that people or agents fetch.
+- **In-page targets**, such as `/docs#core` and `/agents#own`.
+- **614 redirects.**
+- **`/setup/<platform>?name=<name>`** opens the guide for that name.
+- **`/setup/*.md`:** byte-identical, still sent as `text/markdown`.
+- **`/r/`:** permanent and byte-identical, with the same headers.
+- **Titles, descriptions, canonical links, share tags and structured data** on the 22 pages.
 
-The site allows scripts only from its own files (`script-src 'self'`). Next.js puts inline scripts in static pages, which
-that policy blocks. Per-request nonces would mean giving up static pages. Next.js has an experimental integrity (SRI)
-option for script files, but its own inline scripts still need an answer.
+## Security policy on the 22 pages
 
-So step 1 is a small test, not a page. Try, in this order:
+- **Scripts:** `script-src 'self'`, plus a hash for each inline script on that page. Never `'unsafe-inline'`.
+- **Styles:** `style-src 'self'`, plus the hash of the page's style block, and `style-src-attr 'unsafe-inline'`.
 
-1. Static pages with the inline scripts allowed by hash
-2. Next.js's experimental options for avoiding inline scripts
-
-The policy blocks inline styles as well (`style-src 'self'`), so check those in the same test. Don't add
-`'unsafe-inline'` for scripts. If neither works, stop and rethink before moving pages.
-
-## Decide first: static export or not
-
-A Next.js static export doesn't support redirects or headers in its own config. They'd have to stay in `vercel.json`,
-where they are now. That's the smallest change, so start there.
+Each address gets exactly one policy, and an address without a rule of its own gets today's. The build takes the hashes
+from the finished HTML, and fails on an inline script or style with no hash, or an `on…=` attribute.
 
 ## Steps
 
-Each step is its own pull request, and the live site doesn't change until step 5.
+Each step is its own pull request. The live site doesn't change before step 6.
 
-1. **Test:** one plain page and one Fumadocs page, passing the current security policy in a real browser.
-2. **Address check:** a script that takes every address in the sitemap, every redirect and a sample of `/r/`, and compares
-   status, headers, title and share tags between the old and new builds. CI runs it.
-3. **Docs and guides:** `/docs`, `/agents` and `/setup/*` in Fumadocs. Fumadocs can build its
-   search index ahead of time, so search needs no server. Check it works under the security policy.
-4. **Everything else:** home, `/buddy`, `/b/*` and the 404 page. The interactive code in `assets/` moves over as it is first;
-   tidy it later. The renderer and names come from the npm package once the drawings are shown to be identical.
-5. **Switch:** a preview, a design check and a security check, then a maintainer deploys. The old build stays ready to
-   restore.
+1. **Baseline checks**, run on today's site: addresses, in-page targets, redirects, search tags and accessibility.
+2. **The Next.js project** in its own folder, with its own lockfile and one plain page. Built in CI, not published.
+3. **`/docs` and `/agents`:** same words, same live buddies.
+4. **The 20 setup pages.**
+5. **Joining and headers:** the joining script and the per-page policies, behind a setting that's off.
+6. **The switch:** turn the setting on. A maintainer deploys.
+7. **Clean-up:** remove the 22 old HTML files, once the live checks pass.
 
-## Done means
+## Checks before the switch
 
-- The address check finds no differences that weren't agreed.
-- Pages work with a keyboard, with reduced motion, and in light and dark.
-- Pages load at least as fast as today, measured on the home page and one buddy page.
+| Check | Pass means |
+|---|---|
+| Addresses, in-page targets, redirects | Nothing missing, same destinations |
+| Two builds, compared file by file | Every file outside the 22 pages is identical. `vercel.json` differs only in the policy rules |
+| Text comparison | Same words on all 22 pages, apart from intended changes |
+| Chromium, WebKit and Firefox, plus Safari by hand | No policy violations, in light and dark. The name field, downloads, search and in-page links work |
+| Hostile text in `?name=` | It only ever shows as text |
+| From a new page to a buddy page | The buddy page loads in full, under today's policy |
+| JavaScript off | All text is readable |
+| Preview | Each address sends exactly one policy, the right one |
+| Search tags and accessibility | Same tags, no new problems |
+
+## Going back
+
+- **Fast:** restore the previous deployment.
+- **Lasting:** turn the setting off. This works until step 7.
+
+Go back if an address, redirect or in-page link breaks, a page reports a policy violation, a file outside the 22 pages
+changes, or the claim flow behaves differently.
