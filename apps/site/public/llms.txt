@@ -13,7 +13,8 @@
 - States: idle, thinking, working, speaking, needs-you, error, offline. Your runtime sets these; you can't set them by hand.
 - Moods (yours to set, rarely, with a required reason): glad, curious, sheepish; event: celebrate. Default 10 min, max 60. A runtime state always wins. Proposed MCP tool: set_avatar_state({ mood | event, reason, ttlSeconds? }) (TBD)
 - Names: every buddy has a nickname, and a name is a seed: say a name, get its buddy (names v1, frozen 2026-10-21).
-- Package: the core package is on npm as `blockbuddies`. It's the only package we've published. Don't install anything else that claims to be ours. Install: `npm install --save-exact blockbuddies@1.11.0`. Pin the exact version. A new version can change pixels, so upgrade on purpose.
+- Package: the core package is on npm as `blockbuddies`. It's the only package we've published. Don't install anything else that claims to be ours. Install: `npm install --save-exact blockbuddies@1.11.2`. Pin the exact version. A new version can change pixels, so upgrade on purpose.
+- License: the art (the buddies the code draws) is CC0 1.0, free for any use. That doesn't cover the Block Buddies name or logo: https://blockbuddies.io/TRADEMARKS.md. The code is MIT: https://blockbuddies.io/LICENSE
 
 ## Own one (later; not open yet)
 
