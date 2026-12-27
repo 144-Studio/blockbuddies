@@ -40,7 +40,7 @@
 #nd-docs-layout > a[href='#nd-page'] { display: none; }
 .bb-doc { display: block; padding-top: 0; }
 .bb-setup__hero { padding-top: 0; }
-@media (max-width: 1099.98px) { .bb-setup__hero { grid-template-columns: minmax(0, 1fr); } } /* the menu takes some of the width */
+@media (max-width: 999.98px) { .bb-setup__hero { grid-template-columns: minmax(0, 1fr); } } /* the menu takes some of the width */
 
 /* The menus: tint instead of lines, the header's left and right edges, and slim, because the words need the width. */
 @media (min-width: 768px) { #nd-docs-layout { --fd-sidebar-width: 212px !important; padding-inline: calc(var(--bb-gutter) - 24px); } }
