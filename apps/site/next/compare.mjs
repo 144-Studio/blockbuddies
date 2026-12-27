@@ -4,7 +4,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decode, readTags } from '../checks/pages.mjs';
+import { DOCS } from '../checks/config.mjs';
+import { decode, pages, readTags } from '../checks/pages.mjs';
 import { compareTags } from '../checks/seo.mjs';
 import { NEXT_PAGES } from './pages.mjs';
 
@@ -14,9 +15,9 @@ const plain = (text) => decode(text.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' '
 /** Every way a new page says something other than today's. */
 export function differences(path, today, now) {
   const problems = [];
-  const article = /<article>([\s\S]*?)<\/article>/.exec(today)?.[1].trim();
-  if (!article) return [`${path}: today's page has no <article>`];
-  if (now.split(article).length !== 2) problems.push(`${path}: the words or markup aren't today's`);
+  const words = (/<article>([\s\S]*?)<\/article>/.exec(today) ?? /<main\b[^>]*>([\s\S]*?)<\/main>/.exec(today))?.[1].trim();
+  if (!words) return [`${path}: today's page has no <article> or <main>`];
+  if (now.split(words).length !== 2) problems.push(`${path}: the words or markup aren't today's`);
   for (const tag of ['header', 'footer']) {
     const part = first(today, new RegExp(`<${tag}\\b[\\s\\S]*?</${tag}>`));
     if (!part || !now.includes(part)) problems.push(`${path}: the ${tag} isn't today's`);
@@ -30,8 +31,12 @@ export function differences(path, today, now) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const read = (...at) => { const file = join(import.meta.dirname, ...at); return existsSync(file) ? readFileSync(file, 'utf8') : ''; };
-  const problems = NEXT_PAGES.flatMap((p) => differences(p, read('../public', `${p}.html`), read('out', `${p}.html`)));
+  const now = (p) => { const file = join(import.meta.dirname, 'out', `${p}.html`); return existsSync(file) ? readFileSync(file, 'utf8') : ''; };
+  const today = new Map([...pages(join(import.meta.dirname, '../public'))].filter(([p]) => DOCS(p)));
+  const problems = [
+    ...[...today.keys()].filter((p) => !NEXT_PAGES.includes(p)).map((p) => `${p}: not in pages.mjs`),
+    ...NEXT_PAGES.flatMap((p) => differences(p, today.get(p) ?? '', now(p))),
+  ];
   for (const p of problems) console.error(`  ${p}`);
   console.log(problems.length ? `compare: ${problems.length} difference(s)` : `compare: ${NEXT_PAGES.length} page(s) say the same as today's`);
   process.exitCode = problems.length ? 1 : 0;

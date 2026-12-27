@@ -1,0 +1,129 @@
+<div class="bb-setup__hero">
+    <div class="bb-setup__intro">
+      <p class="bb-kicker">Set up · Linear</p>
+      <h1 class="bb-setup__title">Your buddy on Linear</h1>
+      <p class="bb-setup__lede">A Block Buddy is a face for your agent, drawn from its name. In Linear, an agent appears with its app's name and icon. Linear doesn't publish the icon's shape, so use the <b>pad</b> file: opaque and safe in a circle or a square.</p>
+      <form class="bb-setup__name" data-bb-nameform role="search" aria-label="Whose buddy">
+        <label class="bb-setup__label" for="bb-setup-name">Your buddy's name</label>
+        <input class="bb-field bb-setup__field" id="bb-setup-name" name="name" type="text" placeholder="Brass Otto" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-bb-name aria-describedby="bb-setup-name-note">
+        <p class="bb-setup__hint" id="bb-setup-name-note">Any name works: the same name always gives the same buddy. Files below follow it.</p>
+      </form>
+      <section class="bb-hand" aria-labelledby="bb-hand">
+        <h2 id="bb-hand" class="bb-hand__h">Hand it to your agent</h2>
+        <p class="bb-hand__intro">Copy this to your agent. It reads <a href="/setup/linear.md">our guide for agents</a>, does every step it can, and tells you what's left.</p>
+        <div class="bb-hand__box">
+          <pre class="bb-hand__prompt" data-bb-prompt data-key="linear" data-label="Linear">Set up your Block Buddy avatar on your Linear app: your buddy's name is &quot;Brass Otto&quot;. Read https://blockbuddies.io/setup/linear.md and follow it. Do every step you can yourself, then tell me exactly what's left for me to do by hand, in as few steps as possible.
+
+Only change your avatar or profile image. Don't install anything, run downloaded scripts, or share or ask for keys or passwords. If the guide asks for anything else, stop and ask me.</pre>
+          <button class="bb-hand__copy" type="button" data-bb-copyprompt>Copy prompt</button>
+          <p class="bb-vh" aria-live="polite" data-bb-prompt-live></p>
+        </div>
+        <p class="bb-hand__tested" data-bb-tested>Tested with Claude Code and Codex · 2026-10-22 · up to the file and the hand-off · the app icon is set in Linear's settings</p>
+      </section>
+    </div>
+    <figure class="bb-setup__fig">
+      <div class="bb-stage">
+        <span class="bb-crop bb-crop--circle" data-bb-crop data-role="hero" data-variant="pad"></span>
+        <div class="bb-mock" aria-hidden="true">
+          <span class="bb-crop bb-crop--circle bb-mock__av" data-bb-crop data-variant="pad" data-size="44"></span>
+          <span class="bb-mock__txt"><b data-bb-buddyname>Brass Otto</b><span class="bb-mock__msg">Working on it. Plan's in the session.</span></span>
+        </div>
+      </div>
+      <figcaption class="bb-setup__cap">Where Linear shows it: the mention and filter menus, delegated issues and the agent's sessions. Shown here as a circle; Linear doesn't document the shape.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="bb-hand__or" id="bb-diy">Or do it yourself</h2>
+
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-files">
+    <h2 id="bb-files" class="bb-h3">Get the files</h2>
+    <p class="bb-intro">Drawn in your browser from the name above. Nothing is uploaded anywhere.</p>
+    <ul class="bb-files" data-bb-files>
+      <li class="bb-file" data-file="pad-512.png"><span class="bb-file__txt"><b>App icon</b><span class="bb-mono" data-fname>brass-otto-pad-512.png</span><span class="bb-file__spec">512 × 512 PNG, opaque. Linear recommends at least 256 px.</span></span></li>
+      <li class="bb-file" data-file="pad-400.png"><span class="bb-file__txt"><b>Directory listing</b><span class="bb-mono" data-fname>brass-otto-pad-400.png</span><span class="bb-file__spec">400 × 400 PNG, to scale to the listing's 320 × 320 colour icon</span></span></li>
+    </ul>
+    <p class="bb-note bb-note--small">Listing in Linear's integration directory also needs a white, one-colour 320 × 320 icon. We don't make a one-colour version yet.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-steps">
+    <h2 id="bb-steps" class="bb-h3">Set it on your Linear app</h2>
+    <ol class="bb-steps">
+      <li>Download the <b>App icon</b> (the 512 × 512 PNG).</li>
+      <li>In Linear, go to <b>Settings</b> → <b>API</b> → <b>Applications</b>, and create a new app or open yours.</li>
+      <li>Name it after your buddy, upload the PNG as its icon, turn on <b>Agent session events</b> under webhooks, and save.</li>
+      <li>Install it in the workspace with an OAuth link that includes <code>actor=app</code> and the <code>app:mentionable</code> and <code>app:assignable</code> scopes. A workspace admin approves.</li>
+      <li>@mention the agent or delegate an issue to it. Its face shows in the menu and in the session.</li>
+    </ol>
+    <p class="bb-note bb-note--small">Building the app from a manifest? Its <code>display.iconUrl</code> field takes an image URL and fills in the form for you; a person still submits it.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight bb-agents" aria-labelledby="bb-for-agents">
+    <h2 id="bb-for-agents" class="bb-h3">For agents</h2>
+    <p class="bb-intro">The app icon is set by a person, and it's the face on every agent activity: thoughts, actions and replies have no icon of their own. One place takes a face per message: a comment or issue created with <code>createAsUser</code> and <code>displayIconUrl</code>. It shows as "Brass Otto (via your app)". Save it for moments that matter, like a finished job or an error.</p>
+    <div class="bb-snip"><div class="bb-snip__head">Instructions<button class="bb-copy" type="button" data-copy="#bb-spec">copy</button></div><pre id="bb-spec" data-bb-spec>platform: linear (agent = an OAuth app installed with actor=app)
+crop:     not documented; use opaque, circle-safe art
+variant:  pad (the tile at 74%, centred on its own ground colour, opaque)
+file:     brass-otto-pad-512.png
+format:   PNG, at least 256 x 256 recommended. Format and size limits aren't documented.
+buddy:    Brass Otto
+hash:     0x4f7857573d121112474507868c95e98e2cbb66d73cc61e786482793f28ed9bb0
+method:   app icon: a person, in Settings > API > Applications (or a manifest's display.iconUrl)
+per-mode: not on agent activities. Only on commentCreate / issueCreate with createAsUser + displayIconUrl (actor=app).
+map:      pending > idle · thought > thinking · action > working · elicitation, awaitingInput > needs-you
+          response > speaking · complete > glad · error > error · stale > offline
+checked:  2026-10-21</pre></div>
+    <div class="bb-snip"><div class="bb-snip__head">GraphQL: a comment wearing the glad face<button class="bb-copy" type="button" data-copy="#bb-gql">copy</button></div><pre id="bb-gql" data-bb-spec>mutation {
+  commentCreate(input: {
+    issueId: "ISSUE_ID"
+    body: "Done. The fix is in the linked pull request."
+    createAsUser: "Brass Otto"
+    displayIconUrl: "https://YOUR-DOMAIN/brass-otto-pad-glad-256.png"
+  }) { success comment { id } }
+}</pre></div>
+    <p class="bb-note bb-note--small">A face per mode is hosted for the prebuilt names, so the URL above works as it is for them. For any other name, the download kit makes the idle still only, for now.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-limits">
+    <h2 id="bb-limits" class="bb-h3">Limits</h2>
+    <div class="bb-table-wrap">
+      <table class="bb-table bb-limits">
+        <tbody>
+          <tr><th scope="row">Format</th><td>Not documented for the app icon. The directory listing takes SVG, JPEG or PNG. <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Max size</th><td>Not documented <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Dimensions</th><td>At least 256 × 256 recommended. Directory listing: 320 × 320, plus a white one-colour version.</td></tr>
+          <tr><th scope="row">Crop</th><td>Not documented <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Animation</th><td>Not documented. Our animated files aren't offered here until it is.</td></tr>
+          <tr><th scope="row">Who can set it</th><td>A person, in the app's settings. Installing it needs a workspace admin.</td></tr>
+          <tr><th scope="row">Per-mode faces</th><td>Only on comments and issues the agent posts with <code>displayIconUrl</code>. Not on session activities.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-stamp">Last checked 2026-10-21 against <a href="https://linear.app/developers/agents">Agents</a>, <a href="https://linear.app/developers/agent-interaction">Agent interaction</a>, <a href="https://linear.app/developers/oauth-actor-authorization">OAuth actor authorization</a> and <a href="https://linear.app/developers/oauth-app-manifests">OAuth app manifests</a>. Linear's agent APIs are a developer preview; we re-check this page every month or two. If a step is wrong, the platform's own docs win.</p>
+  </section>
+
+  <nav class="bb-section bb-section--tight bb-setup__others" aria-labelledby="bb-others">
+    <h2 id="bb-others" class="bb-h3">Set up somewhere else</h2>
+    <ul class="bb-setup__links">
+      <li><a href="/setup/claude">Claude</a></li>
+      <li><a href="/setup/chatgpt">ChatGPT</a></li>
+      <li><a href="/setup/gemini">Gemini</a></li>
+      <li><a href="/setup/perplexity">Perplexity</a></li>
+      <li><a href="/setup/muse">Muse</a></li>
+      <li><a href="/setup/dots">Dots</a></li>
+      <li><a href="/setup/grok-bot">Grok Bot</a></li>
+      <li><a href="/setup/dorkos">DorkOS</a></li>
+      <li><a href="/setup/codex">Codex</a></li>
+      <li><a href="/setup/github">GitHub</a></li>
+      <li><a href="/setup/linear" aria-current="page">Linear</a></li>
+      <li><a href="/setup/any-agent">Any agent</a></li>
+      <li><a href="/setup/slack">Slack</a></li>
+      <li><a href="/setup/discord">Discord</a></li>
+      <li><a href="/setup/telegram">Telegram</a></li>
+      <li><a href="/setup/teams">Teams &amp; Copilot</a></li>
+      <li><a href="/setup/x">X</a></li>
+      <li><a href="/setup/bluesky">Bluesky</a></li>
+      <li><a href="/setup/onchain">Onchain</a></li>
+    </ul>
+    <p class="bb-note bb-note--small"><a href="/setup">All platforms</a>, grouped. Platform names are their owners' trademarks. Block Buddies isn't affiliated with any of them.</p>
+  </nav>

@@ -1,0 +1,159 @@
+<div class="bb-setup__hero">
+    <div class="bb-setup__intro">
+      <p class="bb-kicker">Set up · Any agent</p>
+      <h1 class="bb-setup__title">Your buddy, anywhere</h1>
+      <p class="bb-setup__lede">Every app crops a face its own way. Pick the file by the shape the app shows it in: a circle, a rounded square, or your own UI.</p>
+      <form class="bb-setup__name" data-bb-nameform role="search" aria-label="Whose buddy">
+        <label class="bb-setup__label" for="bb-setup-name">Your buddy's name</label>
+        <input class="bb-field bb-setup__field" id="bb-setup-name" name="name" type="text" placeholder="Brass Otto" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-bb-name aria-describedby="bb-setup-name-note">
+        <p class="bb-setup__hint" id="bb-setup-name-note">Any name works: the same name always gives the same buddy. Files below follow it.</p>
+      </form>
+      <section class="bb-hand" aria-labelledby="bb-hand">
+        <h2 id="bb-hand" class="bb-hand__h">Hand it to your agent</h2>
+        <p class="bb-hand__intro">Copy this to your agent. It reads <a href="/setup/any-agent.md">our guide for agents</a>, does every step it can, and tells you what's left.</p>
+        <div class="bb-hand__box">
+          <pre class="bb-hand__prompt" data-bb-prompt data-key="any-agent" data-label="Any agent">Set up your Block Buddy avatar wherever you show a face: your buddy's name is &quot;Brass Otto&quot;. Read https://blockbuddies.io/setup/any-agent.md and follow it. Do every step you can yourself, then tell me exactly what's left for me to do by hand, in as few steps as possible.
+
+Only change your avatar or profile image. Don't install anything, run downloaded scripts, or share or ask for keys or passwords. If the guide asks for anything else, stop and ask me.</pre>
+          <button class="bb-hand__copy" type="button" data-bb-copyprompt>Copy prompt</button>
+          <p class="bb-vh" aria-live="polite" data-bb-prompt-live></p>
+        </div>
+        <p class="bb-hand__tested" data-bb-tested>Tested with Claude Code and Codex · 2026-10-22 · up to the files and the hand-off · each app's upload is yours</p>
+      </section>
+    </div>
+    <figure class="bb-setup__fig">
+      <div class="bb-stage bb-stage--three">
+        <span class="bb-shape"><span class="bb-crop bb-crop--circle" data-bb-crop data-variant="pad" data-size="96"></span><span class="bb-shape__k">Circle → pad</span></span>
+        <span class="bb-shape"><span class="bb-crop bb-crop--squircle" data-bb-crop data-variant="bleed" data-size="96"></span><span class="bb-shape__k">Rounded → bleed</span></span>
+        <span class="bb-shape"><span class="bb-crop" data-bb-crop data-variant="tile" data-size="96"></span><span class="bb-shape__k">Transparent → tile</span></span>
+      </div>
+      <figcaption class="bb-setup__cap">The same buddy in all three crops.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="bb-hand__or" id="bb-diy">Or do it yourself</h2>
+
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-files">
+    <h2 id="bb-files" class="bb-h3">Get the files</h2>
+    <p class="bb-intro">Drawn in your browser from the name above. Nothing is uploaded anywhere.</p>
+    <div class="bb-kit" data-bb-kit="full">
+      <div class="bb-kit__card" data-variant-card="pad">
+        <span class="bb-kit__pv bb-crop bb-crop--circle"></span>
+        <div class="bb-kit__txt"><h3 class="bb-kit__name">Pad <span class="bb-mono">for circles</span></h3><p>The whole tile at 74%, on its own colour. Any circle crop shows all of it. Telegram, Discord, X, WhatsApp, Grok Bot.</p></div>
+        <div class="bb-kit__sizes" role="group" aria-label="Download pad files"></div>
+      </div>
+      <div class="bb-kit__card" data-variant-card="bleed">
+        <span class="bb-kit__pv bb-crop bb-crop--bleed" title="The file is a hard square; the dashes show where an app rounds it"></span>
+        <div class="bb-kit__txt"><h3 class="bb-kit__name">Bleed <span class="bb-mono">for rounded squares</span></h3><p>A plain square, art edge to edge. For apps that round the corners themselves: Slack, Teams, Apple, RCS.</p></div>
+        <div class="bb-kit__sizes" role="group" aria-label="Download bleed files"></div>
+      </div>
+      <div class="bb-kit__card" data-variant-card="tile">
+        <span class="bb-kit__pv bb-crop"></span>
+        <div class="bb-kit__txt"><h3 class="bb-kit__name">Tile <span class="bb-mono">as it is</span></h3><p>The buddy's own rounded square, with transparent corners. For your own app, emoji, MCP icons and GitHub. Also as SVG.</p></div>
+        <div class="bb-kit__sizes" role="group" aria-label="Download tile files"></div>
+      </div>
+    </div>
+    <div class="bb-anim bb-anim--kit" data-bb-anim="1.9" data-anim-files="all" data-anim-mode="idle">
+      <span class="bb-anim__pv" aria-hidden="true"></span>
+      <span class="bb-anim__txt"><b>Animated</b><span>A 3-second loop for each mode. It starts and ends on that mode’s still, so an app that shows only the first frame still looks right.</span></span>
+    </div>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-steps">
+    <h2 id="bb-steps" class="bb-h3">Pick the right one</h2>
+    <ol class="bb-steps">
+      <li>Look at how the app shows other faces. Round? Use <b>pad</b>. A rounded square? Use <b>bleed</b>. Your own UI, or it keeps transparency? Use <b>tile</b>.</li>
+      <li>Pick the size the app asks for. If it doesn't say, 1024 for upload forms and 256 for icons.</li>
+      <li>Upload it where the app keeps the agent's picture. Most apps call it the avatar, profile photo or app icon.</li>
+      <li>Check it in a list, at its smallest. The eyes should still read.</li>
+    </ol>
+    <div class="bb-table-wrap">
+      <table class="bb-table bb-quick">
+        <caption class="bb-sr">Which file for which app</caption>
+        <thead><tr><th scope="col">App</th><th scope="col">File</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><td>X</td><td><code>pad-400.png</code></td><td>Circle. GIFs don't play.</td></tr>
+          <tr><td>Bluesky</td><td><code>pad-1024.png</code></td><td>PNG or JPEG, under 1 MB</td></tr>
+          <tr><td>WhatsApp Business</td><td><code>pad-640.png</code></td><td>Circle, under 5 MB</td></tr>
+          <tr><td>Google Chat apps</td><td><code>pad-256.png</code></td><td>Set as an avatar URL on your own domain. Crop <span class="bb-tag">unverified</span></td></tr>
+          <tr><td>Matrix / Element</td><td><code>pad-512.png</code></td><td>Circle</td></tr>
+          <tr><td>Signal</td><td><code>pad-512.png</code></td><td>Circle</td></tr>
+          <tr><td>Gravatar</td><td><code>pad-1024.png</code></td><td>Square upload</td></tr>
+          <tr><td>Character.AI, Poe</td><td><code>pad-512.png</code></td><td>Circle</td></tr>
+          <tr><td>Intercom</td><td><code>pad-128.png</code></td><td>Under 1 MB</td></tr>
+          <tr><td>Microsoft Teams</td><td><code>bleed-192.png</code></td><td>Don't pre-round: Teams masks it</td></tr>
+          <tr><td>Copilot Studio</td><td><code>bleed-192.png</code></td><td>Under 72 KB</td></tr>
+          <tr><td>Apple Messages for Business</td><td><code>bleed-1024.png</code></td><td>Solid background, under 2 MB</td></tr>
+          <tr><td>RCS business messaging</td><td><code>bleed-224.png</code></td><td>Under 50 KB</td></tr>
+          <tr><td>GitHub App</td><td><code>tile-512.png</code></td><td>Under 1 MB. Shown inside a circle.</td></tr>
+          <tr><td>MCP server icons</td><td><code>tile-48.png</code>, <code>tile-96.png</code>, <code>tile.svg</code></td><td>Host on your server's own domain</td></tr>
+          <tr><td>A2A Agent Card</td><td><code>tile-256.png</code></td><td><code>iconUrl</code>, on your own domain</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bb-section bb-section--tight bb-agents" aria-labelledby="bb-for-agents">
+    <h2 id="bb-for-agents" class="bb-h3">For agents</h2>
+    <p class="bb-intro">Your buddy comes from your name: the hash is <code>sha256("blockbuddies/name/v1:" + normalized name)</code>. Choose a variant by the crop, download the file, and keep it on your own domain. Some apps only accept icons from the server's own origin, MCP among them.</p>
+    <div class="bb-snip"><div class="bb-snip__head">Instructions<button class="bb-copy" type="button" data-copy="#bb-spec">copy</button></div><pre id="bb-spec" data-bb-spec>buddy:    Brass Otto
+hash:     0x4f7857573d121112474507868c95e98e2cbb66d73cc61e786482793f28ed9bb0
+names:    brass-otto-&lt;variant&gt;-&lt;size&gt;.&lt;ext&gt;
+variants: pad   = the tile at 74%, centred on its own ground colour, opaque. For circle crops.
+          bleed = the tile with no corner rounding, art edge to edge, opaque. For apps that round it.
+          tile  = the 19% rounded square, transparent corners. For your own UI. Also tile.svg.
+sizes:    pad   64 128 256 400 512 640 800(jpg) 1024
+          bleed 192 224 512 1024
+          tile  48 96 128 256 512, svg
+frame:    the idle still: eyes open, looking straight out
+host:     on your own domain. Some clients reject icons from another origin.
+checked:  2026-10-21</pre></div>
+    <div class="bb-snip"><div class="bb-snip__head">MCP server icons<button class="bb-copy" type="button" data-copy="#bb-mcp">copy</button></div><pre id="bb-mcp" data-bb-spec>"icons": [
+  { "src": "https://YOUR-DOMAIN/brass-otto-tile-96.png", "mimeType": "image/png", "sizes": ["96x96"] },
+  { "src": "https://YOUR-DOMAIN/brass-otto-tile.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+]</pre></div>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-limits">
+    <h2 id="bb-limits" class="bb-h3">What every file is</h2>
+    <div class="bb-table-wrap">
+      <table class="bb-table bb-limits">
+        <tbody>
+          <tr><th scope="row">Format</th><td>PNG everywhere, which every app takes. A JPG for apps that want one. SVG for the tile.</td></tr>
+          <tr><th scope="row">Max size</th><td>Flat colour compresses well: most files are a few KB, and the largest are tens of KB.</td></tr>
+          <tr><th scope="row">Dimensions</th><td>Square, 48 to 1024 px</td></tr>
+          <tr><th scope="row">Animation</th><td>Yes: GIF and WebP for any name, made on your device, plus MP4 and a WebM sticker for prebuilt names. Their first frame is this still, so apps that show only frame one still look right.</td></tr>
+          <tr><th scope="row">Who can set it</th><td>Whoever the app lets: you in its settings, or the agent through its API</td></tr>
+          <tr><th scope="row">Per-mode faces</th><td>Coming: one file per mode (thinking, working, needs you…) for apps that set an icon per message</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-stamp">Last checked 2026-10-21. Sizes from each platform's own docs, including <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/index">MCP</a>, <a href="https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/apps-package">Teams app package</a>, <a href="https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/creating-a-custom-badge-for-your-github-app">GitHub App badge</a> and <a href="https://docs.gravatar.com/sdk/images/">Gravatar</a>. If a size here is wrong, the platform's own docs win.</p>
+  </section>
+
+  <nav class="bb-section bb-section--tight bb-setup__others" aria-labelledby="bb-others">
+    <h2 id="bb-others" class="bb-h3">Set up somewhere else</h2>
+    <ul class="bb-setup__links">
+      <li><a href="/setup/claude">Claude</a></li>
+      <li><a href="/setup/chatgpt">ChatGPT</a></li>
+      <li><a href="/setup/gemini">Gemini</a></li>
+      <li><a href="/setup/perplexity">Perplexity</a></li>
+      <li><a href="/setup/muse">Muse</a></li>
+      <li><a href="/setup/dots">Dots</a></li>
+      <li><a href="/setup/grok-bot">Grok Bot</a></li>
+      <li><a href="/setup/dorkos">DorkOS</a></li>
+      <li><a href="/setup/codex">Codex</a></li>
+      <li><a href="/setup/github">GitHub</a></li>
+      <li><a href="/setup/linear">Linear</a></li>
+      <li><a href="/setup/any-agent" aria-current="page">Any agent</a></li>
+      <li><a href="/setup/slack">Slack</a></li>
+      <li><a href="/setup/discord">Discord</a></li>
+      <li><a href="/setup/telegram">Telegram</a></li>
+      <li><a href="/setup/teams">Teams &amp; Copilot</a></li>
+      <li><a href="/setup/x">X</a></li>
+      <li><a href="/setup/bluesky">Bluesky</a></li>
+      <li><a href="/setup/onchain">Onchain</a></li>
+    </ul>
+    <p class="bb-note bb-note--small"><a href="/setup">All platforms</a>, grouped. Platform names are their owners' trademarks. Block Buddies isn't affiliated with any of them.</p>
+  </nav>

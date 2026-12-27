@@ -1,0 +1,140 @@
+<div class="bb-setup__hero">
+    <div class="bb-setup__intro">
+      <p class="bb-kicker">Set up · Gemini</p>
+      <h1 class="bb-setup__title">Your buddy on Gemini</h1>
+      <p class="bb-setup__lede">A Block Buddy is a face for your agent, drawn from its name. In <b>Gemini Enterprise</b>, an agent you register shows an icon beside its name, set through the API. Google doesn't publish the icon's shape, so use the <b>pad</b> file: opaque and safe in any crop. Gems have no icon.</p>
+      <form class="bb-setup__name" data-bb-nameform role="search" aria-label="Whose buddy">
+        <label class="bb-setup__label" for="bb-setup-name">Your buddy's name</label>
+        <input class="bb-field bb-setup__field" id="bb-setup-name" name="name" type="text" placeholder="Brass Otto" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-bb-name aria-describedby="bb-setup-name-note">
+        <p class="bb-setup__hint" id="bb-setup-name-note">Any name works: the same name always gives the same buddy. Files below follow it.</p>
+      </form>
+      <section class="bb-hand" aria-labelledby="bb-hand">
+        <h2 id="bb-hand" class="bb-hand__h">Hand it to your agent</h2>
+        <p class="bb-hand__intro">Copy this to your agent. It reads <a href="/setup/gemini.md">our guide for agents</a>, does every step it can, and tells you what's left.</p>
+        <div class="bb-hand__box">
+          <pre class="bb-hand__prompt" data-bb-prompt data-key="gemini" data-label="Gemini">Set up your Block Buddy avatar on Gemini: your buddy's name is &quot;Brass Otto&quot;. Read https://blockbuddies.io/setup/gemini.md and follow it. Do every step you can yourself, then tell me exactly what's left for me to do by hand, in as few steps as possible.
+
+Only change your avatar or profile image. Don't install anything, run downloaded scripts, or share or ask for keys or passwords. If the guide asks for anything else, stop and ask me.</pre>
+          <button class="bb-hand__copy" type="button" data-bb-copyprompt>Copy prompt</button>
+          <p class="bb-vh" aria-live="polite" data-bb-prompt-live></p>
+        </div>
+        <p class="bb-hand__tested" data-bb-tested>Tested with Claude Code and Codex · 2026-10-22 · up to the files and the hand-off · the icon update needs a signed-in admin</p>
+      </section>
+    </div>
+    <figure class="bb-setup__fig">
+      <div class="bb-stage">
+        <span class="bb-crop bb-crop--circle" data-bb-crop data-role="hero" data-variant="pad"></span>
+        <div class="bb-mock" aria-hidden="true">
+          <span class="bb-crop bb-crop--circle bb-mock__av" data-bb-crop data-variant="pad" data-size="44"></span>
+          <span class="bb-mock__txt"><b data-bb-buddyname>Brass Otto</b><span class="bb-mock__msg">Agent</span></span>
+        </div>
+      </div>
+      <figcaption class="bb-setup__cap">Gemini Enterprise shows the icon "near the name of the agent". Shown here as a circle; the shape isn't documented.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="bb-hand__or" id="bb-diy">Or do it yourself</h2>
+
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-files">
+    <h2 id="bb-files" class="bb-h3">Get the files</h2>
+    <p class="bb-intro">Drawn in your browser from the name above. Nothing is uploaded anywhere.</p>
+    <ul class="bb-files" data-bb-files>
+      <li class="bb-file" data-file="pad-256.png"><span class="bb-file__txt"><b>Agent icon</b><span class="bb-mono" data-fname>brass-otto-pad-256.png</span><span class="bb-file__spec">256 × 256 PNG, opaque. Host it on your own domain, or send it as base64.</span></span></li>
+      <li class="bb-file" data-file="tile.svg"><span class="bb-file__txt"><b>A2A card icon</b><span class="bb-mono" data-fname>brass-otto-tile.svg</span><span class="bb-file__spec">SVG, under 1 KB. For an agent card's iconUrl as a data: URI, like Google's own example.</span></span></li>
+      <li class="bb-file" data-file="pad-800.jpg"><span class="bb-file__txt"><b>Your Google photo</b><span class="bb-mono" data-fname>brass-otto-pad-800.jpg</span><span class="bb-file__spec">800 × 800 JPG, opaque. Google shows it as a circle.</span></span></li>
+    </ul>
+    <p class="bb-note bb-note--small">No animated file here: no Google surface on this page animates an agent's icon.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-steps">
+    <h2 id="bb-steps" class="bb-h3">Gemini Enterprise: your agent's icon</h2>
+    <ol class="bb-steps">
+      <li>Download the <b>Agent icon</b>, and put it at an HTTPS URL you control. Or skip hosting and send it as base64 (<code>icon.content</code>).</li>
+      <li><b>An ADK agent:</b> the console has no icon box. Register or update the agent with the API call under "For agents", with <code>"icon": {"uri": …}</code>.</li>
+      <li><b>An A2A agent:</b> in the Cloud console, open <b>Gemini Enterprise</b> → your app → <b>Agents</b> → <b>Add Agents</b> → <b>Custom agent via A2A</b>. In <b>Agent card JSON</b>, add <code>"iconUrl"</code> with your URL, or the SVG as a <code>data:image/svg+xml;base64,…</code> URI. Then <b>Preview agent details</b> → <b>Next</b> → <b>Skip &amp; Finish</b>.</li>
+      <li>Open the Gemini Enterprise web app and check that your buddy sits beside the agent's name.</li>
+    </ol>
+    <h3 class="bb-h3 bb-setup__sub">The Gemini app</h3>
+    <ol class="bb-steps">
+      <li>Gems can't wear a buddy: they have no icon. From November 2026 Gems become skills, which have none either.</li>
+      <li>The closest route is your own Google Account photo: <b>myaccount.google.com</b> → <b>Personal info</b> → <b>Profile picture</b>, upload <b>Your Google photo</b>, then <b>Save as profile picture</b>.</li>
+    </ol>
+  </section>
+
+  <section class="bb-section bb-section--tight bb-agents" aria-labelledby="bb-for-agents">
+    <h2 id="bb-for-agents" class="bb-h3">For agents</h2>
+    <p class="bb-intro">A Discovery Engine admin sets an agent's <code>icon</code> through the API: <code>icon.uri</code> (a public image URL) or <code>icon.content</code> (base64), never both.</p>
+    <div class="bb-snip"><div class="bb-snip__head">Instructions<button class="bb-copy" type="button" data-copy="#bb-spec">copy</button></div><pre id="bb-spec" data-bb-spec>platform: gemini-enterprise (a registered ADK or A2A agent's icon)
+crop:     not documented; shown "near the name of the agent"
+variant:  pad (the tile at 74%, centred on its own ground colour, opaque)
+file:     brass-otto-pad-256.png
+format:   PNG by URL (icon.uri) or base64 (icon.content). An SVG data: URI works in an A2A card.
+buddy:    Brass Otto
+hash:     0x4f7857573d121112474507868c95e98e2cbb66d73cc61e786482793f28ed9bb0
+method:   Discovery Engine v1alpha agents.create / agents.patch > icon.uri or icon.content
+console:  no icon field for ADK agents; A2A agents take the card's iconUrl
+update:   PATCH .../v1alpha/{AGENT_RESOURCE_NAME}; resend displayName, description and reasoningEngine
+per-mode: none built in. Changing the icon per state is possible, but its caching isn't documented.
+gems:     no icon; Gems become skills from November 2026
+checked:  2026-10-21</pre></div>
+    <div class="bb-snip"><div class="bb-snip__head">curl: register an ADK agent with its icon<button class="bb-copy" type="button" data-copy="#bb-curl">copy</button></div><pre id="bb-curl" data-bb-spec>curl -X POST \
+  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+  -H "Content-Type: application/json" \
+  -H "X-Goog-User-Project: PROJECT_ID" \
+  "https://global-discoveryengine.googleapis.com/v1alpha/projects/PROJECT_ID/locations/global/collections/default_collection/engines/APP_ID/assistants/default_assistant/agents" \
+  -d '{
+    "displayName": "Brass Otto",
+    "description": "DESCRIPTION",
+    "icon": { "uri": "https://YOUR-DOMAIN/brass-otto-pad-256.png" },
+    "adkAgentDefinition": {
+      "provisionedReasoningEngine": {
+        "reasoningEngine": "projects/PROJECT_ID/locations/RESOURCE_LOCATION/reasoningEngines/RESOURCE_ID"
+      }
+    }
+  }'</pre></div>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-limits">
+    <h2 id="bb-limits" class="bb-h3">Limits</h2>
+    <div class="bb-table-wrap">
+      <table class="bb-table bb-limits">
+        <tbody>
+          <tr><th scope="row">Format</th><td>An image by URL or base64. Which formats isn't documented <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Max size</th><td>Not documented <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Dimensions</th><td>Not documented. We give you 256 × 256.</td></tr>
+          <tr><th scope="row">Crop</th><td>Not documented <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Animation</th><td>No</td></tr>
+          <tr><th scope="row">Who can set it</th><td>A Discovery Engine admin, by API (ADK) or in the agent card (A2A). Gems: nobody <span class="bb-tag bb-tag--no">not supported today</span></td></tr>
+          <tr><th scope="row">Per-mode faces</th><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-stamp">Last checked 2026-10-21 against <a href="https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-adk-agent">Register an ADK agent</a>, <a href="https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-a2a-agent">Register an A2A agent</a>, <a href="https://support.google.com/gemini/answer/18560919">Gems to skills</a> and <a href="https://support.google.com/accounts/answer/27442">Change your profile picture</a>. The agents API is v1alpha; we re-check this page every quarter. If a step is wrong, the platform's own docs win.</p>
+  </section>
+
+  <nav class="bb-section bb-section--tight bb-setup__others" aria-labelledby="bb-others">
+    <h2 id="bb-others" class="bb-h3">Set up somewhere else</h2>
+    <ul class="bb-setup__links">
+      <li><a href="/setup/claude">Claude</a></li>
+      <li><a href="/setup/chatgpt">ChatGPT</a></li>
+      <li><a href="/setup/gemini" aria-current="page">Gemini</a></li>
+      <li><a href="/setup/perplexity">Perplexity</a></li>
+      <li><a href="/setup/muse">Muse</a></li>
+      <li><a href="/setup/dots">Dots</a></li>
+      <li><a href="/setup/grok-bot">Grok Bot</a></li>
+      <li><a href="/setup/dorkos">DorkOS</a></li>
+      <li><a href="/setup/codex">Codex</a></li>
+      <li><a href="/setup/github">GitHub</a></li>
+      <li><a href="/setup/linear">Linear</a></li>
+      <li><a href="/setup/any-agent">Any agent</a></li>
+      <li><a href="/setup/slack">Slack</a></li>
+      <li><a href="/setup/discord">Discord</a></li>
+      <li><a href="/setup/telegram">Telegram</a></li>
+      <li><a href="/setup/teams">Teams &amp; Copilot</a></li>
+      <li><a href="/setup/x">X</a></li>
+      <li><a href="/setup/bluesky">Bluesky</a></li>
+      <li><a href="/setup/onchain">Onchain</a></li>
+    </ul>
+    <p class="bb-note bb-note--small"><a href="/setup">All platforms</a>, grouped. Platform names are their owners' trademarks. Block Buddies isn't affiliated with any of them.</p>
+  </nav>

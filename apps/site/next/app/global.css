@@ -1,12 +1,14 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
-/* The site's own styles, the same file the other pages load. In this layer, Fumadocs' parts keep their own look. */
+/* The site's own styles, the same files the other pages load. In this layer, Fumadocs' parts keep their own look. */
 @import '../../public/assets/bb.css' layer(base);
+@import '../../public/assets/v13.css' layer(base);
+@import '../../public/assets/setup.css' layer(base);
 
 @layer base {
   /* Tailwind clears the browser's own spacing, bullets and bold. Our words were written with them. */
-  :where(.bb-doc, .bb-foot) :is(p, ul, ol, pre) { margin-block: 1em; }
+  :where(.bb-doc, .bb-setup, .bb-foot) :is(p, ul, ol, pre) { margin-block: 1em; }
   :where(.bb-doc) ul { list-style: disc; }
   :where(.bb-doc) ol { list-style: decimal; }
   :where(.bb-doc) summary { display: list-item; }
@@ -37,6 +39,8 @@
 /* The page already has a skip link and a header. */
 #nd-docs-layout > a[href='#nd-page'] { display: none; }
 .bb-doc { display: block; padding-top: 0; }
+.bb-setup__hero { padding-top: 0; }
+@media (max-width: 1099.98px) { .bb-setup__hero { grid-template-columns: minmax(0, 1fr); } } /* the menu takes some of the width */
 
 /* The menus: tint instead of lines, the header's left and right edges, and slim, because the words need the width. */
 @media (min-width: 768px) { #nd-docs-layout { --fd-sidebar-width: 212px !important; padding-inline: calc(var(--bb-gutter) - 24px); } }

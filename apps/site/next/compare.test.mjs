@@ -17,4 +17,10 @@ test('a changed word, header, footer, contents list or search tag is found', () 
   assert.notDeepEqual(differences('/docs', today, swap('<title>', '<title>New ')), []);
 });
 
+test('a setup page, whose words are in <main>, is compared too', () => {
+  const setup = readFileSync(join(import.meta.dirname, '../public/setup/x.html'), 'utf8');
+  assert.deepEqual(differences('/setup/x', setup, setup), []);
+  assert.match(differences('/setup/x', setup, setup.replace('Limits</h2>', 'Limit</h2>')).join(), /words or markup/);
+});
+
 test('a page that was not built is a difference', () => assert.notDeepEqual(differences('/docs', today, ''), []));

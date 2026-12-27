@@ -2,9 +2,15 @@
 import { SidebarTrigger, useSidebar } from 'fumadocs-ui/layouts/docs/slots/sidebar';
 import { usePathname } from 'next/navigation';
 
-/** The site's own header. React sets it once and leaves it alone, because site.js puts the wordmark and theme button to work. */
-export function SiteHeader({ headers }: { headers: Record<string, string> }) {
-  return <div className="contents" dangerouslySetInnerHTML={{ __html: headers[usePathname()] ?? headers[''] }} />;
+/**
+ * The site's own header or footer, with the link to this page marked as the current one. React sets it once and leaves it
+ * alone, because site.js puts the wordmark and theme button to work.
+ */
+export function SitePart({ html }: { html: string }) {
+  const path = usePathname();
+  // In the footer, only the setup links are marked: the header already marks the others.
+  const marks = html.startsWith('<header') || path.startsWith('/setup');
+  return <div className="contents" dangerouslySetInnerHTML={{ __html: !marks ? html : html.replace(new RegExp(`<a href="${path}"[^>]*`), '$& aria-current="page"') }} />;
 }
 
 /** Fumadocs puts a site title in its sidebar and phone bar. The header above already has one. */

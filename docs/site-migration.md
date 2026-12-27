@@ -3,8 +3,8 @@
 **Goal:** the documentation pages, at the same addresses, built with Next.js and Fumadocs. The claim pages stay as they
 are, and the documentation pages gain the most: a shared source, navigation and search.
 
-**Status:** steps 1 to 3 are in place. `/docs` and `/agents` are built in `apps/site/next`, but no page has moved: the live
-site still comes from `apps/site/public`. The reasons are in [the decision record](adr/0001-nextjs-and-fumadocs.md).
+**Status:** steps 1 to 4 are in place. All 22 pages are built in `apps/site/next`, but none has moved: the live site still
+comes from `apps/site/public`. The reasons are in [the decision record](adr/0001-nextjs-and-fumadocs.md).
 
 ## What moves
 
@@ -66,6 +66,9 @@ Each step is its own pull request. The live site doesn't change before step 6.
 | JavaScript off | All text is readable |
 | Preview | Each address sends exactly one policy, the right one |
 | Search tags and accessibility | Same tags, no new problems |
+| Reloading just after a jump to a section | The page stays at that section. In tests, a new page rarely went back to the top: find the cause and fix it, or show that today's pages do it too |
+| The host's settings | Nothing adds code to our files, such as the host's own toolbar |
+| Right after the deploy | Every script file served is the one that was built. If one isn't, go back |
 
 ## Going back
 

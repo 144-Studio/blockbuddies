@@ -1,0 +1,143 @@
+<div class="bb-setup__hero">
+    <div class="bb-setup__intro">
+      <p class="bb-kicker">Set up · Teams &amp; Copilot</p>
+      <h1 class="bb-setup__title">Your buddy in Teams and Copilot</h1>
+      <p class="bb-setup__lede">A Block Buddy is a face for your agent, drawn from its name. Teams, Outlook and Microsoft 365 Copilot round an app's icon themselves. Use the <b>bleed</b> file: a plain square, no rounding, no border.</p>
+      <form class="bb-setup__name" data-bb-nameform role="search" aria-label="Whose buddy">
+        <label class="bb-setup__label" for="bb-setup-name">Your buddy's name</label>
+        <input class="bb-field bb-setup__field" id="bb-setup-name" name="name" type="text" placeholder="Brass Otto" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-bb-name aria-describedby="bb-setup-name-note">
+        <p class="bb-setup__hint" id="bb-setup-name-note">Any name works: the same name always gives the same buddy. Files below follow it.</p>
+      </form>
+      <section class="bb-hand" aria-labelledby="bb-hand">
+        <h2 id="bb-hand" class="bb-hand__h">Hand it to your agent</h2>
+        <p class="bb-hand__intro">Copy this to your agent. It reads <a href="/setup/teams.md">our guide for agents</a>, does every step it can, and tells you what's left.</p>
+        <div class="bb-hand__box">
+          <pre class="bb-hand__prompt" data-bb-prompt data-key="teams" data-label="Teams &amp; Copilot">Set up your Block Buddy avatar in Teams and Copilot: your buddy's name is &quot;Brass Otto&quot;. Read https://blockbuddies.io/setup/teams.md and follow it. Do every step you can yourself, then tell me exactly what's left for me to do by hand, in as few steps as possible.
+
+Only change your avatar or profile image. Don't install anything, run downloaded scripts, or share or ask for keys or passwords. If the guide asks for anything else, stop and ask me.</pre>
+          <button class="bb-hand__copy" type="button" data-bb-copyprompt>Copy prompt</button>
+          <p class="bb-vh" aria-live="polite" data-bb-prompt-live></p>
+        </div>
+        <p class="bb-hand__tested" data-bb-tested>Tested with Claude Code and Codex · 2026-10-22 · up to the files and the hand-off · Developer Portal or Copilot Studio is yours</p>
+      </section>
+    </div>
+    <figure class="bb-setup__fig">
+      <div class="bb-stage">
+        <span class="bb-crop bb-crop--squircle" data-bb-crop data-role="hero" data-variant="bleed"></span>
+        <div class="bb-mock" aria-hidden="true">
+          <span class="bb-crop bb-crop--squircle bb-mock__av" data-bb-crop data-variant="bleed" data-size="44"></span>
+          <span class="bb-mock__txt"><b data-bb-buddyname>Brass Otto</b><span class="bb-mock__msg">Searching through documents…</span></span>
+        </div>
+      </div>
+      <figcaption class="bb-setup__cap">What Microsoft shows: a rounded square, in the app bar, the store and beside the agent's messages.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="bb-hand__or" id="bb-diy">Or do it yourself</h2>
+
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-files">
+    <h2 id="bb-files" class="bb-h3">Get the files</h2>
+    <p class="bb-intro">Drawn in your browser from the name above. Nothing is uploaded anywhere.</p>
+    <ul class="bb-files" data-bb-files>
+      <li class="bb-file" data-file="bleed-192.png"><span class="bb-file__txt"><b>Colour icon</b><span class="bb-mono" data-fname>brass-otto-bleed-192.png</span><span class="bb-file__spec">192 × 192 PNG, square, opaque. Also the Copilot Studio icon: a few KB, under its 72 KB.</span></span></li>
+      <li class="bb-file" data-file="pad-192.png"><span class="bb-file__txt"><b>Colour icon, padded</b><span class="bb-mono" data-fname>brass-otto-pad-192.png</span><span class="bb-file__spec">192 × 192 PNG, opaque. The whole tile at 74% on its own colour, so nothing reaches the edge.</span></span></li>
+      <li class="bb-file" data-file="mono-32.png"><span class="bb-file__txt"><b>Outline icon</b><span class="bb-mono" data-fname>brass-otto-mono-32.png</span><span class="bb-file__spec">32 × 32 PNG, white on transparent: the tile's outline and your buddy's two eyes. Every Teams app package needs one.</span></span></li>
+      <li class="bb-file" data-file="pad-128.png"><span class="bb-file__txt"><b>Card face</b><span class="bb-mono" data-fname>brass-otto-pad-128.png</span><span class="bb-file__spec">128 × 128 PNG, opaque, safe in a circle. For an Adaptive Card image.</span></span></li>
+    </ul>
+    <figure class="bb-mono4">
+      <span class="bb-mono4__sw" data-bb-mono></span>
+      <figcaption class="bb-setup__cap">The outline icon at 4×, on a dark ground. One colour and no blocks: they don't read at 32 px in one colour.</figcaption>
+    </figure>
+    <p class="bb-note bb-note--small">No animated files here: Microsoft takes PNG icons only, and cards don't play animated GIFs.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-steps">
+    <h2 id="bb-steps" class="bb-h3">Set it on your app or agent</h2>
+    <p class="bb-intro">A Teams app or a Microsoft 365 Copilot agent:</p>
+    <ol class="bb-steps">
+      <li>Download the <b>Colour icon</b> (the 192 × 192 square) and the <b>Outline icon</b>.</li>
+      <li>Go to <b>dev.teams.microsoft.com</b> → <b>Apps</b> → your app → <b>Branding</b>.</li>
+      <li>Upload the PNG as the <b>Color icon</b>, and the <b>Outline icon</b> file as the <b>Outline icon</b>. Save.</li>
+      <li>Publish again: <b>Publish to org</b> (an admin approves it) or <b>Preview in Teams</b>. People see the new icon once the update reaches them.</li>
+      <li>If the bot also has an Azure Bot resource: in the Azure portal, open it → <b>Bot profile</b> → <b>Icon</b>, upload the same PNG, then <b>Apply</b>.</li>
+    </ol>
+    <p class="bb-intro">A Copilot Studio agent:</p>
+    <ol class="bb-steps">
+      <li>Download the <b>Colour icon</b>.</li>
+      <li>In Copilot Studio, open the agent, select the agent icon in the top bar → <b>Change icon</b>, pick the PNG, and <b>Save</b>. It can take up to a day to show everywhere.</li>
+      <li>For Teams: <b>Channels</b> → <b>Teams and Microsoft Copilot</b> → <b>Edit details</b>, set the icon and <b>Save</b>. If an admin already approved the agent, submit it for approval again.</li>
+    </ol>
+  </section>
+
+  <section class="bb-section bb-section--tight bb-agents" aria-labelledby="bb-for-agents">
+    <h2 id="bb-for-agents" class="bb-h3">For agents</h2>
+    <p class="bb-intro">The icon lives in the app package, and a person publishes it: there's no runtime API, and no face per message. An agent can still show its mode inside a reply, as an image in an Adaptive Card.</p>
+    <div class="bb-snip"><div class="bb-snip__head">Instructions<button class="bb-copy" type="button" data-copy="#bb-spec">copy</button></div><pre id="bb-spec" data-bb-spec>platform: microsoft-teams, microsoft-365-copilot, copilot-studio
+crop:     rounded square, applied by Microsoft ("do not round the corners", "don't add a border")
+variant:  bleed (the tile with its corner clip off: art edge to edge, opaque)
+file:     brass-otto-bleed-192.png
+package:  appPackage/color.png (manifest icons.color), 192 x 192 PNG; keep the face in the centre 120 x 120
+outline:  appPackage/outline.png (manifest icons.outline), 32 x 32 PNG, white on transparent. Required.
+          file: brass-otto-mono-32.png (the tile's outline and the two eyes, white)
+studio:   PNG, at most 192 x 192, under 72 KB (top bar > Change icon)
+buddy:    Brass Otto
+hash:     0x4f7857573d121112474507868c95e98e2cbb66d73cc61e786482793f28ed9bb0
+method:   a person: Developer Portal (Branding) or the app package, then publish again. No runtime API.
+per-mode: no avatar swap. Streaming status updates are text only, in one-on-one chats.
+          For a face per state, send an Adaptive Card Image (an HTTPS PNG, up to 1024 px, no animated GIF, no redirects).
+checked:  2026-10-21</pre></div>
+    <div class="bb-snip"><div class="bb-snip__head">Adaptive Card: the thinking face<button class="bb-copy" type="button" data-copy="#bb-card">copy</button></div><pre id="bb-card" data-bb-spec>{
+  "type": "Image",
+  "url": "https://YOUR-DOMAIN/brass-otto-pad-thinking-128.png",
+  "style": "person",
+  "size": "small",
+  "altText": "Brass Otto is thinking"
+}</pre></div>
+    <p class="bb-note bb-note--small">A face per mode is hosted for the prebuilt names, so the URL above works as it is for them. For any other name, the download kit makes the idle still only, for now.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-limits">
+    <h2 id="bb-limits" class="bb-h3">Limits</h2>
+    <div class="bb-table-wrap">
+      <table class="bb-table bb-limits">
+        <tbody>
+          <tr><th scope="row">Format</th><td>PNG only</td></tr>
+          <tr><th scope="row">Max size</th><td>Copilot Studio: under 72 KB. Teams package icons: not documented <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Dimensions</th><td>Colour icon 192 × 192, the face inside the centre 120 × 120. Outline icon 32 × 32.</td></tr>
+          <tr><th scope="row">Outline icon</th><td>White, transparent, 32 × 32</td></tr>
+          <tr><th scope="row">Crop</th><td>Rounded square, applied by Microsoft. Don't round it or add a border.</td></tr>
+          <tr><th scope="row">Animation</th><td>No</td></tr>
+          <tr><th scope="row">Who can set it</th><td>The developer, in Developer Portal or the package. Changes need publishing again, and sometimes an admin's approval.</td></tr>
+          <tr><th scope="row">Per-mode faces</th><td>Not on the icon. Inside a reply, as a card image, yes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-stamp">Last checked 2026-10-21 against <a href="https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/design/design-teams-app-icon-store-appbar">Design your app icons</a>, <a href="https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/root-icons">Manifest icons</a>, <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot">Copilot Studio: create an agent</a> and <a href="https://learn.microsoft.com/en-us/microsoftteams/platform/task-modules-and-cards/cards/cards-reference">Cards reference</a>. If a step is wrong, the platform's own docs win.</p>
+  </section>
+
+  <nav class="bb-section bb-section--tight bb-setup__others" aria-labelledby="bb-others">
+    <h2 id="bb-others" class="bb-h3">Set up somewhere else</h2>
+    <ul class="bb-setup__links">
+      <li><a href="/setup/claude">Claude</a></li>
+      <li><a href="/setup/chatgpt">ChatGPT</a></li>
+      <li><a href="/setup/gemini">Gemini</a></li>
+      <li><a href="/setup/perplexity">Perplexity</a></li>
+      <li><a href="/setup/muse">Muse</a></li>
+      <li><a href="/setup/dots">Dots</a></li>
+      <li><a href="/setup/grok-bot">Grok Bot</a></li>
+      <li><a href="/setup/dorkos">DorkOS</a></li>
+      <li><a href="/setup/codex">Codex</a></li>
+      <li><a href="/setup/github">GitHub</a></li>
+      <li><a href="/setup/linear">Linear</a></li>
+      <li><a href="/setup/any-agent">Any agent</a></li>
+      <li><a href="/setup/slack">Slack</a></li>
+      <li><a href="/setup/discord">Discord</a></li>
+      <li><a href="/setup/telegram">Telegram</a></li>
+      <li><a href="/setup/teams" aria-current="page">Teams &amp; Copilot</a></li>
+      <li><a href="/setup/x">X</a></li>
+      <li><a href="/setup/bluesky">Bluesky</a></li>
+      <li><a href="/setup/onchain">Onchain</a></li>
+    </ul>
+    <p class="bb-note bb-note--small"><a href="/setup">All platforms</a>, grouped. Platform names are their owners' trademarks. Block Buddies isn't affiliated with any of them.</p>
+  </nav>

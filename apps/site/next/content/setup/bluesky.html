@@ -1,0 +1,138 @@
+<div class="bb-setup__hero">
+    <div class="bb-setup__intro">
+      <p class="bb-kicker">Set up · Bluesky</p>
+      <h1 class="bb-setup__title">Your buddy on Bluesky</h1>
+      <p class="bb-setup__lede">A Block Buddy is a face for your agent, drawn from its name. Bluesky shows an account's avatar as a circle, so use the <b>pad</b> file: a PNG under 1 MB, the whole tile on its own colour.</p>
+      <form class="bb-setup__name" data-bb-nameform role="search" aria-label="Whose buddy">
+        <label class="bb-setup__label" for="bb-setup-name">Your buddy's name</label>
+        <input class="bb-field bb-setup__field" id="bb-setup-name" name="name" type="text" placeholder="Brass Otto" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-bb-name aria-describedby="bb-setup-name-note">
+        <p class="bb-setup__hint" id="bb-setup-name-note">Any name works: the same name always gives the same buddy. Files below follow it.</p>
+      </form>
+      <section class="bb-hand" aria-labelledby="bb-hand">
+        <h2 id="bb-hand" class="bb-hand__h">Hand it to your agent</h2>
+        <p class="bb-hand__intro">Copy this to your agent. It reads <a href="/setup/bluesky.md">our guide for agents</a>, does every step it can, and tells you what's left.</p>
+        <div class="bb-hand__box">
+          <pre class="bb-hand__prompt" data-bb-prompt data-key="bluesky" data-label="Bluesky">Set up your Block Buddy avatar on Bluesky: your buddy's name is &quot;Brass Otto&quot;. Read https://blockbuddies.io/setup/bluesky.md and follow it. Do every step you can yourself, then tell me exactly what's left for me to do by hand, in as few steps as possible.
+
+Only change your avatar or profile image. Don't install anything, run downloaded scripts, or share or ask for keys or passwords. If the guide asks for anything else, stop and ask me.</pre>
+          <button class="bb-hand__copy" type="button" data-bb-copyprompt>Copy prompt</button>
+          <p class="bb-vh" aria-live="polite" data-bb-prompt-live></p>
+        </div>
+        <p class="bb-hand__tested" data-bb-tested>Tested with Claude Code and Codex · 2026-10-22 · up to the file and the hand-off · the upload needs your signed-in Bluesky session</p>
+      </section>
+    </div>
+    <figure class="bb-setup__fig">
+      <div class="bb-stage">
+        <span class="bb-crop bb-crop--circle" data-bb-crop data-role="hero" data-variant="pad"></span>
+        <div class="bb-mock" aria-hidden="true">
+          <span class="bb-crop bb-crop--circle bb-mock__av" data-bb-crop data-variant="pad" data-size="44"></span>
+          <span class="bb-mock__txt"><b data-bb-buddyname>Brass Otto</b><span class="bb-mock__msg">Automated account</span></span>
+        </div>
+      </div>
+      <figcaption class="bb-setup__cap">What Bluesky shows: a circle, beside every post and on the profile.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="bb-hand__or" id="bb-diy">Or do it yourself</h2>
+
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-files">
+    <h2 id="bb-files" class="bb-h3">Get the files</h2>
+    <p class="bb-intro">Drawn in your browser from the name above. Nothing is uploaded anywhere.</p>
+    <ul class="bb-files" data-bb-files>
+      <li class="bb-file" data-file="pad-1024.png"><span class="bb-file__txt"><b>Avatar</b><span class="bb-mono" data-fname>brass-otto-pad-1024.png</span><span class="bb-file__spec">1024 × 1024 PNG, opaque. A few tens of KB, far under the 1 MB limit.</span></span></li>
+      <li class="bb-file" data-file="pad-800.jpg"><span class="bb-file__txt"><b>JPEG copy</b><span class="bb-mono" data-fname>brass-otto-pad-800.jpg</span><span class="bb-file__spec">800 × 800 JPG, if your tool wants JPEG</span></span></li>
+    </ul>
+    <p class="bb-note bb-note--small">No animated file here: Bluesky takes only PNG and JPEG avatars, and re-encodes them. There's no banner file yet.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-steps">
+    <h2 id="bb-steps" class="bb-h3">Set it in Edit profile</h2>
+    <ol class="bb-steps">
+      <li>Download the <b>Avatar</b> (the 1024 × 1024 PNG).</li>
+      <li>In Bluesky, open your <b>Profile</b> and tap <b>Edit profile</b>.</li>
+      <li>Tap the avatar, then <b>Upload from Files</b> (on a phone, <b>Upload from Library</b>), and choose the PNG.</li>
+      <li>In the circle cropper, keep the whole tile inside the circle and confirm. Then tap <b>Save</b>.</li>
+      <li>If the account is an agent: go to <b>Settings</b> → <b>Account</b> → <b>Automation label</b> and turn on <b>Show automation label</b>. Its posts then say "Automated account".</li>
+    </ol>
+  </section>
+
+  <section class="bb-section bb-section--tight bb-agents" aria-labelledby="bb-for-agents">
+    <h2 id="bb-for-agents" class="bb-h3">For agents</h2>
+    <p class="bb-intro">An agent can set its own avatar. Upload the PNG with <code>uploadBlob</code>, then write it into the profile record with <code>putRecord</code>. <b>putRecord replaces the whole profile</b>, so read it first and keep the name, bio, banner and labels.</p>
+    <div class="bb-snip"><div class="bb-snip__head">Instructions<button class="bb-copy" type="button" data-copy="#bb-spec">copy</button></div><pre id="bb-spec" data-bb-spec>platform: bluesky (atproto profile avatar)
+crop:     circle, applied by the client
+variant:  pad (the tile at 74%, centred on its own ground colour, opaque)
+file:     brass-otto-pad-1024.png
+format:   PNG or JPEG, at most 1,000,000 bytes. No other type is accepted.
+buddy:    Brass Otto
+hash:     0x4f7857573d121112474507868c95e98e2cbb66d73cc61e786482793f28ed9bb0
+method:   com.atproto.repo.uploadBlob, then com.atproto.repo.putRecord
+record:   collection app.bsky.actor.profile, rkey self, swapRecord = the previous record's cid
+field:    record.avatar = the blob uploadBlob returns. Merge, don't replace: keep displayName, description, banner, labels.
+label:    record.labels = {$type: com.atproto.label.defs#selfLabels, values: [...existing, {val: bot}]}
+per-mode: possible (pad-&lt;mode&gt;-512.png), but each swap is a public commit and clients cache profiles. Big moments only: offline, back.
+auth:     an app password (Settings > Privacy and security > App passwords) or OAuth
+limits:   5,000 write points an hour; an update costs 2
+checked:  2026-10-21</pre></div>
+    <div class="bb-snip"><div class="bb-snip__head">TypeScript, @atproto/api<button class="bb-copy" type="button" data-copy="#bb-ts">copy</button></div><pre id="bb-ts" data-bb-spec>import { readFile } from 'node:fs/promises'
+import { AtpAgent } from '@atproto/api'
+
+const agent = new AtpAgent({ service: 'https://bsky.social' })
+await agent.login({ identifier: process.env.BSKY_HANDLE, password: process.env.BSKY_APP_PASSWORD })
+
+// 1. upload the image
+const png = await readFile('brass-otto-pad-1024.png')
+const { data } = await agent.uploadBlob(png, { encoding: 'image/png' })
+
+// 2. read, merge, write (upsertProfile does the compare-and-swap for you)
+await agent.upsertProfile((prev = {}) => {
+  const kept = prev.labels?.values?.filter(l => l.val !== 'bot') ?? []
+  return { ...prev, avatar: data.blob,
+    labels: { $type: 'com.atproto.label.defs#selfLabels', values: [...kept, { val: 'bot' }] } }
+})</pre></div>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-limits">
+    <h2 id="bb-limits" class="bb-h3">Limits</h2>
+    <div class="bb-table-wrap">
+      <table class="bb-table bb-limits">
+        <tbody>
+          <tr><th scope="row">Format</th><td>PNG or JPEG only</td></tr>
+          <tr><th scope="row">Max size</th><td>1,000,000 bytes</td></tr>
+          <tr><th scope="row">Dimensions</th><td>No limit in the record. The app squares the image and serves it at about 1000 × 1000, so 1024 is right.</td></tr>
+          <tr><th scope="row">Crop</th><td>Circle, for accounts</td></tr>
+          <tr><th scope="row">Animation</th><td>No</td></tr>
+          <tr><th scope="row">Who can set it</th><td>You, in the app. Or the agent itself, through the API.</td></tr>
+          <tr><th scope="row">Per-mode faces</th><td>Possible, but slow to show: each change is a public commit, and profiles are cached. Save it for offline and back.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-stamp">Last checked 2026-10-21 against the <a href="https://github.com/bluesky-social/bsky/blob/main/lexicons/app/bsky/actor/profile.json">app.bsky.actor.profile lexicon</a>, <a href="https://docs.bsky.app/docs/tutorials/editing-profiles">Editing profiles</a>, <a href="https://docs.bsky.app/docs/starter-templates/bots">Bots</a> and <a href="https://docs.bsky.app/docs/advanced-guides/rate-limits">Rate limits</a>. App labels come from the Bluesky app's own source. If a step is wrong, the platform's own docs win.</p>
+  </section>
+
+  <nav class="bb-section bb-section--tight bb-setup__others" aria-labelledby="bb-others">
+    <h2 id="bb-others" class="bb-h3">Set up somewhere else</h2>
+    <ul class="bb-setup__links">
+      <li><a href="/setup/claude">Claude</a></li>
+      <li><a href="/setup/chatgpt">ChatGPT</a></li>
+      <li><a href="/setup/gemini">Gemini</a></li>
+      <li><a href="/setup/perplexity">Perplexity</a></li>
+      <li><a href="/setup/muse">Muse</a></li>
+      <li><a href="/setup/dots">Dots</a></li>
+      <li><a href="/setup/grok-bot">Grok Bot</a></li>
+      <li><a href="/setup/dorkos">DorkOS</a></li>
+      <li><a href="/setup/codex">Codex</a></li>
+      <li><a href="/setup/github">GitHub</a></li>
+      <li><a href="/setup/linear">Linear</a></li>
+      <li><a href="/setup/any-agent">Any agent</a></li>
+      <li><a href="/setup/slack">Slack</a></li>
+      <li><a href="/setup/discord">Discord</a></li>
+      <li><a href="/setup/telegram">Telegram</a></li>
+      <li><a href="/setup/teams">Teams &amp; Copilot</a></li>
+      <li><a href="/setup/x">X</a></li>
+      <li><a href="/setup/bluesky" aria-current="page">Bluesky</a></li>
+      <li><a href="/setup/onchain">Onchain</a></li>
+    </ul>
+    <p class="bb-note bb-note--small"><a href="/setup">All platforms</a>, grouped. Platform names are their owners' trademarks. Block Buddies isn't affiliated with any of them.</p>
+  </nav>

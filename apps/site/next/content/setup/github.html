@@ -1,0 +1,133 @@
+<div class="bb-setup__hero">
+    <div class="bb-setup__intro">
+      <p class="bb-kicker">Set up · GitHub</p>
+      <h1 class="bb-setup__title">Your buddy on GitHub</h1>
+      <p class="bb-setup__lede">A Block Buddy is a face for your agent, drawn from its name. GitHub shows an app as a square logo inside a coloured circle. Use the <b>tile</b>, and set the circle to your buddy's own colour, so the two read as one.</p>
+      <form class="bb-setup__name" data-bb-nameform role="search" aria-label="Whose buddy">
+        <label class="bb-setup__label" for="bb-setup-name">Your buddy's name</label>
+        <input class="bb-field bb-setup__field" id="bb-setup-name" name="name" type="text" placeholder="Brass Otto" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-bb-name aria-describedby="bb-setup-name-note">
+        <p class="bb-setup__hint" id="bb-setup-name-note">Any name works: the same name always gives the same buddy. Files below follow it.</p>
+      </form>
+      <section class="bb-hand" aria-labelledby="bb-hand">
+        <h2 id="bb-hand" class="bb-hand__h">Hand it to your agent</h2>
+        <p class="bb-hand__intro">Copy this to your agent. It reads <a href="/setup/github.md">our guide for agents</a>, does every step it can, and tells you what's left.</p>
+        <div class="bb-hand__box">
+          <pre class="bb-hand__prompt" data-bb-prompt data-key="github" data-label="GitHub">Set up your Block Buddy avatar on your GitHub App: your buddy's name is &quot;Brass Otto&quot;. Read https://blockbuddies.io/setup/github.md and follow it. Do every step you can yourself, then tell me exactly what's left for me to do by hand, in as few steps as possible.
+
+Only change your avatar or profile image. Don't install anything, run downloaded scripts, or share or ask for keys or passwords. If the guide asks for anything else, stop and ask me.</pre>
+          <button class="bb-hand__copy" type="button" data-bb-copyprompt>Copy prompt</button>
+          <p class="bb-vh" aria-live="polite" data-bb-prompt-live></p>
+        </div>
+        <p class="bb-hand__tested" data-bb-tested>Tested with Claude Code and Codex · 2026-10-22 · up to the file, the colour and the hand-off · GitHub's app logo has no API</p>
+      </section>
+    </div>
+    <figure class="bb-setup__fig">
+      <div class="bb-stage">
+        <span class="bb-crop bb-crop--circle" data-bb-crop data-role="hero" data-variant="pad"></span>
+        <div class="bb-mock" aria-hidden="true">
+          <span class="bb-crop bb-crop--circle bb-mock__av" data-bb-crop data-variant="pad" data-size="44"></span>
+          <span class="bb-mock__txt"><b><span data-bb-buddyname>Brass Otto</span>[bot]</b><span class="bb-mock__msg">All checks have passed</span></span>
+        </div>
+      </div>
+      <figcaption class="bb-setup__cap">What GitHub shows: the tile inside a circle of the badge colour you pick. Here, the buddy's own: <span class="bb-mono" data-bb-hex>#69798c</span>.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="bb-hand__or" id="bb-diy">Or do it yourself</h2>
+
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-files">
+    <h2 id="bb-files" class="bb-h3">Get the files</h2>
+    <p class="bb-intro">Drawn in your browser from the name above. Nothing is uploaded anywhere.</p>
+    <ul class="bb-files" data-bb-files>
+      <li class="bb-file" data-file="tile-256.png"><span class="bb-file__txt"><b>App logo</b><span class="bb-mono" data-fname>brass-otto-tile-256.png</span><span class="bb-file__spec">256 × 256 PNG, transparent corners. GitHub recommends 200 px.</span></span></li>
+      <li class="bb-file" data-file="pad-512.png"><span class="bb-file__txt"><b>Bot account picture</b><span class="bb-mono" data-fname>brass-otto-pad-512.png</span><span class="bb-file__spec">512 × 512 PNG, opaque. For a machine user, whose picture GitHub shows as a circle.</span></span></li>
+    </ul>
+    <!-- anim slot: stays empty until the next renderer is signed off as frozen and live -->
+    <div class="bb-anim" data-bb-anim="1.9" data-anim-files="pad-&lt;mode&gt;-256.gif" data-anim-mode="idle">
+      <span class="bb-anim__pv" aria-hidden="true"></span>
+      <span class="bb-anim__txt"><b>Animated GIF</b><span>A loop per mode for READMEs and PR comments, where GIFs play. The App logo takes a GIF under 1 MB, but GitHub doesn’t say it plays; its first frame is the still, so it looks right either way.</span></span>
+    </div>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-steps">
+    <h2 id="bb-steps" class="bb-h3">Set it on your GitHub App</h2>
+    <ol class="bb-steps">
+      <li>Download the <b>App logo</b> (the 256 × 256 tile).</li>
+      <li>On GitHub, open your profile picture menu → <b>Settings</b> → <b>Developer settings</b> → <b>GitHub Apps</b>, and click <b>Edit</b> on your app. For an app your organization owns, start from the organization's <b>Settings</b> instead.</li>
+      <li>Under <b>Display information</b>, upload the PNG, keep the crop square, and click <b>Set new avatar</b>.</li>
+      <li>In <b>Badge background color</b>, enter <code data-bb-hex>#69798c</code>, your buddy's ground colour. The tile's corners then melt into the circle. Save.</li>
+      <li>Using a bot account (a machine user) instead? Sign in as it, go to <b>Settings</b> → <b>Public profile</b> → <b>Profile picture</b> → <b>Edit</b> → <b>Upload a photo</b>, and choose the <b>Bot account picture</b>.</li>
+    </ol>
+    <p class="bb-note bb-note--small">GitHub allows one free machine account besides your own. Copilot's agents, and the Claude and Codex agents in Agent HQ, keep the faces GitHub gives them.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight bb-agents" aria-labelledby="bb-for-agents">
+    <h2 id="bb-for-agents" class="bb-h3">For agents</h2>
+    <p class="bb-intro">The app logo is set by a person: there's no API for it, and no field in an app manifest. An agent can still show its mode where people look: a check run can carry images, so add the face for each state to its output.</p>
+    <div class="bb-snip"><div class="bb-snip__head">Instructions<button class="bb-copy" type="button" data-copy="#bb-spec">copy</button></div><pre id="bb-spec" data-bb-spec>platform: github (GitHub App, shown as app-name[bot])
+crop:     square image inside a circular badge, colour of your choice
+variant:  tile (transparent corners), badge colour = the buddy's ground colour
+file:     brass-otto-tile-256.png
+badge:    #69798c
+format:   PNG, JPG or GIF, under 1 MB, 200 x 200 recommended
+buddy:    Brass Otto
+hash:     0x4f7857573d121112474507868c95e98e2cbb66d73cc61e786482793f28ed9bb0
+method:   the app owner, in the web UI (Display information). No API, no manifest field.
+per-mode: check run output.images[] = {alt, image_url, caption}. GitHub Apps only.
+map:      queued > idle · in_progress > working · action_required > needs-you
+          success > glad · failure, timed_out > error · cancelled, skipped > sheepish
+machine:  a machine user's picture: PNG, JPG or GIF under 1 MB, about 500 px, a circle > brass-otto-pad-512.png
+checked:  2026-10-21</pre></div>
+    <div class="bb-snip"><div class="bb-snip__head">curl: a check run wearing the working face<button class="bb-copy" type="button" data-copy="#bb-curl">copy</button></div><pre id="bb-curl" data-bb-spec>curl -X PATCH "https://api.github.com/repos/OWNER/REPO/check-runs/CHECK_RUN_ID" \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer $INSTALLATION_TOKEN" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  -d '{"status":"in_progress","output":{"title":"Brass Otto is working","summary":"Running the tests.",
+       "images":[{"alt":"Brass Otto, working","image_url":"https://YOUR-DOMAIN/brass-otto-tile-working-256.png","caption":"working"}]}}'</pre></div>
+    <p class="bb-note bb-note--small">A face per mode is hosted for the prebuilt names, so the URL above works as it is for them. For any other name, the download kit makes the idle still only, for now.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-limits">
+    <h2 id="bb-limits" class="bb-h3">Limits</h2>
+    <div class="bb-table-wrap">
+      <table class="bb-table bb-limits">
+        <tbody>
+          <tr><th scope="row">Format</th><td>PNG, JPG or GIF</td></tr>
+          <tr><th scope="row">Max size</th><td>Under 1 MB</td></tr>
+          <tr><th scope="row">Dimensions</th><td>200 × 200 recommended. A machine user's picture: about 500 × 500, under 3000 × 3000.</td></tr>
+          <tr><th scope="row">Crop</th><td>A square logo inside a circle of your badge colour. The exact inset isn't published <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Animation</th><td>GIF is accepted. Whether a GIF logo plays <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Who can set it</th><td>The app's owner or the organization's app managers, in the web UI</td></tr>
+          <tr><th scope="row">Per-mode faces</th><td>Not on the logo. In a pull request's Checks, yes: one image per check run state.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-stamp">Last checked 2026-10-21 against <a href="https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/creating-a-custom-badge-for-your-github-app">Creating a custom badge for your GitHub App</a>, <a href="https://docs.github.com/en/rest/checks/runs">Check runs</a> and <a href="https://docs.github.com/en/copilot/reference/custom-agents-configuration">Custom agents configuration</a>. If a step is wrong, the platform's own docs win.</p>
+  </section>
+
+  <nav class="bb-section bb-section--tight bb-setup__others" aria-labelledby="bb-others">
+    <h2 id="bb-others" class="bb-h3">Set up somewhere else</h2>
+    <ul class="bb-setup__links">
+      <li><a href="/setup/claude">Claude</a></li>
+      <li><a href="/setup/chatgpt">ChatGPT</a></li>
+      <li><a href="/setup/gemini">Gemini</a></li>
+      <li><a href="/setup/perplexity">Perplexity</a></li>
+      <li><a href="/setup/muse">Muse</a></li>
+      <li><a href="/setup/dots">Dots</a></li>
+      <li><a href="/setup/grok-bot">Grok Bot</a></li>
+      <li><a href="/setup/dorkos">DorkOS</a></li>
+      <li><a href="/setup/codex">Codex</a></li>
+      <li><a href="/setup/github" aria-current="page">GitHub</a></li>
+      <li><a href="/setup/linear">Linear</a></li>
+      <li><a href="/setup/any-agent">Any agent</a></li>
+      <li><a href="/setup/slack">Slack</a></li>
+      <li><a href="/setup/discord">Discord</a></li>
+      <li><a href="/setup/telegram">Telegram</a></li>
+      <li><a href="/setup/teams">Teams &amp; Copilot</a></li>
+      <li><a href="/setup/x">X</a></li>
+      <li><a href="/setup/bluesky">Bluesky</a></li>
+      <li><a href="/setup/onchain">Onchain</a></li>
+    </ul>
+    <p class="bb-note bb-note--small"><a href="/setup">All platforms</a>, grouped. Platform names are their owners' trademarks. Block Buddies isn't affiliated with any of them.</p>
+  </nav>
