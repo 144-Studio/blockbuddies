@@ -43,8 +43,12 @@ the live site doesn't use it. [The plan](../../docs/site-migration.md) has the s
 npm ci --ignore-scripts --prefix apps/site/next    # its own package.json and lockfile
 npm test --prefix apps/site/next
 npm run build --prefix apps/site/next              # writes apps/site/next/out and checks it
+npm run compare --prefix apps/site/next            # the new pages say the same as today's
 ```
 
 - **`pages.mjs` lists the pages.** The build fails if it makes any other page, or misses one.
+- **`content/` holds each page's words,** as the same HTML as in `public/`. Until the switch, the live page is the one in
+  `public/`: change both, or the comparison fails.
+- **The header and footer come from `public/buddy.html`,** so there's one copy of them.
 - **Links are always plain** (`components/link.tsx`), so every page loads in full, with its own security policy.
 - **Package versions are exact.** Use versions that are at least a week old, unless one fixes a security problem.
