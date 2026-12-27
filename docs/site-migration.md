@@ -3,8 +3,8 @@
 **Goal:** the documentation pages, at the same addresses, built with Next.js and Fumadocs. The claim pages stay as they
 are, and the documentation pages gain the most: a shared source, navigation and search.
 
-**Status:** the baseline checks are in place (step 1). No page has moved, and the live site still comes from
-`apps/site/public`. The reasons are in [the decision record](adr/0001-nextjs-and-fumadocs.md).
+**Status:** the baseline checks (step 1) and the Next.js project in `apps/site/next` (step 2) are in place. No page has
+moved, and the live site still comes from `apps/site/public`. The reasons are in [the decision record](adr/0001-nextjs-and-fumadocs.md).
 
 ## What moves
 
@@ -17,9 +17,9 @@ are, and the documentation pages gain the most: a shared source, navigation and 
 
 One script joins the two sets of files into `apps/site/dist`.
 
-**A link from a new page to any other page loads that page in full.** Next.js can change pages without a reload, and the
-browser would then keep the first page's policy. The build fails if a new page uses Next.js's own link component for an
-address outside the 22.
+**Every link on a new page loads the next page in full.** Next.js can change pages without a reload, and the browser
+would then keep the first page's policy. It also means that today's page scripts run as they do now. The build fails if
+our code uses Next.js's own link component.
 
 ## What must not change
 
