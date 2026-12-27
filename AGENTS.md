@@ -31,6 +31,10 @@ node apps/claim-api/test.mjs --pure
 node apps/site/build.mjs --changed    # lists every file that differs from v1.8.5
 node apps/site/checks/addresses.mjs   # no published address stops working
 node apps/site/checks/seo.mjs         # titles, share tags and the sitemap
+
+npm ci --ignore-scripts --prefix apps/site/next   # the documentation pages in Next.js, not published yet
+npm test --prefix apps/site/next
+npm run build --prefix apps/site/next
 ```
 
 For contracts, see `contracts/README.md`.

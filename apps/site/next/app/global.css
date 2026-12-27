@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/* The site's paper and ink (public/assets/bb.css), in both themes. Step 3 brings the rest of its look. */
+:root {
+  --bb-paper: hsl(40 12% 95%);
+  --bb-ink: hsl(30 8% 11%);
+  --bb-ink-2: hsl(30 6% 36%);
+  --bb-tint: hsl(40 11% 90.5%);
+  color-scheme: light;
+
+  --color-fd-background: var(--bb-paper);
+  --color-fd-foreground: var(--bb-ink);
+  --color-fd-muted: var(--bb-tint);
+  --color-fd-muted-foreground: var(--bb-ink-2);
+  --color-fd-popover: var(--bb-paper);
+  --color-fd-popover-foreground: var(--bb-ink);
+  --color-fd-card: var(--bb-paper);
+  --color-fd-card-foreground: var(--bb-ink);
+  --color-fd-border: var(--bb-tint);
+  --color-fd-primary: var(--bb-ink);
+  --color-fd-primary-foreground: var(--bb-paper);
+  --color-fd-secondary: var(--bb-tint);
+  --color-fd-secondary-foreground: var(--bb-ink);
+  --color-fd-accent: var(--bb-tint);
+  --color-fd-accent-foreground: var(--bb-ink);
+  --color-fd-ring: var(--bb-ink);
+}
+:root[data-scheme='dark'] {
+  --bb-paper: hsl(30 8% 8.5%);
+  --bb-ink: hsl(40 12% 92%);
+  --bb-ink-2: hsl(36 7% 68%);
+  --bb-tint: hsl(30 7% 12.5%);
+  color-scheme: dark;
+}

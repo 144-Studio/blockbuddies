@@ -33,3 +33,18 @@ node apps/site/checks/a11y.mjs                     # axe-core in your own Chrome
 - **`addresses.mjs live <origin>`** checks the same list against a running site.
 - **`addresses.mjs compare <build> <build>`** lists every file that differs between two builds.
 - **Accessibility exceptions** are in `checks/config.mjs`: single elements that axe-core is wrong about, each with the reason. Fix real problems instead of listing them.
+
+## The documentation pages in Next.js
+
+`next/` will build the 22 documentation pages with Next.js and Fumadocs, as plain files. Nothing in it is published yet:
+the live site doesn't use it. [The plan](../../docs/site-migration.md) has the steps.
+
+```sh
+npm ci --ignore-scripts --prefix apps/site/next    # its own package.json and lockfile
+npm test --prefix apps/site/next
+npm run build --prefix apps/site/next              # writes apps/site/next/out and checks it
+```
+
+- **`pages.mjs` lists the pages.** The build fails if it makes any other page, or misses one.
+- **Links are always plain** (`components/link.tsx`), so every page loads in full, with its own security policy.
+- **Package versions are exact.** Use versions that are at least a week old, unless one fixes a security problem.
