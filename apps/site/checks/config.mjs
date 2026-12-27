@@ -16,11 +16,11 @@ export const DOCS = (p) => /^\/(docs|agents|setup(\/[^/]+)?)$/.test(p);
 // The buddy pages share one template, so the accessibility check opens a few of them, and every other page.
 export const A11Y_PAGES = (p) => !p.startsWith('/b/') || ['/b/sheer-churro', '/b/gritty-sphinx', '/b/zingy-tarsier'].includes(p);
 
-// Accessibility problems the site already has, by axe-core rule and page. The check reports anything else, and any
-// entry here that no longer happens. Fix one and delete it; don't add to the list.
-export const A11Y_KNOWN = {
-  // A print button's spoken name leaves out some of its visible text.
-  'label-content-name-mismatch': ['/', '/buddy', '/b/sheer-churro', '/b/gritty-sphinx', '/b/zingy-tarsier'],
-  // A code block wider than the page scrolls, but not from the keyboard.
-  'scrollable-region-focusable': ['/agents'],
-};
+// Where axe-core is wrong about one element: the rule, the element and its pages. Everything else on those pages is still
+// checked by the same rule, and an entry that no longer happens is reported. Fix real problems; don't list them here.
+export const A11Y_EXCEPT = [
+  // The label starts with the visible words, in order. axe-core runs the two caption lines together, without a space.
+  { rule: 'label-content-name-mismatch', element: '.bb-print-sm', pages: ['/'] },
+  // The caption says "celebrate", as the label does. axe-core reads the title inside the drawing, which is hidden.
+  { rule: 'label-content-name-mismatch', element: 'button[aria-label="Play celebrate"]', pages: ['/buddy', '/b/sheer-churro', '/b/gritty-sphinx', '/b/zingy-tarsier'] },
+];

@@ -31,9 +31,9 @@ export async function serve(dist) {
   return { origin: `http://127.0.0.1:${server.address().port}`, close: () => { server.closeAllConnections(); server.close(); } };
 }
 
-/** Every problem axe-core finds, every error a page reports, and how many page runs it took. `known` maps a rule to the
- *  pages already known to break it: those are not reported, and an entry that no longer happens is, so the list only shrinks. */
-export async function checkA11y(dist, { only = () => true, known = {}, parallel = 4, launch = {} } = {}) {
+/** Every problem axe-core finds, every error a page reports, and how many page runs it took. `except` lists
+ *  single elements a rule is wrong about, by page: those are not reported, and an entry that no longer happens is. */
+export async function checkA11y(dist, { only = () => true, except = [], parallel = 4, launch = {} } = {}) {
   const { chromium } = await import('playwright-core');
   const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
   // A browser that is missing or will not start fails the check. Playwright leaves Chrome's sandbox off unless asked.
@@ -56,8 +56,12 @@ export async function checkA11y(dist, { only = () => true, known = {}, parallel 
         await page.evaluate(axe);
         const { violations } = await page.evaluate((runOnly) => globalThis.axe.run(document, { runOnly, resultTypes: ['violations'] }), RULES);
         for (const v of violations) {
-          if (known[v.id]?.includes(path)) { seen.add(`${v.id} ${path}`); continue; }
-          problems.push(`${path} (${scheme}): ${v.id}: ${v.help} [${v.nodes.slice(0, 3).map((n) => n.target.flat().join(' ')).join(' | ')}${v.nodes.length > 3 ? ` and ${v.nodes.length - 3} more` : ''}]`);
+          const found = v.nodes.map((n) => n.target.flat().join(' ')).filter((element) => {
+            const listed = except.some((x) => x.rule === v.id && x.element === element && x.pages.includes(path));
+            if (listed) seen.add(`${v.id} ${element} ${path}`);
+            return !listed;
+          });
+          if (found.length) problems.push(`${path} (${scheme}): ${v.id}: ${v.help} [${found.slice(0, 3).join(' | ')}${found.length > 3 ? ` and ${found.length - 3} more` : ''}]`);
         }
         await context.close();
       }
@@ -66,15 +70,15 @@ export async function checkA11y(dist, { only = () => true, known = {}, parallel 
     await browser.close();
     site.close();
   }
-  for (const [rule, paths] of Object.entries(known)) for (const p of paths) if (!seen.has(`${rule} ${p}`)) problems.push(`${p}: ${rule} no longer happens; take it off the known list`);
+  for (const { rule, element, pages: paths } of except) for (const p of paths) if (!seen.has(`${rule} ${element} ${p}`)) problems.push(`${p}: ${rule} no longer happens on ${element}; take it off the list of exceptions`);
   return { problems: problems.sort(), runs };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { A11Y_KNOWN, A11Y_PAGES } = await import('./config.mjs');
+  const { A11Y_EXCEPT, A11Y_PAGES } = await import('./config.mjs');
   const launch = process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' };
-  const { problems, runs } = await checkA11y(fileURLToPath(new URL('../dist/', import.meta.url)), { only: A11Y_PAGES, known: A11Y_KNOWN, launch });
+  const { problems, runs } = await checkA11y(fileURLToPath(new URL('../dist/', import.meta.url)), { only: A11Y_PAGES, except: A11Y_EXCEPT, launch });
   for (const p of problems) console.error(`  ${p}`);
-  console.log(problems.length ? `a11y: ${problems.length} new problem(s) in ${runs} runs` : `a11y: no new problems in ${runs} runs`);
+  console.log(problems.length ? `a11y: ${problems.length} problem(s) in ${runs} runs` : `a11y: no problems in ${runs} runs`);
   process.exitCode = problems.length ? 1 : 0;
 }

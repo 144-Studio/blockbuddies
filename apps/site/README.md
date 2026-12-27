@@ -32,4 +32,4 @@ node apps/site/checks/a11y.mjs                     # axe-core in your own Chrome
 - **Changed a documentation page's title or tags on purpose?** Run `seo.mjs update`.
 - **`addresses.mjs live <origin>`** checks the same list against a running site.
 - **`addresses.mjs compare <build> <build>`** lists every file that differs between two builds.
-- **Accessibility problems we already know about** are in `checks/config.mjs`. Fix one and delete it; don't add to the list.
+- **Accessibility exceptions** are in `checks/config.mjs`: single elements that axe-core is wrong about, each with the reason. Fix real problems instead of listing them.
