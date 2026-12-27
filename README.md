@@ -22,6 +22,9 @@ node apps/claim-api/test.mjs --pure
 node apps/site/build.mjs --changed
 ```
 
+The package tests take several minutes. [`CONTRIBUTING.md`](CONTRIBUTING.md) says how to send a change, and
+[`AGENTS.md`](AGENTS.md) has the rules and every check.
+
 The genome (v1) and the names (v1) are frozen: a change to either would change buddies people already have.
 
 ## License

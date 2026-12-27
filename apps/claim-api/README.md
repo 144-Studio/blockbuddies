@@ -32,4 +32,7 @@ node test.mjs          # needs anvil (Foundry); forks Base Sepolia with anvil's 
 node bundle.mjs        # writes .deploy/api, one self-contained file per route
 ```
 
+**Don't use `node test.mjs --live` as a check.** With the real settings loaded, it makes a real claim: it mints a token on
+Base Sepolia and uses up a name.
+
 Run `bundle.mjs` from this folder. The bundles record module paths relative to where it runs.

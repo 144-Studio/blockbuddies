@@ -1,7 +1,8 @@
-// node claim-api/bundle.mjs   → claim-api/.deploy/api/name.mjs + claim.mjs + link.mjs (gitignored)
+// node bundle.mjs   → .deploy/api/name.mjs + claim.mjs + link.mjs (gitignored). Run it from this folder: the bundles record
+// module paths relative to where it runs.
 // Each route becomes ONE self-contained ES module (viem, @noble/curves, lib/, fn-card's name filter and names v1 inlined), so the
-// site's Vercel project needs no package.json, no install and no build step, the same as fn-card. Copy the three files
-// into the site build's api/ folder next to card.mjs and add the vercel.json `functions` entries from README.md.
+// site's Vercel project needs no package.json, no install and no build step. apps/site/build.mjs copies the three files
+// into the site's api/ folder; the `functions` entries are in apps/site/public/vercel.json.
 import { build } from 'esbuild';
 import { mkdirSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';

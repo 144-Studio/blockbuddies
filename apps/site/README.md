@@ -1,6 +1,6 @@
 # Site
 
-`public/` is the site as it is served: v1.8.5, plus any changes waiting for the next deploy. Edit the files there directly.
+`public/` is the site as it is served, plus any changes waiting for the next deploy. Edit the files there directly.
 
 ```sh
 npm ci --ignore-scripts --prefix apps/claim-api   # once
@@ -9,7 +9,8 @@ node apps/site/build.mjs --changed                # writes apps/site/dist
 
 The build copies `public/`, bundles the claim service into `dist/api/`, and compares every file with
 `v1.8.5.sha256`. `--changed` lists what differs, and fails only if a published image changed or is missing. Without it,
-any difference fails.
+any difference fails. The list includes everything changed since v1.8.5, live or not, so read it for files you didn't mean
+to change.
 
 - `public/r/` holds published image files at permanent addresses. Never change or remove one.
   `public/r/PUBLISHED.json` lists them.
@@ -36,7 +37,7 @@ node apps/site/checks/a11y.mjs                     # axe-core in your own Chrome
 
 ## The documentation pages in Next.js
 
-`next/` will build the 22 documentation pages with Next.js and Fumadocs, as plain files. Nothing in it is published yet:
+`next/` builds the 22 documentation pages with Next.js and Fumadocs, as plain files. Nothing in it is published yet:
 the live site doesn't use it. [The plan](../../docs/site-migration.md) has the steps.
 
 ```sh

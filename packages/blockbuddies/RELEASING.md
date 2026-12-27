@@ -5,8 +5,13 @@ the commit it was built from.
 
 ## Prepare a release
 
-1. Bump `version` in `package.json`, and the version in `avatar.json` (`upstream.version`). If the
-   drawing changed, also bump `RENDERER_VERSION` and re-pin the fingerprints in `test/`.
+Run these steps in `packages/blockbuddies`.
+
+1. Change the package version in `package.json`, `avatar.json` (`upstream.version`) and `README.md` (the install
+   command and the text under it).
+   - **If a maintainer approved a change to the drawing,** also change `RENDERER_VERSION`, and its copies in `README.md`,
+     `avatar.json` and the `package.json` description. Then re-pin the renderer's fingerprints in `test/`.
+   - **Never re-pin a genome or name fingerprint.** Those are frozen. If one moves, something is wrong.
 2. If a file in `src/` or `TRADEMARKS.md` changed, update its sha384 in `avatar.json`
    (`test/avatar.test.mjs` prints the new value).
 3. Run the checks:
@@ -19,11 +24,11 @@ the commit it was built from.
 
 ## Build and compare the tarball
 
-Build from a clean worktree of the merge commit:
+From the repo root, make a clean worktree of the merge commit and build there:
 
 ```sh
 git worktree add --detach ../block-buddies-release/X.Y.Z <merge commit>
-cd ../block-buddies-release/X.Y.Z
+cd ../block-buddies-release/X.Y.Z/packages/blockbuddies
 git status --short          # must print nothing
 npm pack --ignore-scripts   # -> blockbuddies-X.Y.Z.tgz
 shasum -a 256 blockbuddies-X.Y.Z.tgz
@@ -34,7 +39,12 @@ sha256. The tarball is published only if the two match, and it is the checked fi
 published, not the folder. Afterwards `npm view blockbuddies@X.Y.Z dist.integrity` must equal the
 integrity of that file.
 
-Remove the worktree with `git worktree remove ../block-buddies-release/X.Y.Z`.
+Remove the worktree with `git worktree remove ../block-buddies-release/X.Y.Z`, from the main checkout.
+
+## After it's on npm
+
+The site names the version in its install commands: `docs.html`, `agents.html` and `llms.txt` in `apps/site/public`, and
+`docs.html` and `agents.html` in `apps/site/next/content`. Change them in the next site release.
 
 ## Name lists
 
