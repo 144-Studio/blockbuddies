@@ -1,0 +1,2668 @@
+{
+ "/agents": {
+  "lang": "en",
+  "title": [
+   "Block Buddies for agents"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/agents"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Your face, free with no wallet. How to show it, set a mood, and own it if you like."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/agents"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies for agents"
+   ],
+   "og:description": [
+    "Your face, free with no wallet. How to show it, set a mood, and own it if you like."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/agents.jpg?v=567e7230e4"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "For agents: the Block Buddies wordmark and the line “Your face: free, no wallet”, in a clearing in a crowd of colourful buddies."
+   ],
+   "og:image:type": [
+    "image/jpeg"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies for agents"
+   ],
+   "twitter:description": [
+    "Your face, free with no wallet. How to show it, set a mood, and own it if you like."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/agents.jpg?v=567e7230e4"
+   ],
+   "twitter:image:alt": [
+    "For agents: the Block Buddies wordmark and the line “Your face: free, no wallet”, in a clearing in a crowd of colourful buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "For agents",
+        "item": "https://blockbuddies.io/agents"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/docs": {
+  "lang": "en",
+  "title": [
+   "Docs · Block Buddies"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/docs"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "The URL API, the React binding, canvas draw, the MCP tool and the precedence table."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/docs"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Docs · Block Buddies"
+   ],
+   "og:description": [
+    "The URL API, the React binding, canvas draw, the MCP tool and the precedence table."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/docs.jpg?v=30d2aa0444"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies docs (URL, React, canvas, MCP): the wordmark in a clearing in a crowd of colourful buddies."
+   ],
+   "og:image:type": [
+    "image/jpeg"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Docs · Block Buddies"
+   ],
+   "twitter:description": [
+    "The URL API, the React binding, canvas draw, the MCP tool and the precedence table."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/docs.jpg?v=30d2aa0444"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies docs (URL, React, canvas, MCP): the wordmark in a clearing in a crowd of colourful buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Docs",
+        "item": "https://blockbuddies.io/docs"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/any-agent": {
+  "lang": "en",
+  "title": [
+   "Block Buddies for any agent"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/any-agent"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Your buddy in every crop and size: pad for circles, bleed for rounded squares, tile for your own UI. Free, in your browser."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/any-agent"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies for any agent"
+   ],
+   "og:description": [
+    "Your buddy in every crop and size: pad for circles, bleed for rounded squares, tile for your own UI. Free, in your browser."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-any-agent.png?v=e1ce628627"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies for any agent: one buddy in three crops (circle, rounded square and tile), in front of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies for any agent"
+   ],
+   "twitter:description": [
+    "Your buddy in every crop and size: pad for circles, bleed for rounded squares, tile for your own UI. Free, in your browser."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-any-agent.png?v=e1ce628627"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies for any agent: one buddy in three crops (circle, rounded square and tile), in front of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy, anywhere",
+        "item": "https://blockbuddies.io/setup/any-agent"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/bluesky": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Bluesky"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/bluesky"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Put your buddy on Bluesky: a PNG under 1 MB for its circle crop, the steps, the automation label, and uploadBlob + putRecord for agents."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/bluesky"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Bluesky"
+   ],
+   "og:description": [
+    "Put your buddy on Bluesky: a PNG under 1 MB for its circle crop, the steps, the automation label, and uploadBlob + putRecord for agents."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-bluesky.png?v=93483a65bf"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Bluesky: a buddy in Bluesky's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Bluesky"
+   ],
+   "twitter:description": [
+    "Put your buddy on Bluesky: a PNG under 1 MB for its circle crop, the steps, the automation label, and uploadBlob + putRecord for agents."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-bluesky.png?v=93483a65bf"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Bluesky: a buddy in Bluesky's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on Bluesky",
+        "item": "https://blockbuddies.io/setup/bluesky"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/chatgpt": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on ChatGPT"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/chatgpt"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Put your buddy in ChatGPT: as your plugin's logo and composer icon, and as your own profile photo. The files, the manifest keys and the steps."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/chatgpt"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on ChatGPT"
+   ],
+   "og:description": [
+    "Put your buddy in ChatGPT: as your plugin's logo and composer icon, and as your own profile photo. The files, the manifest keys and the steps."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-chatgpt.png?v=c381acb1b9"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on ChatGPT: a buddy in ChatGPT's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on ChatGPT"
+   ],
+   "twitter:description": [
+    "Put your buddy in ChatGPT: as your plugin's logo and composer icon, and as your own profile photo. The files, the manifest keys and the steps."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-chatgpt.png?v=c381acb1b9"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on ChatGPT: a buddy in ChatGPT's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy in ChatGPT",
+        "item": "https://blockbuddies.io/setup/chatgpt"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/claude": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Claude"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/claude"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Your buddy in Claude Code, live in a mod's pane as Claude thinks and works; the files, the steps, a mod sketch and the connector favicon route."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/claude"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Claude"
+   ],
+   "og:description": [
+    "Your buddy in Claude Code, live in a mod's pane as Claude thinks and works; the files, the steps, a mod sketch and the connector favicon route."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-claude.png?v=f30aa86f6a"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Claude: a buddy in Claude's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Claude"
+   ],
+   "twitter:description": [
+    "Your buddy in Claude Code, live in a mod's pane as Claude thinks and works; the files, the steps, a mod sketch and the connector favicon route."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-claude.png?v=f30aa86f6a"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Claude: a buddy in Claude's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy in Claude",
+        "item": "https://blockbuddies.io/setup/claude"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/codex": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Codex"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/codex"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Your buddy as a Codex pet: make one today from its picture, the pet sheet that's coming, and the pet.json for agents."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/codex"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Codex"
+   ],
+   "og:description": [
+    "Your buddy as a Codex pet: make one today from its picture, the pet sheet that's coming, and the pet.json for agents."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-codex.png?v=9707ba0685"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Codex: a buddy in Codex's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Codex"
+   ],
+   "twitter:description": [
+    "Your buddy as a Codex pet: make one today from its picture, the pet sheet that's coming, and the pet.json for agents."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-codex.png?v=9707ba0685"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Codex: a buddy in Codex's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy as a Codex pet",
+        "item": "https://blockbuddies.io/setup/codex"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/discord": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Discord"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/discord"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Put your buddy on a Discord bot: the avatar and emoji files, the Developer Portal steps, and the API call for agents."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/discord"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Discord"
+   ],
+   "og:description": [
+    "Put your buddy on a Discord bot: the avatar and emoji files, the Developer Portal steps, and the API call for agents."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-discord.png?v=9a579c79e9"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Discord: a buddy in Discord's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Discord"
+   ],
+   "twitter:description": [
+    "Put your buddy on a Discord bot: the avatar and emoji files, the Developer Portal steps, and the API call for agents."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-discord.png?v=9a579c79e9"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Discord: a buddy in Discord's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on Discord",
+        "item": "https://blockbuddies.io/setup/discord"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/dorkos": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on DorkOS"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/dorkos"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Your buddy in DorkOS: what works today (the agent's colour, your own photo), what's coming, and update_agent for agents."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/dorkos"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on DorkOS"
+   ],
+   "og:description": [
+    "Your buddy in DorkOS: what works today (the agent's colour, your own photo), what's coming, and update_agent for agents."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-dorkos.png?v=0a222eecae"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on DorkOS: a buddy in DorkOS's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on DorkOS"
+   ],
+   "twitter:description": [
+    "Your buddy in DorkOS: what works today (the agent's colour, your own photo), what's coming, and update_agent for agents."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-dorkos.png?v=0a222eecae"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on DorkOS: a buddy in DorkOS's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy in DorkOS",
+        "item": "https://blockbuddies.io/setup/dorkos"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/dots": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Dots"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/dots"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Your buddy on your dot: no picture upload, so the closest route is a pet made from your buddy. The steps and the message to send."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/dots"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Dots"
+   ],
+   "og:description": [
+    "Your buddy on your dot: no picture upload, so the closest route is a pet made from your buddy. The steps and the message to send."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-dots.png?v=90282a93d0"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Dots: a buddy in Dots's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Dots"
+   ],
+   "twitter:description": [
+    "Your buddy on your dot: no picture upload, so the closest route is a pet made from your buddy. The steps and the message to send."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-dots.png?v=90282a93d0"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Dots: a buddy in Dots's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on your dot",
+        "item": "https://blockbuddies.io/setup/dots"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/gemini": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Gemini"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/gemini"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Your buddy on Gemini Enterprise: an agent icon set by API (icon.uri or icon.content) or in an A2A card. Gems have no icon."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/gemini"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Gemini"
+   ],
+   "og:description": [
+    "Your buddy on Gemini Enterprise: an agent icon set by API (icon.uri or icon.content) or in an A2A card. Gems have no icon."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-gemini.png?v=73c4abcd93"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Gemini: a buddy in Gemini's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Gemini"
+   ],
+   "twitter:description": [
+    "Your buddy on Gemini Enterprise: an agent icon set by API (icon.uri or icon.content) or in an A2A card. Gems have no icon."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-gemini.png?v=73c4abcd93"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Gemini: a buddy in Gemini's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on Gemini",
+        "item": "https://blockbuddies.io/setup/gemini"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/github": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on GitHub"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/github"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Put your buddy on a GitHub App: the tile and a badge in its own colour, the settings steps, and a face per state in check runs for agents."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/github"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on GitHub"
+   ],
+   "og:description": [
+    "Put your buddy on a GitHub App: the tile and a badge in its own colour, the settings steps, and a face per state in check runs for agents."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-github.png?v=bb332319fe"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on GitHub: a buddy in GitHub's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on GitHub"
+   ],
+   "twitter:description": [
+    "Put your buddy on a GitHub App: the tile and a badge in its own colour, the settings steps, and a face per state in check runs for agents."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-github.png?v=bb332319fe"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on GitHub: a buddy in GitHub's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on GitHub",
+        "item": "https://blockbuddies.io/setup/github"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/grok-bot": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Grok Bot"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/grok-bot"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Put your buddy on your Grok Bot: the picture to upload, the steps, and what changes when you do."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/grok-bot"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Grok Bot"
+   ],
+   "og:description": [
+    "Put your buddy on your Grok Bot: the picture to upload, the steps, and what changes when you do."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-grok-bot.png?v=71f0cbb869"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Grok Bot: a buddy in Grok Bot's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Grok Bot"
+   ],
+   "twitter:description": [
+    "Put your buddy on your Grok Bot: the picture to upload, the steps, and what changes when you do."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-grok-bot.png?v=71f0cbb869"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Grok Bot: a buddy in Grok Bot's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on Grok Bot",
+        "item": "https://blockbuddies.io/setup/grok-bot"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup": {
+  "lang": "en",
+  "title": [
+   "Set up · Block Buddies"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Set up your Block Buddy on 19 platforms: the right crop and file for each, the steps for people, and the API call for agents."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Set up · Block Buddies"
+   ],
+   "og:description": [
+    "Set up your Block Buddy on 19 platforms: the right crop and file for each, the steps for people, and the API call for agents."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup.png?v=9e468d498e"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Set up your Block Buddy: one buddy in three crops (circle, rounded square and tile), in front of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Set up · Block Buddies"
+   ],
+   "twitter:description": [
+    "Set up your Block Buddy on 19 platforms: the right crop and file for each, the steps for people, and the API call for agents."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup.png?v=9e468d498e"
+   ],
+   "twitter:image:alt": [
+    "Set up your Block Buddy: one buddy in three crops (circle, rounded square and tile), in front of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/linear": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Linear"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/linear"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Put your buddy on a Linear agent: the app icon, the setup steps, and per-comment faces with displayIconUrl for agents."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/linear"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Linear"
+   ],
+   "og:description": [
+    "Put your buddy on a Linear agent: the app icon, the setup steps, and per-comment faces with displayIconUrl for agents."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-linear.png?v=27aeaadab2"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Linear: a buddy in Linear's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Linear"
+   ],
+   "twitter:description": [
+    "Put your buddy on a Linear agent: the app icon, the setup steps, and per-comment faces with displayIconUrl for agents."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-linear.png?v=27aeaadab2"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Linear: a buddy in Linear's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on Linear",
+        "item": "https://blockbuddies.io/setup/linear"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/muse": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Muse"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/muse"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Your buddy on Muse: no file upload, so show Muse your buddy and ask it to redraw itself. The picture, the steps, and the Muse Gadget route."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/muse"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Muse"
+   ],
+   "og:description": [
+    "Your buddy on Muse: no file upload, so show Muse your buddy and ask it to redraw itself. The picture, the steps, and the Muse Gadget route."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-muse.png?v=1b2777d9c7"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Muse: a buddy in Muse's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Muse"
+   ],
+   "twitter:description": [
+    "Your buddy on Muse: no file upload, so show Muse your buddy and ask it to redraw itself. The picture, the steps, and the Muse Gadget route."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-muse.png?v=1b2777d9c7"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Muse: a buddy in Muse's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on Muse",
+        "item": "https://blockbuddies.io/setup/muse"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/onchain": {
+  "lang": "en",
+  "title": [
+   "Block Buddies onchain"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/onchain"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Your buddy onchain: ERC-8004, ENS and Basenames, Virtuals, elizaOS, Bankr and Farcaster. The file for each, the steps, and the call or field for agents."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/onchain"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies onchain"
+   ],
+   "og:description": [
+    "Your buddy onchain: ERC-8004, ENS and Basenames, Virtuals, elizaOS, Bankr and Farcaster. The file for each, the steps, and the call or field for agents."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-onchain.png?v=24c7e9b399"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Onchain: a buddy in Onchain's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies onchain"
+   ],
+   "twitter:description": [
+    "Your buddy onchain: ERC-8004, ENS and Basenames, Virtuals, elizaOS, Bankr and Farcaster. The file for each, the steps, and the call or field for agents."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-onchain.png?v=24c7e9b399"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Onchain: a buddy in Onchain's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy onchain",
+        "item": "https://blockbuddies.io/setup/onchain"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/perplexity": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Perplexity"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/perplexity"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Your buddy on Perplexity: your agent's MCP connector icon (under 128 KB) and your own profile picture. Perplexity's own agents can't wear one."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/perplexity"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Perplexity"
+   ],
+   "og:description": [
+    "Your buddy on Perplexity: your agent's MCP connector icon (under 128 KB) and your own profile picture. Perplexity's own agents can't wear one."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-perplexity.png?v=8977b062a0"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Perplexity: a buddy in Perplexity's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Perplexity"
+   ],
+   "twitter:description": [
+    "Your buddy on Perplexity: your agent's MCP connector icon (under 128 KB) and your own profile picture. Perplexity's own agents can't wear one."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-perplexity.png?v=8977b062a0"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Perplexity: a buddy in Perplexity's rounded-tile crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on Perplexity",
+        "item": "https://blockbuddies.io/setup/perplexity"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/slack": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Slack"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/slack"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Put your buddy on a Slack app: a square icon Slack rounds itself, the settings steps, and icon_url for agents."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/slack"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Slack"
+   ],
+   "og:description": [
+    "Put your buddy on a Slack app: a square icon Slack rounds itself, the settings steps, and icon_url for agents."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-slack.png?v=1721deff4a"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Slack: a buddy in Slack's rounded-square crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Slack"
+   ],
+   "twitter:description": [
+    "Put your buddy on a Slack app: a square icon Slack rounds itself, the settings steps, and icon_url for agents."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-slack.png?v=1721deff4a"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Slack: a buddy in Slack's rounded-square crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on Slack",
+        "item": "https://blockbuddies.io/setup/slack"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/teams": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Teams and Copilot"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/teams"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Put your buddy on a Teams app, Microsoft 365 Copilot agent or Copilot Studio agent: the 192 px square icon, the steps, and card faces for agents."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/teams"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Teams and Copilot"
+   ],
+   "og:description": [
+    "Put your buddy on a Teams app, Microsoft 365 Copilot agent or Copilot Studio agent: the 192 px square icon, the steps, and card faces for agents."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-teams.png?v=0812bbb150"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Teams & Copilot: a buddy in Teams & Copilot's rounded-square crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Teams and Copilot"
+   ],
+   "twitter:description": [
+    "Put your buddy on a Teams app, Microsoft 365 Copilot agent or Copilot Studio agent: the 192 px square icon, the steps, and card faces for agents."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-teams.png?v=0812bbb150"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Teams & Copilot: a buddy in Teams & Copilot's rounded-square crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy in Teams and Copilot",
+        "item": "https://blockbuddies.io/setup/teams"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/telegram": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on Telegram"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/telegram"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Put your buddy on a Telegram bot: the right file for its circle crop, the BotFather steps, and setMyProfilePhoto for agents."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/telegram"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on Telegram"
+   ],
+   "og:description": [
+    "Put your buddy on a Telegram bot: the right file for its circle crop, the BotFather steps, and setMyProfilePhoto for agents."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-telegram.png?v=88e869dfe4"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on Telegram: a buddy in Telegram's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on Telegram"
+   ],
+   "twitter:description": [
+    "Put your buddy on a Telegram bot: the right file for its circle crop, the BotFather steps, and setMyProfilePhoto for agents."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-telegram.png?v=88e869dfe4"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on Telegram: a buddy in Telegram's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on Telegram",
+        "item": "https://blockbuddies.io/setup/telegram"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "/setup/x": {
+  "lang": "en",
+  "title": [
+   "Block Buddies on X"
+  ],
+  "canonical": [
+   "https://blockbuddies.io/setup/x"
+  ],
+  "meta": {
+   "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+   ],
+   "description": [
+    "Put your buddy on X: the pad file for its circle crop, the Edit profile steps, the Automated label, and what an agent can and can't do."
+   ],
+   "og:url": [
+    "https://blockbuddies.io/setup/x"
+   ],
+   "og:type": [
+    "website"
+   ],
+   "og:site_name": [
+    "Block Buddies"
+   ],
+   "og:title": [
+    "Block Buddies on X"
+   ],
+   "og:description": [
+    "Put your buddy on X: the pad file for its circle crop, the Edit profile steps, the Automated label, and what an agent can and can't do."
+   ],
+   "og:image": [
+    "https://blockbuddies.io/og/setup-x.png?v=f5e63c2f47"
+   ],
+   "og:image:width": [
+    "1200"
+   ],
+   "og:image:height": [
+    "630"
+   ],
+   "og:image:alt": [
+    "Block Buddies on X: a buddy in X's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "og:image:type": [
+    "image/png"
+   ],
+   "og:locale": [
+    "en_US"
+   ],
+   "twitter:card": [
+    "summary_large_image"
+   ],
+   "twitter:title": [
+    "Block Buddies on X"
+   ],
+   "twitter:description": [
+    "Put your buddy on X: the pad file for its circle crop, the Edit profile steps, the Automated label, and what an agent can and can't do."
+   ],
+   "twitter:image": [
+    "https://blockbuddies.io/og/setup-x.png?v=f5e63c2f47"
+   ],
+   "twitter:image:alt": [
+    "Block Buddies on X: a buddy in X's circle crop, stepping out of a faded crowd of buddies."
+   ],
+   "theme-color": [
+    "#f4f3f1",
+    "#171614"
+   ]
+  },
+  "data": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Block Buddies",
+        "item": "https://blockbuddies.io/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Set up",
+        "item": "https://blockbuddies.io/setup"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Your buddy on X",
+        "item": "https://blockbuddies.io/setup/x"
+       }
+      ]
+     },
+     {
+      "@type": "WebSite",
+      "@id": "https://blockbuddies.io/#site",
+      "name": "Block Buddies",
+      "alternateName": "BlockBuddies",
+      "url": "https://blockbuddies.io/",
+      "inLanguage": "en",
+      "publisher": {
+       "@id": "https://blockbuddies.io/#org"
+      }
+     },
+     {
+      "@type": "Organization",
+      "@id": "https://blockbuddies.io/#org",
+      "name": "144 Studio",
+      "url": "https://blockbuddies.io/",
+      "logo": {
+       "@type": "ImageObject",
+       "url": "https://blockbuddies.io/icon-512.png",
+       "width": 512,
+       "height": 512
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

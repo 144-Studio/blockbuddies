@@ -29,6 +29,8 @@ npm run check --prefix packages/blockbuddies
 npm ci --ignore-scripts --prefix apps/claim-api
 node apps/claim-api/test.mjs --pure
 node apps/site/build.mjs --changed    # lists every file that differs from v1.8.5
+node apps/site/checks/addresses.mjs   # no published address stops working
+node apps/site/checks/seo.mjs         # titles, share tags and the sitemap
 ```
 
 For contracts, see `contracts/README.md`.
