@@ -72,6 +72,8 @@
   .bb-contents [aria-expanded='true'] svg { rotate: 180deg; }
   .bb-contents ol { max-height: 60vh; overflow-y: auto; padding: 0 24px 12px; background: var(--bb-paper); box-shadow: 0 12px 24px -12px rgb(0 0 0 / .18); }
   .bb-contents a { display: flex; align-items: center; min-height: 44px; }
+  .bb-contents a { color: var(--bb-ink-2); }
+  .bb-contents button:focus-visible { outline-offset: -2px; }
   .bb-doc :is(h2, h3) { scroll-margin-top: 64px; } /* clear of the bar that stays in view */
 }
 #nd-subnav { background: var(--bb-paper); padding-inline: calc(var(--bb-gutter) - 4px); }
