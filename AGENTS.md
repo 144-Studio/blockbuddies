@@ -35,6 +35,7 @@ node apps/site/checks/seo.mjs         # titles, share tags and the sitemap
 npm ci --ignore-scripts --prefix apps/site/next   # the documentation pages in Next.js, not published yet
 npm test --prefix apps/site/next
 npm run build --prefix apps/site/next
+npm run compare --prefix apps/site/next           # after a build: the same words as in apps/site/public
 ```
 
 For contracts, see `contracts/README.md`.

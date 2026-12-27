@@ -3,8 +3,8 @@
 **Goal:** the documentation pages, at the same addresses, built with Next.js and Fumadocs. The claim pages stay as they
 are, and the documentation pages gain the most: a shared source, navigation and search.
 
-**Status:** the baseline checks (step 1) and the Next.js project in `apps/site/next` (step 2) are in place. No page has
-moved, and the live site still comes from `apps/site/public`. The reasons are in [the decision record](adr/0001-nextjs-and-fumadocs.md).
+**Status:** steps 1 to 3 are in place. `/docs` and `/agents` are built in `apps/site/next`, but no page has moved: the live
+site still comes from `apps/site/public`. The reasons are in [the decision record](adr/0001-nextjs-and-fumadocs.md).
 
 ## What moves
 

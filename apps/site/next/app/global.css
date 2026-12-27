@@ -1,15 +1,20 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+/* The site's own styles, the same file the other pages load. In this layer, Fumadocs' parts keep their own look. */
+@import '../../public/assets/bb.css' layer(base);
 
-/* The site's paper and ink (public/assets/bb.css), in both themes. Step 3 brings the rest of its look. */
+@layer base {
+  /* Tailwind clears the browser's own spacing, bullets and bold. Our words were written with them. */
+  :where(.bb-doc, .bb-foot) :is(p, ul, ol, pre) { margin-block: 1em; }
+  :where(.bb-doc) ul { list-style: disc; }
+  :where(.bb-doc) ol { list-style: decimal; }
+  :where(.bb-doc) summary { display: list-item; }
+  :where(.bb-doc) h3 { font-weight: 700; }
+}
+
+/* Fumadocs' colours are the site's paper and ink, which follow the theme. */
 :root {
-  --bb-paper: hsl(40 12% 95%);
-  --bb-ink: hsl(30 8% 11%);
-  --bb-ink-2: hsl(30 6% 36%);
-  --bb-tint: hsl(40 11% 90.5%);
-  color-scheme: light;
-
   --color-fd-background: var(--bb-paper);
   --color-fd-foreground: var(--bb-ink);
   --color-fd-muted: var(--bb-tint);
@@ -26,11 +31,61 @@
   --color-fd-accent: var(--bb-tint);
   --color-fd-accent-foreground: var(--bb-ink);
   --color-fd-ring: var(--bb-ink);
+  --fd-layout-width: calc(var(--bb-max) + 48px);
 }
-:root[data-scheme='dark'] {
-  --bb-paper: hsl(30 8% 8.5%);
-  --bb-ink: hsl(40 12% 92%);
-  --bb-ink-2: hsl(36 7% 68%);
-  --bb-tint: hsl(30 7% 12.5%);
-  color-scheme: dark;
+
+/* The page already has a skip link and a header. */
+#nd-docs-layout > a[href='#nd-page'] { display: none; }
+.bb-doc { display: block; padding-top: 0; }
+
+/* The menus: tint instead of lines, the header's left and right edges, and slim, because the words need the width. */
+@media (min-width: 768px) { #nd-docs-layout { --fd-sidebar-width: 212px !important; padding-inline: calc(var(--bb-gutter) - 24px); } }
+@media (min-width: 1280px) { #nd-docs-layout:has(#nd-toc) { --fd-toc-width: 196px !important; } }
+:is(#nd-sidebar, #nd-sidebar-mobile) { border: 0; }
+:is(#nd-sidebar, #nd-sidebar-mobile, #nd-toc, .bb-contents) a { text-decoration: none; }
+:is(#nd-sidebar, #nd-toc) a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+:is(#nd-sidebar, #nd-sidebar-mobile) div::before { display: none; }
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active='true'] { background: var(--bb-tint); color: var(--bb-ink); }
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active='true']::before { display: none; }
+#nd-sidebar { background: none; }
+#nd-sidebar a[data-active] { padding-block: 4px; }
+#nd-sidebar :is(a, button):focus-visible { outline-offset: -2px; } /* the list clips anything outside a row */
+#nd-toc svg:has(path.stroke-fd-primary), #nd-toc a > svg, #nd-toc h3 svg, #nd-toc .bg-fd-primary { display: none; }
+#nd-toc a { padding-inline-start: 0 !important; }
+#nd-toc h3 + div { margin-inline-start: 0; }
+:is(#nd-toc, .bb-contents) a[data-active='true'] { color: var(--bb-ink); font-weight: 600; }
+
+/* On a tablet, a bar above the page opens its contents. On a phone, one bar does both jobs: every page on the left, this
+   page's contents on the right. Every row is 44px or more. */
+.bb-contents { display: none; }
+@media (max-width: 1279.98px) {
+  #nd-docs-layout { --fd-toc-popover-height: 0px !important; }
+  #nd-docs-layout:has(.bb-contents) { --fd-toc-popover-height: 44px !important; }
+  .bb-contents { display: block; grid-area: toc-popover; position: sticky; top: var(--fd-docs-row-2); z-index: 10; height: 44px; font-size: 14px; color: var(--bb-ink-2); background: var(--bb-paper); }
+  .bb-contents button { display: flex; align-items: center; gap: 8px; width: 100%; height: 100%; padding-inline: 24px; text-align: start; }
+  .bb-contents button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bb-contents svg { flex: none; }
+  .bb-contents [aria-expanded='true'] svg { rotate: 180deg; }
+  .bb-contents ol { max-height: 60vh; overflow-y: auto; padding: 0 24px 12px; background: var(--bb-paper); box-shadow: 0 12px 24px -12px rgb(0 0 0 / .18); }
+  .bb-contents a { display: flex; align-items: center; min-height: 44px; }
+  .bb-doc :is(h2, h3) { scroll-margin-top: 64px; } /* clear of the bar that stays in view */
+}
+#nd-subnav { background: var(--bb-paper); padding-inline: calc(var(--bb-gutter) - 4px); }
+:is(#nd-subnav, #nd-sidebar-mobile) button { min-width: 44px; min-height: 44px; }
+#nd-subnav button { font-size: 15px; }
+#nd-sidebar-mobile a[data-active] { min-height: 44px; }
+#nd-sidebar-mobile .bb-close { display: grid; place-items: center; align-self: end; }
+#nd-sidebar-mobile button[aria-label]:not(.bb-close, li *):has(.lucide-panel-left) { display: none; }
+@media (max-width: 767.98px) {
+  #nd-docs-layout:has(.bb-contents) { --fd-toc-popover-height: 0px !important; }
+  #nd-page { padding-inline: var(--bb-gutter); }
+  .bb-contents { grid-area: header; top: var(--fd-docs-row-1); z-index: 31; height: 48px; font-size: 15px; background: none; pointer-events: none; }
+  .bb-contents button { width: auto; max-width: calc(100% - 130px); margin-inline-start: auto; padding-inline: 12px var(--bb-gutter); pointer-events: auto; }
+  .bb-contents ol { padding-inline: var(--bb-gutter); pointer-events: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  /* Not `animation: none`: the menu waits for its animation to end before it closes. */
+  #nd-sidebar-mobile, .fixed.inset-0 { animation-duration: 1ms !important; }
 }
