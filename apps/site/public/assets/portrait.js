@@ -94,11 +94,12 @@ if (!hit) {
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'bb-sheet__btn';
     btn.setAttribute('aria-label', `Play ${x.key}`);
     const span = document.createElement('span'); span.dataset.fluid = '1';
+    span.setAttribute('aria-hidden', 'true');   // the button has its own name; the drawing's title would be a second one
     btn.append(span);
     const lab = Object.assign(document.createElement('span'), { className: 'bb-sheet__label', textContent: x.key });
     lab.dataset.kind = x.kind;
     li.append(btn, lab); sheet.append(li);
-    const tile = new Tile(span, hit.hash, { size: sheetSize(), rest: x.expr, label: `${name}, ${x.key}` });
+    const tile = new Tile(span, hit.hash, { size: sheetSize(), rest: x.expr });
     const play = () => {
       // from idle into the expression; loops (thinking, working, speaking) keep going while engaged
       const loops = ['thinking', 'working', 'speaking'].includes(x.key);

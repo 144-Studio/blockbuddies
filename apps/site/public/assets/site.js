@@ -1,4 +1,4 @@
-// Shared page chrome: theme (auto, light, dark), the wordmark, copy buttons.
+// Shared page chrome: theme (auto, light, dark), the wordmark, copy buttons, keyboard scrolling.
 import { WORDMARKS } from './wordmark.js';
 import { faceMarkup } from './face.js';
 import { animateFaces } from './mark.js';
@@ -45,3 +45,17 @@ document.addEventListener('click', async e => {
   catch { b.textContent = 'select + copy'; }
   setTimeout(() => { b.textContent = 'copy'; }, 1400);
 });
+
+// A code block or table wider than its space scrolls sideways. While it does, it takes keyboard focus, so the arrow
+// keys can scroll it. One that fits is left alone, so nobody tabs through boxes that don't scroll.
+const boxes = document.querySelectorAll('pre.bb-code, .bb-table-wrap');
+function markScroll(el) {
+  if (el.scrollWidth > el.clientWidth) {
+    el.tabIndex = 0;
+    el.setAttribute('role', 'group');
+    el.setAttribute('aria-label', `${el.matches('pre') ? 'Code' : 'Table'}, scrolls sideways`);
+  } else for (const a of ['tabindex', 'role', 'aria-label']) el.removeAttribute(a);
+}
+const sizes = new ResizeObserver(list => list.forEach(e => markScroll(e.target)));
+boxes.forEach(el => sizes.observe(el));   // also reports each box once at the start, and when a closed section opens
+document.fonts.ready.then(() => boxes.forEach(markScroll));
