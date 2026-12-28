@@ -10,6 +10,9 @@ forge test --no-match-path 'test/*.fork.t.sol'   # no network
 forge test                                       # also forks Base Sepolia; set BASE_SEPOLIA_RPC to use your own RPC
 ```
 
+The v2 controller's tests are in `test/BuddyControllerV2.shared.sol` and run twice: on a stand-in token with no network, which
+CI does, and on the real token through the fork.
+
 `*.abi.json` are the compiled interfaces.
 
 ## Deployed on Base Sepolia
