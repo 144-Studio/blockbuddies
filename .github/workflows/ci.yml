@@ -114,8 +114,6 @@ jobs:
         run: npm audit signatures
       - run: npm test
       - run: npm run build
-      - name: the pages say the same as today's
-        run: npm run compare
       - name: a second build is the same, file for file
         run: |
           mv out "$RUNNER_TEMP/first"

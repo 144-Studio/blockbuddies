@@ -7,8 +7,9 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, write
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { files } from './checks/pages.mjs';
+import { address, files } from './checks/pages.mjs';
 import { NAME_FORM, joinPages } from './join.mjs';
+import { NEXT_PAGES } from './next/pages.mjs';
 
 const at = (dir) => fileURLToPath(new URL(dir, import.meta.url));
 let dir;
@@ -16,7 +17,7 @@ before(() => { dir = mkdtempSync(join(tmpdir(), 'site-join-')); });
 after(() => rmSync(dir, { recursive: true, force: true }));
 
 /** Joins with the Next.js build changed by `change`, and gives the problems as one text. */
-function joined(change = {}) {
+function joined(change = {}, site = at('./dist')) {
   const [next, out] = [join(dir, 'next'), join(dir, 'out')];
   rmSync(next, { recursive: true, force: true });
   cpSync(at('./next/out'), next, { recursive: true });
@@ -28,16 +29,24 @@ function joined(change = {}) {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, text);
   }
-  const { problems } = joinPages(at('./dist'), next, out);
+  const { problems } = joinPages(site, next, out);
   assert.equal(existsSync(out), problems.length === 0, 'a join with a problem writes nothing');
   assert.equal(existsSync(`${out}.partial`), false);
   return problems.join('\n');
 }
 const add = (text) => (html) => html.replace('</main>', `${text}</main>`);
 
-test('without the new pages, the built site has nothing from Next.js', () => {
+test('without the documentation pages, the built site has no file for them', () => {
   const now = files(at('./dist'));
-  assert.ok(now.includes('/setup/index.html') && !now.includes('/setup.html') && !now.some((f) => f.startsWith('/_next/')));
+  assert.deepEqual(now.filter((f) => NEXT_PAGES.includes(address(f)) || f.startsWith('/_next/')), []);
+});
+
+test('stops when the site has a file of its own for one of the pages', () => {
+  const site = join(dir, 'site');
+  cpSync(at('./dist'), site, { recursive: true });
+  writeFileSync(join(site, 'setup/index.html'), '<p>x</p>');
+  assert.match(joined({}, site), /^\/setup\/index\.html: the site has a file of its own for \/setup, which next\/ builds$/);
+  rmSync(site, { recursive: true });
 });
 
 test('the pages as built are joined, and only one file answers for /setup', () => {

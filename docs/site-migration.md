@@ -3,8 +3,8 @@
 **Goal:** the documentation pages, at the same addresses, built with Next.js and Fumadocs. The claim pages stay as they
 are, and the documentation pages gain the most: a shared source, navigation and search.
 
-**Status:** steps 1 to 6 are in place. The setting is on, so the next deploy serves all 22 pages from `apps/site/next`. The
-reasons are in [the decision record](adr/0001-nextjs-and-fumadocs.md).
+**Status:** done. The site has served all 22 pages from `apps/site/next` since December 28, 2026. The reasons
+are in [the decision record](adr/0001-nextjs-and-fumadocs.md).
 
 ## What moves
 
@@ -76,7 +76,7 @@ Each step is its own pull request. The live site doesn't change before step 6.
 ## Going back
 
 - **Fast:** restore the previous deployment.
-- **Lasting:** turn the setting off. This works until step 7.
+- **Lasting:** until step 7, turn the setting off. After it, revert the pull request that caused the problem.
 
 Go back if an address, redirect or in-page link breaks, a page reports a policy violation, a file outside the 22 pages
 changes, or the claim flow behaves differently.

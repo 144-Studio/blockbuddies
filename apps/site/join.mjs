@@ -1,6 +1,6 @@
 // Puts the pages from next/ into the built site, each with a security policy of its own.
 //
-// While NEXT_LIVE in next/pages.mjs is on, build.mjs does this itself, into dist/. To check a join step by step:
+// build.mjs does this itself, into dist/. To check a join step by step:
 //
 //   node apps/site/build.mjs --changed --without-next
 //   npm run build --prefix apps/site/next
@@ -53,16 +53,13 @@ export function joinPages(dist, next, out) {
     ...built.filter((f) => !pages.has(f) && !added.includes(f) && !left(f)).map((f) => `${f}: not a kind of file these pages need`),
     ...[...pages.keys()].filter((f) => !built.includes(f)).map((f) => `${f}: not built`),
     ...added.filter((f) => before.has(f)).map((f) => `${f}: would replace a file the site already serves`),
-    ...NEXT_PAGES.filter((p) => [...before.keys()].filter((f) => address(f) === p).length !== 1).map((p) => `${p}: today's site doesn't have exactly one file for it`),
+    ...[...before.keys()].filter((f) => NEXT_PAGES.includes(address(f))).map((f) => `${f}: the site has a file of its own for ${address(f)}, which next/ builds`),
   ];
   if (first.length) return { problems: first };
 
   rmSync(work, { recursive: true, force: true });
   try {
     cpSync(dist, work, { recursive: true });
-    // Today's file goes first: /setup is setup/index.html today and setup.html from Next.js, and only one may stay.
-    const replaced = [...before.keys()].filter((f) => NEXT_PAGES.includes(address(f)) && f.endsWith('.html'));
-    for (const f of replaced) rmSync(join(work, f));
     for (const f of [...pages.keys(), ...added]) {
       mkdirSync(dirname(join(work, f)), { recursive: true });
       cpSync(join(next, f), join(work, f));
@@ -103,9 +100,8 @@ export function joinPages(dist, next, out) {
     if (rules > RULE_LIMIT) problems.push(`vercel.json: ${rules} rules, over the limit of ${RULE_LIMIT}`);
     const mine = new Set([...pages.keys(), ...added, '/vercel.json']);
     problems.push(
-      ...[...before].filter(([f, sum]) => !replaced.includes(f) && !mine.has(f) && now.get(f) !== sum).map(([f]) => `${f}: changed or missing`),
+      ...[...before].filter(([f, sum]) => !mine.has(f) && now.get(f) !== sum).map(([f]) => `${f}: changed or missing`),
       ...[...now.keys()].filter((f) => !before.has(f) && !mine.has(f)).map((f) => `${f}: added`),
-      ...[...now.keys()].filter((f) => f.endsWith('.html') && NEXT_PAGES.includes(address(f)) && !pages.has(f)).map((f) => `${f}: today's file is still there`),
       ...checkAddresses(work, JSON.parse(readFileSync(new URL('./checks/addresses.json', import.meta.url), 'utf8')), { origin: ORIGIN }),
       ...checkSeo(work, { origin: ORIGIN, unlisted: UNLISTED, listedFiles: LISTED_FILES }),
     );

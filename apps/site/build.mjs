@@ -1,5 +1,7 @@
-// Builds the site into apps/site/dist: the static files in public/ plus the claim API bundles from ../claim-api.
+// Builds the site into apps/site/dist: the static files in public/, the claim API bundles from ../claim-api, and
+// the documentation pages from next/.
 //   npm ci --ignore-scripts --prefix apps/claim-api     (once)
+//   npm ci --ignore-scripts --prefix apps/site/next     (once)
 //   node apps/site/build.mjs                            build, then compare every file with v1.8.5.sha256
 //   node apps/site/build.mjs --changed                  build after an intended change: list differences, and fail only if a published
 //                                                       image in r/ or a claim API bundle in api/ changed or went missing
@@ -9,7 +11,6 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { NEXT_LIVE } from './next/pages.mjs';
 
 const here = fileURLToPath(new URL('./', import.meta.url));
 const api = fileURLToPath(new URL('../claim-api/', import.meta.url));
@@ -25,7 +26,7 @@ for (const f of API) cpSync(join(api, '.deploy/api', f), join(dist, 'api', f));
 
 // The documentation pages from Next.js: built here, so the pages, their hashes and vercel.json are one build. --without-next
 // leaves them out, for the checks that join them step by step.
-if (NEXT_LIVE && !process.argv.includes('--without-next')) {
+if (!process.argv.includes('--without-next')) {
   const next = join(here, 'next');
   rmSync(join(next, 'out'), { recursive: true, force: true });
   execFileSync('npm', ['run', 'build'], { cwd: next, stdio: 'inherit' });
