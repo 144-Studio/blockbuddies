@@ -150,6 +150,15 @@
           "value": "text/markdown; charset=utf-8"
         }
       ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "0"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -7521,18 +7530,18 @@
       "permanent": true
     }
   ],
-  "functions": {
-    "api/name.mjs": {
-      "maxDuration": 10,
-      "memory": 1024
+  "rewrites": [
+    {
+      "source": "/api/claim",
+      "destination": "https://claims.blockbuddies.io/api/claim"
     },
-    "api/claim.mjs": {
-      "maxDuration": 60,
-      "memory": 1024
+    {
+      "source": "/api/link",
+      "destination": "https://claims.blockbuddies.io/api/link"
     },
-    "api/link.mjs": {
-      "maxDuration": 60,
-      "memory": 1024
+    {
+      "source": "/api/name",
+      "destination": "https://claims.blockbuddies.io/api/name"
     }
-  }
+  ]
 }

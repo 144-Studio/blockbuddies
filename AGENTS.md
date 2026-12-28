@@ -15,6 +15,8 @@ Rules for people and coding agents. `README.md` says what each folder is; `docs/
   from `apps/site/next/content`.
 - The site has its own copy of the renderer in `apps/site/public/vendor`. A package change doesn't reach the site by itself.
 - `apps/claim-api` imports `../fn-card` and `../names`. Moving them changes the built files.
+- The claim service and the site are deployed separately. `apps/claim-api/approved.sha256` lists the service's built files;
+  changing it needs a maintainer's approval and a security review.
 - The claim service is for a testnet only and must refuse any other chain.
 - Source for deployed contracts is public and matched byte for byte. Even a comment edit in `contracts/src` breaks the match.
 - The package has no dependencies and no install scripts. Keep it that way.
@@ -31,6 +33,8 @@ npm run check --prefix packages/blockbuddies
 npm ci --ignore-scripts --prefix apps/claim-api
 node apps/claim-api/test.mjs --pure
 node --test apps/claim-api/client.test.mjs        # the site's claim and link code against the service
+(cd apps/claim-api && node bundle.mjs)            # the service's upload, which must be the approved files
+node --test apps/claim-api/upload.test.mjs
 npm ci --ignore-scripts --prefix apps/site/next    # the site build includes the documentation pages
 node apps/site/build.mjs --changed    # lists every file that differs from v1.8.5
 node apps/site/checks/addresses.mjs   # no published address stops working

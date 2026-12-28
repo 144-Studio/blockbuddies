@@ -4,25 +4,23 @@
 documentation pages aren't there: they're built from `next/` (below).
 
 ```sh
-npm ci --ignore-scripts --prefix apps/claim-api   # once
 npm ci --ignore-scripts --prefix apps/site/next   # once
 node apps/site/build.mjs --changed                # writes apps/site/dist
 ```
 
-The build copies `public/`, bundles the claim service into `dist/api/`, puts in the documentation pages, and compares
-every file with `v1.8.5.sha256`. `--changed` lists what differs, and fails only if a published image or a claim API bundle
-changed or is missing, if `api/` holds anything else, or if `r/PUBLISHED.json` isn't an exact list of the
-images. Without it, any difference fails. The list includes everything changed since v1.8.5, live or not, so read it for
-files you didn't mean to change.
+The build copies `public/`, puts in the documentation pages, and compares every file with `v1.8.5.sha256`. `--changed`
+lists what differs, and fails only if a published image changed or is missing, if `r/PUBLISHED.json` isn't an exact list of
+the images, or if the rules for the claim service below aren't met. Without it, any difference fails. The list includes
+everything changed since v1.8.5, live or not, so read it for files you didn't mean to change.
 
-A claim release updates the bundle lines in `v1.8.5.sha256` in the same pull request. CI can't tell a planned change there
-from a mistake, so any pull request that touches those lines needs approval from the claim service's maintainer and a
-security review before it merges.
+**The claim service is deployed on its own,** from [`apps/claim-api`](../claim-api). `public/vercel.json` sends `/api/name`,
+`/api/claim` and `/api/link` to it at `claims.blockbuddies.io`. The build fails if one of those is missing or goes elsewhere,
+or if any other address is passed on.
 
 - `public/r/` holds published image files at permanent addresses. Never change or remove one.
   `public/r/PUBLISHED.json` lists them.
 - `public/vendor/` is the copy of the renderer, names and exporters that the pages load.
-- `public/vercel.json` holds the headers, redirects and function limits.
+- `public/vercel.json` holds the headers, the redirects and the three addresses passed on to the claim service.
 
 ## Checks
 
