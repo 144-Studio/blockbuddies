@@ -38,7 +38,7 @@ apply(pref());
 
 // Copy buttons: <button class="bb-copy" data-copy="#id-of-pre">
 document.addEventListener('click', async e => {
-  const b = e.target.closest('.bb-copy');
+  const b = e.target.closest('.bb-copy[data-copy]'); // other buttons share the look
   if (!b) return;
   const src = document.querySelector(b.dataset.copy);
   try { await navigator.clipboard.writeText(src.textContent); b.textContent = 'copied'; }
