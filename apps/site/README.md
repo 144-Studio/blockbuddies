@@ -56,5 +56,9 @@ npm run compare --prefix apps/site/next            # the new pages say the same 
 - **`content/` holds each page's words,** as the same HTML as in `public/`, and `content/pages.json` its title, description,
   contents list and scripts. Until the switch, the live page is the one in `public/`: change both, or the comparison fails.
 - **The header and footer come from `public/buddy.html`,** so there's one copy of them.
+- **`join.mjs` puts the pages into the built site,** in `joined/`, with a security policy for each page: a hash for every
+  inline script and style block, and one rule per address. It stops if anything else on the site would change.
+- **`NEXT_LIVE` in `pages.mjs` publishes them.** It's off. When it's on, `build.mjs` builds and joins the pages itself, so the
+  pages, their hashes and `vercel.json` always come from one build. Deploy that `dist/` as it is.
 - **Links are always plain** (`components/link.tsx`), so every page loads in full, with its own security policy.
 - **Package versions are exact.** Use versions that are at least a week old, unless one fixes a security problem.

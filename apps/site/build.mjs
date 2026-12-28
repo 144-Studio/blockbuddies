@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { NEXT_LIVE } from './next/pages.mjs';
 
 const here = fileURLToPath(new URL('./', import.meta.url));
 const api = fileURLToPath(new URL('../claim-api/', import.meta.url));
@@ -21,6 +22,15 @@ execFileSync(process.execPath, ['bundle.mjs'], { cwd: api, stdio: 'inherit' });
 mkdirSync(join(dist, 'api'), { recursive: true });
 const API = ['claim.mjs', 'link.mjs', 'name.mjs'];
 for (const f of API) cpSync(join(api, '.deploy/api', f), join(dist, 'api', f));
+
+// The documentation pages from Next.js, once they're live: built here, so the pages, their hashes and vercel.json are one build.
+if (NEXT_LIVE) {
+  const next = join(here, 'next');
+  rmSync(join(next, 'out'), { recursive: true, force: true });
+  execFileSync('npm', ['run', 'build'], { cwd: next, stdio: 'inherit' });
+  const { report } = await import('./join.mjs');
+  if (!report(dist, join(next, 'out'), dist)) process.exit(1);
+}
 
 const walk = (dir, rel = '') => readdirSync(join(dir, rel), { withFileTypes: true })
   .flatMap(e => e.isDirectory() ? walk(dir, `${rel}${e.name}/`) : [rel + e.name]);

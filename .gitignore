@@ -10,6 +10,8 @@ node_modules/
 
 # build output
 /apps/site/dist/
+/apps/site/joined/
+/apps/site/*.partial/
 /apps/claim-api/.deploy/
 .vercel/
 
