@@ -1,4 +1,4 @@
-// Block Buddies genome v1 tests. Run: node test.mjs   (zero dependencies)
+// Block Buddies genome v1 tests. Run: node test/render.test.mjs   (zero dependencies)
 import { createHash } from 'node:crypto';
 import {
   FEATURES, RESERVED, SHAPE_WEIGHTS, PAGE_LIGHT, PAGE_DARK, FLOOR_TONE, FLOOR_EYE, FLOOR_GROUND,
@@ -7,14 +7,10 @@ import {
 } from '../src/genome.js';
 import { render, eyesClip, signature36, RENDERER_VERSION, risoPlan, frame, pose, draw, behaviour, resolveExpression, STATES, MOODS, EVENTS, PRECEDENCE, ERROR_RED, GLYPH_PAPER, ASK_SLOT, eyePoints, eyeBoxes, lineStroke, eyeShape, blinkOpen, BLINK, BLINK_MS, BLINK_WIDEN, blockAt, arcSize, textWidth, fitText, CAPTION_FIT, seamBand } from '../src/render.js';
 import { WORDMARK_A } from './wordmark.js';
-// The frozen v1 name lists ship as src/names.js (1.11.0). If they're ever absent, the caption-fit test skips.
-const NAMES = await import('../src/names.js').catch(() => null);
-const { LIST_A = [], LIST_B = [], display: nameDisplay, MAX_MINT_LENGTH } = NAMES ?? {};
+import { LIST_A, LIST_B, display as nameDisplay, MAX_MINT_LENGTH } from '../src/names.js';
 import { readFileSync } from 'node:fs';
 
-let failed = 0, passed = 0, skipped = 0;
-const skip = why => name => { skipped++; console.log(`skip ${name}\n     ${why}`); };
-const NO_NAMES = skip('test/names.js not present (the frozen name lists are kept out of the public repo)');
+let failed = 0, passed = 0;
 function test(name, fn) {
   try { const note = fn(); passed++; console.log(`ok   ${name}${note ? `  (${note})` : ''}`); }
   catch (e) { failed++; console.log(`FAIL ${name}\n     ${e.message}`); }
@@ -1160,7 +1156,7 @@ test('1.7.3 thinking (audit P1-3): the think block flips like a card inside its 
   assert(flips > 0, 'no flip seen');
 });
 
-(NAMES ? test : NO_NAMES)('1.7.3 caption fit (audit P0-2): the title ends >= 3 units before the wordmark (shrink to 2.6, then ellipsis) for the longest frozen names and the widest 32-character custom names', () => {
+test('1.7.3 caption fit (audit P0-2): the title ends >= 3 units before the wordmark (shrink to 2.6, then ellipsis) for the longest frozen names and the widest 32-character custom names', () => {
   const longA = [...LIST_A].sort((a, b) => b.length - a.length).slice(0, 20), longB = [...LIST_B].sort((a, b) => b.length - a.length).slice(0, 20);
   const frozen = longA.map((a, i) => nameDisplay(`${a} ${longB[i]}`));
   const custom = ['m'.repeat(MAX_MINT_LENGTH), 'w'.repeat(MAX_MINT_LENGTH), `${'m'.repeat(15)} ${'w'.repeat(16)}`, 'mmmmmmm wwwwwww mmmmmmm wwwwwww'].map(nameDisplay);
@@ -1271,6 +1267,6 @@ test('report: eye clips and 36px look-alikes on the 1,000-buddy contact sheet', 
   return `clip any ${any}/1000 (18px ${clip[18]}, 28px ${clip[28]}, 36px ${clip[36]}, art ${clip.art}); identical neighbours ${neighbours}; signature groups shared anywhere ${dupGroups}`;
 });
 
-console.log(`\n${passed} passed, ${failed} failed${skipped ? `, ${skipped} skipped` : ''}`);
+console.log(`\n${passed} passed, ${failed} failed`);
 console.log(`sample: ${traitLine(G20k[0])}  ${JSON.stringify(traits(G20k[0]))}`);
 process.exit(failed ? 1 : 0);
