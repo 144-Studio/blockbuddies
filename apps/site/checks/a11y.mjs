@@ -2,6 +2,7 @@
 //
 //   npm ci --ignore-scripts --prefix apps/site/checks     (once)
 //   node apps/site/checks/a11y.mjs                        check apps/site/dist
+//   node apps/site/checks/a11y.mjs joined                 check apps/site/joined (join.mjs)
 //
 // It drives the Chrome already on the machine and downloads nothing. Set CHROME to use another Chromium.
 
@@ -15,8 +16,9 @@ import { address, files, pages } from './pages.mjs';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.webp': 'image/webp', '.gif': 'image/gif', '.woff2': 'font/woff2' };
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
-/** Serve `dist` on this machine only, at the addresses and with the headers the host uses. The claim service isn't run. */
-export async function serve(dist) {
+/** Serve `dist` on this machine only, at the addresses and with the headers the host uses. The claim service isn't run.
+ *  `drop` names headers to leave out, to test a page without them. */
+export async function serve(dist, { drop = [] } = {}) {
   const rules = existsSync(join(dist, 'vercel.json')) ? JSON.parse(readFileSync(join(dist, 'vercel.json'), 'utf8')).headers ?? [] : [];
   const at = new Map(files(dist).filter((f) => !f.startsWith('/api/')).map((f) => [address(f), f]));
   const server = createServer((req, res) => {
@@ -24,7 +26,7 @@ export async function serve(dist) {
     const file = at.get(path) ?? '/404.html';
     res.statusCode = at.has(path) ? 200 : 404;
     res.setHeader('Content-Type', TYPES[extname(file)] ?? 'application/octet-stream');
-    for (const r of rules) if (new RegExp(`^${r.source}$`, 'i').test(path)) for (const h of r.headers) if (h.key !== 'Strict-Transport-Security') res.setHeader(h.key, h.value);
+    for (const r of rules) if (new RegExp(`^${r.source}$`, 'i').test(path)) for (const h of r.headers) if (h.key !== 'Strict-Transport-Security' && !drop.includes(h.key)) res.setHeader(h.key, h.value);
     res.end(readFileSync(join(dist, file)));
   });
   await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
@@ -77,7 +79,7 @@ export async function checkA11y(dist, { only = () => true, except = [], parallel
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { A11Y_EXCEPT, A11Y_PAGES } = await import('./config.mjs');
   const launch = process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' };
-  const { problems, runs } = await checkA11y(fileURLToPath(new URL('../dist/', import.meta.url)), { only: A11Y_PAGES, except: A11Y_EXCEPT, launch });
+  const { problems, runs } = await checkA11y(fileURLToPath(new URL(process.argv[2] === 'joined' ? '../joined/' : '../dist/', import.meta.url)), { only: A11Y_PAGES, except: A11Y_EXCEPT, launch });
   for (const p of problems) console.error(`  ${p}`);
   console.log(problems.length ? `a11y: ${problems.length} problem(s) in ${runs} runs` : `a11y: no problems in ${runs} runs`);
   process.exitCode = problems.length ? 1 : 0;

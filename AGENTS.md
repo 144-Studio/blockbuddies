@@ -42,6 +42,9 @@ npm ci --ignore-scripts --prefix apps/site/next   # the documentation pages in N
 npm test --prefix apps/site/next
 npm run build --prefix apps/site/next
 npm run compare --prefix apps/site/next           # after a build: the same words as in apps/site/public
+node apps/site/join.mjs                           # after both builds: the whole site with those pages, in apps/site/joined
+node --test apps/site/checks/policy.test.mjs apps/site/join.test.mjs
+node --test apps/site/checks/names.browser.test.mjs   # after a join: hostile names, in your own Chrome
 ```
 
 Never run `apps/claim-api/test.mjs` with `--mint-a-real-token`: with the real settings loaded, it makes a real claim.

@@ -8,7 +8,7 @@ export const LISTED_FILES = ['/llms.txt'];
 
 // Files whose addresses are kept for good, besides every page. Left out: the host's settings, the files only our own
 // pages load, and r/, which has its own list (r/PUBLISHED.json) and its own check in build.mjs.
-export const KEEP = (p) => !/^\/(r|assets|vendor|data)\/|^\/vercel\.json$/.test(p);
+export const KEEP = (p) => !/^\/(r|assets|vendor|data|_next)\/|^\/vercel\.json$/.test(p);
 
 // Documentation pages: their search and link preview tags are saved whole, and any change has to be saved on purpose.
 export const DOCS = (p) => /^\/(docs|agents|setup(\/[^/]+)?)$/.test(p);
