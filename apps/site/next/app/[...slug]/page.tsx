@@ -24,13 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const { path, name, toc, html, script } = await pageAt(params);
+  const { path, crumbs, toc, html, scripts } = await pageAt(params);
   return (
-    <DocsPage toc={toc.map(([id, title]) => ({ title, url: `#${id}`, depth: 2 }))} tableOfContent={{ single: true }} slots={{ toc: { provider: TOCProvider, main: TOC, popover: Contents } }} breadcrumb={{ enabled: false }} footer={{ enabled: false }}>
+    <DocsPage full={!toc.length} toc={toc.map(([id, title]) => ({ title, url: `#${id}`, depth: 2 }))} tableOfContent={{ single: true }} slots={{ toc: { provider: TOCProvider, main: TOC, popover: Contents } }} breadcrumb={{ enabled: false }} footer={{ enabled: false }}>
       {/* The words are this repository's own HTML. React leaves them alone after this, so the page's script can draw in them. */}
-      <div id="main" className="bb-doc" dangerouslySetInnerHTML={{ __html: html }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(path, name)).replaceAll('<', '\\u003c') }} />
-      <script type="module" src={script} />
+      <div id="main" className={path.startsWith('/setup') ? 'bb-setup' : 'bb-doc'} dangerouslySetInnerHTML={{ __html: html }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(crumbs)).replaceAll('<', '\\u003c') }} />
+      {scripts.map((src) => <script key={src} type="module" src={src} />)}
     </DocsPage>
   );
 }

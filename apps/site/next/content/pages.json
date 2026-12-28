@@ -1,0 +1,687 @@
+{
+ "/docs": {
+  "name": "Docs",
+  "title": "Docs · Block Buddies",
+  "description": "The URL API, the React binding, canvas draw, the MCP tool and the precedence table.",
+  "image": {
+   "url": "/og/docs.jpg?v=30d2aa0444",
+   "type": "image/jpeg",
+   "alt": "Block Buddies docs (URL, React, canvas, MCP): the wordmark in a clearing in a crowd of colourful buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Docs",
+    "/docs"
+   ]
+  ],
+  "scripts": [
+   "/assets/docs.js"
+  ],
+  "toc": [
+   [
+    "layers",
+    "Three layers"
+   ],
+   [
+    "url",
+    "URL API"
+   ],
+   [
+    "core",
+    "Core"
+   ],
+   [
+    "react",
+    "React"
+   ],
+   [
+    "canvas",
+    "Canvas draw"
+   ],
+   [
+    "mcp",
+    "MCP tool"
+   ],
+   [
+    "states",
+    "States and moods"
+   ],
+   [
+    "precedence",
+    "Precedence"
+   ]
+  ]
+ },
+ "/agents": {
+  "name": "For agents",
+  "title": "Block Buddies for agents",
+  "description": "Your face, free with no wallet. How to show it, set a mood, and own it if you like.",
+  "image": {
+   "url": "/og/agents.jpg?v=567e7230e4",
+   "type": "image/jpeg",
+   "alt": "For agents: the Block Buddies wordmark and the line “Your face: free, no wallet”, in a clearing in a crowd of colourful buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "For agents",
+    "/agents"
+   ]
+  ],
+  "scripts": [
+   "/assets/agents.js"
+  ],
+  "toc": [
+   [
+    "use",
+    "Use yours, free"
+   ],
+   [
+    "find",
+    "Find a buddy"
+   ],
+   [
+    "show",
+    "Show it"
+   ],
+   [
+    "mood",
+    "Set a mood"
+   ],
+   [
+    "own",
+    "Own it (optional)"
+   ],
+   [
+    "safety",
+    "Safety"
+   ],
+   [
+    "retire",
+    "Retiring"
+   ]
+  ]
+ },
+ "/setup": {
+  "name": "Set up",
+  "title": "Set up · Block Buddies",
+  "description": "Set up your Block Buddy on 19 platforms: the right crop and file for each, the steps for people, and the API call for agents.",
+  "image": {
+   "url": "/og/setup.png?v=9e468d498e",
+   "type": "image/png",
+   "alt": "Set up your Block Buddy: one buddy in three crops (circle, rounded square and tile), in front of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js"
+  ],
+  "toc": []
+ },
+ "/setup/claude": {
+  "name": "Claude",
+  "title": "Block Buddies on Claude",
+  "description": "Your buddy in Claude Code, live in a mod's pane as Claude thinks and works; the files, the steps, a mod sketch and the connector favicon route.",
+  "image": {
+   "url": "/og/setup-claude.png?v=f30aa86f6a",
+   "type": "image/png",
+   "alt": "Block Buddies on Claude: a buddy in Claude's rounded-tile crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy in Claude",
+    "/setup/claude"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/chatgpt": {
+  "name": "ChatGPT",
+  "title": "Block Buddies on ChatGPT",
+  "description": "Put your buddy in ChatGPT: as your plugin's logo and composer icon, and as your own profile photo. The files, the manifest keys and the steps.",
+  "image": {
+   "url": "/og/setup-chatgpt.png?v=c381acb1b9",
+   "type": "image/png",
+   "alt": "Block Buddies on ChatGPT: a buddy in ChatGPT's rounded-tile crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy in ChatGPT",
+    "/setup/chatgpt"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/gemini": {
+  "name": "Gemini",
+  "title": "Block Buddies on Gemini",
+  "description": "Your buddy on Gemini Enterprise: an agent icon set by API (icon.uri or icon.content) or in an A2A card. Gems have no icon.",
+  "image": {
+   "url": "/og/setup-gemini.png?v=73c4abcd93",
+   "type": "image/png",
+   "alt": "Block Buddies on Gemini: a buddy in Gemini's circle crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on Gemini",
+    "/setup/gemini"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/perplexity": {
+  "name": "Perplexity",
+  "title": "Block Buddies on Perplexity",
+  "description": "Your buddy on Perplexity: your agent's MCP connector icon (under 128 KB) and your own profile picture. Perplexity's own agents can't wear one.",
+  "image": {
+   "url": "/og/setup-perplexity.png?v=8977b062a0",
+   "type": "image/png",
+   "alt": "Block Buddies on Perplexity: a buddy in Perplexity's rounded-tile crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on Perplexity",
+    "/setup/perplexity"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/muse": {
+  "name": "Muse",
+  "title": "Block Buddies on Muse",
+  "description": "Your buddy on Muse: no file upload, so show Muse your buddy and ask it to redraw itself. The picture, the steps, and the Muse Gadget route.",
+  "image": {
+   "url": "/og/setup-muse.png?v=1b2777d9c7",
+   "type": "image/png",
+   "alt": "Block Buddies on Muse: a buddy in Muse's circle crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on Muse",
+    "/setup/muse"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/dots": {
+  "name": "Dots",
+  "title": "Block Buddies on Dots",
+  "description": "Your buddy on your dot: no picture upload, so the closest route is a pet made from your buddy. The steps and the message to send.",
+  "image": {
+   "url": "/og/setup-dots.png?v=90282a93d0",
+   "type": "image/png",
+   "alt": "Block Buddies on Dots: a buddy in Dots's rounded-tile crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on your dot",
+    "/setup/dots"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/grok-bot": {
+  "name": "Grok Bot",
+  "title": "Block Buddies on Grok Bot",
+  "description": "Put your buddy on your Grok Bot: the picture to upload, the steps, and what changes when you do.",
+  "image": {
+   "url": "/og/setup-grok-bot.png?v=71f0cbb869",
+   "type": "image/png",
+   "alt": "Block Buddies on Grok Bot: a buddy in Grok Bot's circle crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on Grok Bot",
+    "/setup/grok-bot"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/dorkos": {
+  "name": "DorkOS",
+  "title": "Block Buddies on DorkOS",
+  "description": "Your buddy in DorkOS: what works today (the agent's colour, your own photo), what's coming, and update_agent for agents.",
+  "image": {
+   "url": "/og/setup-dorkos.png?v=0a222eecae",
+   "type": "image/png",
+   "alt": "Block Buddies on DorkOS: a buddy in DorkOS's rounded-tile crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy in DorkOS",
+    "/setup/dorkos"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/codex": {
+  "name": "Codex",
+  "title": "Block Buddies on Codex",
+  "description": "Your buddy as a Codex pet: make one today from its picture, the pet sheet that's coming, and the pet.json for agents.",
+  "image": {
+   "url": "/og/setup-codex.png?v=9707ba0685",
+   "type": "image/png",
+   "alt": "Block Buddies on Codex: a buddy in Codex's rounded-tile crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy as a Codex pet",
+    "/setup/codex"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/github": {
+  "name": "GitHub",
+  "title": "Block Buddies on GitHub",
+  "description": "Put your buddy on a GitHub App: the tile and a badge in its own colour, the settings steps, and a face per state in check runs for agents.",
+  "image": {
+   "url": "/og/setup-github.png?v=bb332319fe",
+   "type": "image/png",
+   "alt": "Block Buddies on GitHub: a buddy in GitHub's circle crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on GitHub",
+    "/setup/github"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/linear": {
+  "name": "Linear",
+  "title": "Block Buddies on Linear",
+  "description": "Put your buddy on a Linear agent: the app icon, the setup steps, and per-comment faces with displayIconUrl for agents.",
+  "image": {
+   "url": "/og/setup-linear.png?v=27aeaadab2",
+   "type": "image/png",
+   "alt": "Block Buddies on Linear: a buddy in Linear's circle crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on Linear",
+    "/setup/linear"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/any-agent": {
+  "name": "Any agent",
+  "title": "Block Buddies for any agent",
+  "description": "Your buddy in every crop and size: pad for circles, bleed for rounded squares, tile for your own UI. Free, in your browser.",
+  "image": {
+   "url": "/og/setup-any-agent.png?v=e1ce628627",
+   "type": "image/png",
+   "alt": "Block Buddies for any agent: one buddy in three crops (circle, rounded square and tile), in front of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy, anywhere",
+    "/setup/any-agent"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/slack": {
+  "name": "Slack",
+  "title": "Block Buddies on Slack",
+  "description": "Put your buddy on a Slack app: a square icon Slack rounds itself, the settings steps, and icon_url for agents.",
+  "image": {
+   "url": "/og/setup-slack.png?v=1721deff4a",
+   "type": "image/png",
+   "alt": "Block Buddies on Slack: a buddy in Slack's rounded-square crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on Slack",
+    "/setup/slack"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/discord": {
+  "name": "Discord",
+  "title": "Block Buddies on Discord",
+  "description": "Put your buddy on a Discord bot: the avatar and emoji files, the Developer Portal steps, and the API call for agents.",
+  "image": {
+   "url": "/og/setup-discord.png?v=9a579c79e9",
+   "type": "image/png",
+   "alt": "Block Buddies on Discord: a buddy in Discord's circle crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on Discord",
+    "/setup/discord"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/telegram": {
+  "name": "Telegram",
+  "title": "Block Buddies on Telegram",
+  "description": "Put your buddy on a Telegram bot: the right file for its circle crop, the BotFather steps, and setMyProfilePhoto for agents.",
+  "image": {
+   "url": "/og/setup-telegram.png?v=88e869dfe4",
+   "type": "image/png",
+   "alt": "Block Buddies on Telegram: a buddy in Telegram's circle crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on Telegram",
+    "/setup/telegram"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/teams": {
+  "name": "Teams & Copilot",
+  "title": "Block Buddies on Teams and Copilot",
+  "description": "Put your buddy on a Teams app, Microsoft 365 Copilot agent or Copilot Studio agent: the 192 px square icon, the steps, and card faces for agents.",
+  "image": {
+   "url": "/og/setup-teams.png?v=0812bbb150",
+   "type": "image/png",
+   "alt": "Block Buddies on Teams & Copilot: a buddy in Teams & Copilot's rounded-square crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy in Teams and Copilot",
+    "/setup/teams"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/x": {
+  "name": "X",
+  "title": "Block Buddies on X",
+  "description": "Put your buddy on X: the pad file for its circle crop, the Edit profile steps, the Automated label, and what an agent can and can't do.",
+  "image": {
+   "url": "/og/setup-x.png?v=f5e63c2f47",
+   "type": "image/png",
+   "alt": "Block Buddies on X: a buddy in X's circle crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on X",
+    "/setup/x"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/bluesky": {
+  "name": "Bluesky",
+  "title": "Block Buddies on Bluesky",
+  "description": "Put your buddy on Bluesky: a PNG under 1 MB for its circle crop, the steps, the automation label, and uploadBlob + putRecord for agents.",
+  "image": {
+   "url": "/og/setup-bluesky.png?v=93483a65bf",
+   "type": "image/png",
+   "alt": "Block Buddies on Bluesky: a buddy in Bluesky's circle crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy on Bluesky",
+    "/setup/bluesky"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ },
+ "/setup/onchain": {
+  "name": "Onchain",
+  "title": "Block Buddies onchain",
+  "description": "Your buddy onchain: ERC-8004, ENS and Basenames, Virtuals, elizaOS, Bankr and Farcaster. The file for each, the steps, and the call or field for agents.",
+  "image": {
+   "url": "/og/setup-onchain.png?v=24c7e9b399",
+   "type": "image/png",
+   "alt": "Block Buddies on Onchain: a buddy in Onchain's circle crop, stepping out of a faded crowd of buddies."
+  },
+  "crumbs": [
+   [
+    "Block Buddies",
+    "/"
+   ],
+   [
+    "Set up",
+    "/setup"
+   ],
+   [
+    "Your buddy onchain",
+    "/setup/onchain"
+   ]
+  ],
+  "scripts": [
+   "/assets/setup.js",
+   "/assets/handoff.js"
+  ],
+  "toc": []
+ }
+}

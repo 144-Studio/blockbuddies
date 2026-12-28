@@ -2,9 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { Provider } from '@/components/provider';
-import { CloseMenu, NoTitle, PhoneBar, SiteHeader } from '@/components/shell';
-import { footer, headerFor, ORIGIN, pageTree } from '@/lib/pages';
-import { NEXT_PAGES } from '../pages.mjs';
+import { CloseMenu, NoTitle, PhoneBar, SitePart } from '@/components/shell';
+import { footer, header, ORIGIN, pageTree } from '@/lib/pages';
 import './global.css';
 
 export const metadata: Metadata = {
@@ -37,12 +36,12 @@ export default function Layout({ children }: { children: ReactNode }) {
       <body>
         <a className="bb-skip" href="#main">Skip to content</a>
         <Provider>
-          <SiteHeader headers={Object.fromEntries(['', ...NEXT_PAGES].map((p) => [p, headerFor(p)]))} />
+          <SitePart html={header} />
           <DocsLayout tree={pageTree()} slots={{ navTitle: NoTitle, header: PhoneBar }} sidebar={{ collapsible: false, banner: <CloseMenu /> }} themeSwitch={{ enabled: false }}>
             {children}
           </DocsLayout>
         </Provider>
-        <div className="contents" dangerouslySetInnerHTML={{ __html: footer }} />
+        <SitePart html={footer} />
       </body>
     </html>
   );

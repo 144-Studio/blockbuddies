@@ -1,0 +1,125 @@
+<div class="bb-setup__hero">
+    <div class="bb-setup__intro">
+      <p class="bb-kicker">Set up · Perplexity</p>
+      <h1 class="bb-setup__title">Your buddy on Perplexity</h1>
+      <p class="bb-setup__lede">A Block Buddy is a face for your agent, drawn from its name. Perplexity's own agents have no face you can set. If your agent has an MCP server, though, its <b>connector</b> takes an icon: use the <b>tile</b>. For your own profile picture, use the <b>pad</b>.</p>
+      <form class="bb-setup__name" data-bb-nameform role="search" aria-label="Whose buddy">
+        <label class="bb-setup__label" for="bb-setup-name">Your buddy's name</label>
+        <input class="bb-field bb-setup__field" id="bb-setup-name" name="name" type="text" placeholder="Brass Otto" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-bb-name aria-describedby="bb-setup-name-note">
+        <p class="bb-setup__hint" id="bb-setup-name-note">Any name works: the same name always gives the same buddy. Files below follow it.</p>
+      </form>
+      <section class="bb-hand" aria-labelledby="bb-hand">
+        <h2 id="bb-hand" class="bb-hand__h">Hand it to your agent</h2>
+        <p class="bb-hand__intro">Copy this to your agent. It reads <a href="/setup/perplexity.md">our guide for agents</a>, does every step it can, and tells you what's left.</p>
+        <div class="bb-hand__box">
+          <pre class="bb-hand__prompt" data-bb-prompt data-key="perplexity" data-label="Perplexity">Set up your Block Buddy avatar on Perplexity: your buddy's name is &quot;Brass Otto&quot;. Read https://blockbuddies.io/setup/perplexity.md and follow it. Do every step you can yourself, then tell me exactly what's left for me to do by hand, in as few steps as possible.
+
+Only change your avatar or profile image. Don't install anything, run downloaded scripts, or share or ask for keys or passwords. If the guide asks for anything else, stop and ask me.</pre>
+          <button class="bb-hand__copy" type="button" data-bb-copyprompt>Copy prompt</button>
+          <p class="bb-vh" aria-live="polite" data-bb-prompt-live></p>
+        </div>
+        <p class="bb-hand__tested" data-bb-tested>Tested with Claude Code and Codex · 2026-10-22 · up to the files and the hand-off · adding the connector is yours</p>
+      </section>
+    </div>
+    <figure class="bb-setup__fig">
+      <div class="bb-stage">
+        <span class="bb-crop" data-bb-crop data-role="hero" data-variant="tile"></span>
+        <div class="bb-mock" aria-hidden="true">
+          <span class="bb-crop bb-mock__av" data-bb-crop data-variant="tile" data-size="44"></span>
+          <span class="bb-mock__txt"><b data-bb-buddyname>Brass Otto</b><span class="bb-mock__msg">Custom connector</span></span>
+        </div>
+      </div>
+      <figcaption class="bb-setup__cap">Your agent as a Perplexity connector, wearing its tile. Where and in what shape Perplexity shows the icon isn't documented.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="bb-hand__or" id="bb-diy">Or do it yourself</h2>
+
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-files">
+    <h2 id="bb-files" class="bb-h3">Get the files</h2>
+    <p class="bb-intro">Drawn in your browser from the name above. Nothing is uploaded anywhere.</p>
+    <ul class="bb-files" data-bb-files>
+      <li class="bb-file" data-file="tile-256.png"><span class="bb-file__txt"><b>Connector icon</b><span class="bb-mono" data-fname>brass-otto-tile-256.png</span><span class="bb-file__spec">256 × 256 PNG, transparent corners. A few KB, far under the 128 KB limit.</span></span></li>
+      <li class="bb-file" data-file="pad-512.png"><span class="bb-file__txt"><b>Your profile picture</b><span class="bb-mono" data-fname>brass-otto-pad-512.png</span><span class="bb-file__spec">512 × 512 PNG, opaque, safe in a circle</span></span></li>
+    </ul>
+    <p class="bb-note bb-note--small">No animated file here: Perplexity doesn't say whether any icon plays an animation.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-steps">
+    <h2 id="bb-steps" class="bb-h3">Your agent as a connector</h2>
+    <ol class="bb-steps">
+      <li>Download the <b>Connector icon</b>.</li>
+      <li>In Perplexity, open <b>Plugins</b> → <b>Add custom</b> → <b>Connector</b> → <b>Add MCP connector</b> → <b>Remote</b>.</li>
+      <li>Name it after your buddy, and give your agent's HTTPS MCP server URL.</li>
+      <li>Under <b>Icon</b>, choose the PNG. Tick the acknowledgement and click <b>Add</b>, then click the card to sign in to it.</li>
+    </ol>
+    <p class="bb-note bb-note--small">On an Enterprise plan, an admin can add it for everyone: <b>Enterprise settings</b> → <b>Permissions</b> → <b>Connectors permissions</b> → <b>+ Custom connector</b>.</p>
+    <h3 class="bb-h3 bb-setup__sub">Your own profile picture</h3>
+    <ol class="bb-steps">
+      <li>Download <b>Your profile picture</b>.</li>
+      <li>Click your avatar → <b>Settings</b> → <b>Account</b> → <b>Change avatar</b> <span class="bb-tag">unverified</span>, and upload the PNG.</li>
+    </ol>
+  </section>
+
+  <section class="bb-section bb-section--tight bb-agents" aria-labelledby="bb-for-agents">
+    <h2 id="bb-for-agents" class="bb-h3">For agents</h2>
+    <p class="bb-intro">The connector icon is uploaded by a person; there's no API for it. Agent API profiles have no name or icon field at all.</p>
+    <div class="bb-snip"><div class="bb-snip__head">Instructions<button class="bb-copy" type="button" data-copy="#bb-spec">copy</button></div><pre id="bb-spec" data-bb-spec>platform: perplexity (custom remote MCP connector icon: the one image slot an agent gets)
+crop:     not documented; the tile's transparent corners suit a square or a circle
+variant:  tile (the 19% rounded square, transparent corners)
+file:     brass-otto-tile-256.png
+format:   PNG, 256 x 256. Max 128 KB (documented); formats and dimensions aren't.
+buddy:    Brass Otto
+hash:     0x4f7857573d121112474507868c95e98e2cbb66d73cc61e786482793f28ed9bb0
+method:   a person: Plugins > Add custom > Connector > Add MCP connector > Icon. No API.
+api:      Agent API profiles carry type, id and version only. No icon.
+mcp:      Perplexity doesn't document reading serverInfo.icons, so upload the file too
+per-mode: none
+profile:  your account picture > brass-otto-pad-512.png
+checked:  2026-10-21</pre></div>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-limits">
+    <h2 id="bb-limits" class="bb-h3">Limits</h2>
+    <div class="bb-table-wrap">
+      <table class="bb-table bb-limits">
+        <tbody>
+          <tr><th scope="row">Format</th><td>An image. Which formats isn't documented <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Max size</th><td>Connector icon: 128 KB</td></tr>
+          <tr><th scope="row">Dimensions</th><td>Not documented <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Crop</th><td>Not documented <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Animation</th><td>Not documented</td></tr>
+          <tr><th scope="row">Who can set it</th><td>You, when adding the connector, or an Enterprise admin. Perplexity's own agents (Computer, Assistant, Comet Assistant) can't wear a buddy <span class="bb-tag bb-tag--no">not supported today</span></td></tr>
+          <tr><th scope="row">Per-mode faces</th><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-stamp">Last checked 2026-10-21 against <a href="https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors">Adding custom remote connectors</a>, <a href="https://docs.perplexity.ai/docs/agent-api/profiles">Agent API profiles</a> and <a href="https://www.perplexity.ai/help-center/en/articles/10352990-account-settings">Account settings</a>. Perplexity ships fast; we re-check this page every quarter. If a step is wrong, the platform's own docs win.</p>
+  </section>
+
+  <nav class="bb-section bb-section--tight bb-setup__others" aria-labelledby="bb-others">
+    <h2 id="bb-others" class="bb-h3">Set up somewhere else</h2>
+    <ul class="bb-setup__links">
+      <li><a href="/setup/claude">Claude</a></li>
+      <li><a href="/setup/chatgpt">ChatGPT</a></li>
+      <li><a href="/setup/gemini">Gemini</a></li>
+      <li><a href="/setup/perplexity" aria-current="page">Perplexity</a></li>
+      <li><a href="/setup/muse">Muse</a></li>
+      <li><a href="/setup/dots">Dots</a></li>
+      <li><a href="/setup/grok-bot">Grok Bot</a></li>
+      <li><a href="/setup/dorkos">DorkOS</a></li>
+      <li><a href="/setup/codex">Codex</a></li>
+      <li><a href="/setup/github">GitHub</a></li>
+      <li><a href="/setup/linear">Linear</a></li>
+      <li><a href="/setup/any-agent">Any agent</a></li>
+      <li><a href="/setup/slack">Slack</a></li>
+      <li><a href="/setup/discord">Discord</a></li>
+      <li><a href="/setup/telegram">Telegram</a></li>
+      <li><a href="/setup/teams">Teams &amp; Copilot</a></li>
+      <li><a href="/setup/x">X</a></li>
+      <li><a href="/setup/bluesky">Bluesky</a></li>
+      <li><a href="/setup/onchain">Onchain</a></li>
+    </ul>
+    <p class="bb-note bb-note--small"><a href="/setup">All platforms</a>, grouped. Platform names are their owners' trademarks. Block Buddies isn't affiliated with any of them.</p>
+  </nav>

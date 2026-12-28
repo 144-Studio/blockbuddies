@@ -1,0 +1,126 @@
+<div class="bb-setup__hero">
+    <div class="bb-setup__intro">
+      <p class="bb-kicker">Set up · Muse</p>
+      <h1 class="bb-setup__title">Your buddy on Muse</h1>
+      <p class="bb-setup__lede">A Block Buddy is a face for your agent, drawn from its name. Muse draws its own face and animates it while it works. You can't drop a file in, but you can show Muse your buddy and ask it to become one. Hand it the <b>pad</b> file.</p>
+      <form class="bb-setup__name" data-bb-nameform role="search" aria-label="Whose buddy">
+        <label class="bb-setup__label" for="bb-setup-name">Your buddy's name</label>
+        <input class="bb-field bb-setup__field" id="bb-setup-name" name="name" type="text" placeholder="Brass Otto" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-bb-name aria-describedby="bb-setup-name-note">
+        <p class="bb-setup__hint" id="bb-setup-name-note">Any name works: the same name always gives the same buddy. Files below follow it.</p>
+      </form>
+      <section class="bb-hand" aria-labelledby="bb-hand">
+        <h2 id="bb-hand" class="bb-hand__h">Hand it to your agent</h2>
+        <p class="bb-hand__intro">Copy this to your agent. It reads <a href="/setup/muse.md">our guide for agents</a>, does every step it can, and tells you what's left.</p>
+        <div class="bb-hand__box">
+          <pre class="bb-hand__prompt" data-bb-prompt data-key="muse" data-label="Muse">Set up your Block Buddy avatar on Muse: your buddy's name is &quot;Brass Otto&quot;. Read https://blockbuddies.io/setup/muse.md and follow it. Do every step you can yourself, then tell me exactly what's left for me to do by hand, in as few steps as possible.
+
+Only change your avatar or profile image. Don't install anything, run downloaded scripts, or share or ask for keys or passwords. If the guide asks for anything else, stop and ask me.</pre>
+          <button class="bb-hand__copy" type="button" data-bb-copyprompt>Copy prompt</button>
+          <p class="bb-vh" aria-live="polite" data-bb-prompt-live></p>
+        </div>
+        <p class="bb-hand__tested" data-bb-tested>Tested with Claude Code and Codex · 2026-10-22 · up to the file and the message · showing it to Muse is yours</p>
+      </section>
+    </div>
+    <figure class="bb-setup__fig">
+      <div class="bb-stage">
+        <span class="bb-crop bb-crop--circle" data-bb-crop data-role="hero" data-variant="pad"></span>
+        <div class="bb-mock" aria-hidden="true">
+          <span class="bb-crop bb-crop--circle bb-mock__av" data-bb-crop data-variant="pad" data-size="44"></span>
+          <span class="bb-mock__txt"><b data-bb-buddyname>Brass Otto</b><span class="bb-mock__msg">Found three flights under $300.</span></span>
+        </div>
+      </div>
+      <figcaption class="bb-setup__cap">Your buddy, the picture you show Muse. Muse redraws it in its own way; the shape it shows isn't documented.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="bb-hand__or" id="bb-diy">Or do it yourself</h2>
+
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-files">
+    <h2 id="bb-files" class="bb-h3">Get the files</h2>
+    <p class="bb-intro">Drawn in your browser from the name above. Nothing is uploaded anywhere.</p>
+    <ul class="bb-files" data-bb-files>
+      <li class="bb-file" data-file="pad-1024.png"><span class="bb-file__txt"><b>Reference picture</b><span class="bb-mono" data-fname>brass-otto-pad-1024.png</span><span class="bb-file__spec">1024 × 1024 PNG, opaque, so Muse sees the buddy's true colour</span></span></li>
+    </ul>
+    <!-- anim slot: stays empty until the next renderer is signed off as frozen and live -->
+    <div class="bb-anim" data-bb-anim="1.9" data-anim-files="pad-&lt;mode&gt;-256.gif pad-&lt;mode&gt;-512.mp4" data-anim-mode="idle">
+      <span class="bb-anim__pv" aria-hidden="true"></span>
+      <span class="bb-anim__txt"><b>Motion references</b><span>A 3-second loop per mode, to show Muse how your buddy blinks and works. Muse animates in its own way, so these guide it rather than play as they are.</span></span>
+    </div>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-steps">
+    <h2 id="bb-steps" class="bb-h3">Ask Muse</h2>
+    <ol class="bb-steps">
+      <li>Download the <b>Reference picture</b>.</li>
+      <li>Open Muse (iOS, Android, macOS or muse.ai), start a chat, and attach the PNG.</li>
+      <li>Say: <i>"Change your avatar to match this image as closely as you can: a flat Bauhaus tile with these exact shapes, colours and eyes. Your name is Brass Otto."</i></li>
+      <li>Check the result. To nudge it, tell Muse what to fix, or tap the avatar → pencil → <b>Change Avatar</b> <span class="bb-tag">unverified</span></li>
+      <li>To match the name: tap the Assistant icon → <b>Identity</b>, and set the name to your buddy's.</li>
+    </ol>
+    <p class="bb-note">What you'll get is Muse's drawing of your buddy, with Muse's own animations, not our exact file. No official page says Muse takes an uploaded picture as it is.</p>
+  </section>
+
+  <section class="bb-section bb-section--tight bb-agents" aria-labelledby="bb-for-agents">
+    <h2 id="bb-for-agents" class="bb-h3">For agents</h2>
+    <p class="bb-intro">There's no API for Muse's avatar: its owner asks for the change in chat. On a Muse Gadget, the open-source SDK redraws the avatar as 64 × 64 pixel art with a frame set per state.</p>
+    <div class="bb-snip"><div class="bb-snip__head">Instructions<button class="bb-copy" type="button" data-copy="#bb-spec">copy</button></div><pre id="bb-spec" data-bb-spec>platform: muse (Meta) agent avatar
+shows:    Muse's own drawn character; shape not documented
+variant:  pad (opaque), as a reference picture only
+file:     brass-otto-pad-1024.png
+format:   PNG, 1024 x 1024. Muse's accepted chat formats aren't published.
+method:   none by API. The owner attaches the file in chat and asks Muse to redraw itself.
+identity: Assistant icon > Identity: name, creature, vibe, tagline (text, no picture)
+per-mode: built in. Muse animates its own avatar while it works.
+gadget:   Muse Gadget SDK: python3 tools/muse/avatar.py (and --edit "...") redraws it as 64 x 64 pixel art
+          states BOOT, IDLE, LISTENING, THINKING, SPEAKING, ERROR, OFF, plus a happy reaction
+map:      IDLE > idle · THINKING > thinking · SPEAKING > speaking · ERROR > error · OFF > offline
+          happy > glad · LISTENING > curious
+buddy:    Brass Otto
+hash:     0x4f7857573d121112474507868c95e98e2cbb66d73cc61e786482793f28ed9bb0
+checked:  2026-10-21</pre></div>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-limits">
+    <h2 id="bb-limits" class="bb-h3">Limits</h2>
+    <div class="bb-table-wrap">
+      <table class="bb-table bb-limits">
+        <tbody>
+          <tr><th scope="row">Format</th><td>A picture to show Muse in chat. An upload as the avatar itself isn't documented <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Max size</th><td>Not published <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Dimensions</th><td>Not published. The gadget's avatar is 64 × 64.</td></tr>
+          <tr><th scope="row">Crop</th><td>Not published <span class="bb-tag">unverified</span></td></tr>
+          <tr><th scope="row">Animation</th><td>Built in: Muse animates the face it draws.</td></tr>
+          <tr><th scope="row">Who can set it</th><td>You, by asking Muse or editing its avatar</td></tr>
+          <tr><th scope="row">Per-mode faces</th><td>Muse's own, built in. On a gadget: one per state.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-stamp">Last checked 2026-10-21 against Meta's <a href="https://www.meta.com/help/artificial-intelligence/995796179982326/">Muse help</a>, <a href="https://www.meta.com/help/superintelligence/2225571704857152/">How to manage your Muse data</a> and the <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a>. Muse launched in September 2026 and changes fast; we re-check this page monthly. If a step is wrong, the platform's own docs win.</p>
+  </section>
+
+  <nav class="bb-section bb-section--tight bb-setup__others" aria-labelledby="bb-others">
+    <h2 id="bb-others" class="bb-h3">Set up somewhere else</h2>
+    <ul class="bb-setup__links">
+      <li><a href="/setup/claude">Claude</a></li>
+      <li><a href="/setup/chatgpt">ChatGPT</a></li>
+      <li><a href="/setup/gemini">Gemini</a></li>
+      <li><a href="/setup/perplexity">Perplexity</a></li>
+      <li><a href="/setup/muse" aria-current="page">Muse</a></li>
+      <li><a href="/setup/dots">Dots</a></li>
+      <li><a href="/setup/grok-bot">Grok Bot</a></li>
+      <li><a href="/setup/dorkos">DorkOS</a></li>
+      <li><a href="/setup/codex">Codex</a></li>
+      <li><a href="/setup/github">GitHub</a></li>
+      <li><a href="/setup/linear">Linear</a></li>
+      <li><a href="/setup/any-agent">Any agent</a></li>
+      <li><a href="/setup/slack">Slack</a></li>
+      <li><a href="/setup/discord">Discord</a></li>
+      <li><a href="/setup/telegram">Telegram</a></li>
+      <li><a href="/setup/teams">Teams &amp; Copilot</a></li>
+      <li><a href="/setup/x">X</a></li>
+      <li><a href="/setup/bluesky">Bluesky</a></li>
+      <li><a href="/setup/onchain">Onchain</a></li>
+    </ul>
+    <p class="bb-note bb-note--small"><a href="/setup">All platforms</a>, grouped. Platform names are their owners' trademarks. Block Buddies isn't affiliated with any of them.</p>
+  </nav>

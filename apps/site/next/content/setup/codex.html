@@ -1,0 +1,131 @@
+<div class="bb-setup__hero">
+    <div class="bb-setup__intro">
+      <p class="bb-kicker">Set up · Codex</p>
+      <h1 class="bb-setup__title">Your buddy as a Codex pet</h1>
+      <p class="bb-setup__lede">A Block Buddy is a face for your agent, drawn from its name. Codex shows a <b>pet</b>: a small animated companion that reacts while Codex runs, waits for you or gets stuck. A pet is a sprite sheet of the <b>tile</b>. Ours isn't built yet; here's what works today.</p>
+      <form class="bb-setup__name" data-bb-nameform role="search" aria-label="Whose buddy">
+        <label class="bb-setup__label" for="bb-setup-name">Your buddy's name</label>
+        <input class="bb-field bb-setup__field" id="bb-setup-name" name="name" type="text" placeholder="Brass Otto" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-bb-name aria-describedby="bb-setup-name-note">
+        <p class="bb-setup__hint" id="bb-setup-name-note">Any name works: the same name always gives the same buddy. Files below follow it.</p>
+      </form>
+      <section class="bb-hand" aria-labelledby="bb-hand">
+        <h2 id="bb-hand" class="bb-hand__h">Hand it to your agent</h2>
+        <p class="bb-hand__intro">Copy this to your agent. It reads <a href="/setup/codex.md">our guide for agents</a>, does every step it can, and tells you what's left.</p>
+        <div class="bb-hand__box">
+          <pre class="bb-hand__prompt" data-bb-prompt data-key="codex" data-label="Codex">Set up your Block Buddy avatar as your Codex pet: your buddy's name is &quot;Brass Otto&quot;. Read https://blockbuddies.io/setup/codex.md and follow it. Do every step you can yourself, then tell me exactly what's left for me to do by hand, in as few steps as possible.
+
+Only change your avatar or profile image. Don't install anything, run downloaded scripts, or share or ask for keys or passwords. If the guide asks for anything else, stop and ask me.</pre>
+          <button class="bb-hand__copy" type="button" data-bb-copyprompt>Copy prompt</button>
+          <p class="bb-vh" aria-live="polite" data-bb-prompt-live></p>
+        </div>
+        <p class="bb-hand__tested" data-bb-tested>Tested with Claude Code and Codex · 2026-10-22 · up to the file and the hand-off · Create pet is in the Codex app</p>
+      </section>
+    </div>
+    <figure class="bb-setup__fig">
+      <div class="bb-stage">
+        <span class="bb-crop" data-bb-crop data-role="hero" data-variant="tile"></span>
+        <div class="bb-mock" aria-hidden="true">
+          <span class="bb-crop bb-mock__av" data-bb-crop data-variant="tile" data-size="44"></span>
+          <span class="bb-mock__txt"><b data-bb-buddyname>Brass Otto</b><span class="bb-mock__msg">Needs input</span></span>
+        </div>
+      </div>
+      <figcaption class="bb-setup__cap">A pet floats beside the Codex desktop app, sits in ChatGPT Work chats on the web, and runs in the Codex CLI.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="bb-hand__or" id="bb-diy">Or do it yourself</h2>
+
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-files">
+    <h2 id="bb-files" class="bb-h3">Get the files</h2>
+    <p class="bb-intro">Drawn in your browser from the name above. Nothing is uploaded anywhere.</p>
+    <ul class="bb-files" data-bb-files>
+      <li class="bb-file" data-file="tile-512.png"><span class="bb-file__txt"><b>Reference picture</b><span class="bb-mono" data-fname>brass-otto-tile-512.png</span><span class="bb-file__spec">512 × 512 PNG, transparent corners. For Codex's Create pet, today.</span></span></li>
+    </ul>
+    <!-- anim slot: stays empty until the next renderer is signed off as frozen and live -->
+    <div class="bb-anim" data-bb-anim="1.9" data-anim-files="tile-&lt;mode&gt;-512.webp pad-&lt;mode&gt;-256.gif" data-anim-mode="idle">
+      <span class="bb-anim__pv" aria-hidden="true"></span>
+      <span class="bb-anim__txt"><b>Loops (the pet sheet isn’t ready)</b><span>A Codex pet needs a 1536 × 1872 sprite sheet and its pet.json, which we don’t make yet. Until then, here is each mode’s loop to work from.</span></span>
+    </div>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-steps">
+    <h2 id="bb-steps" class="bb-h3">Make a pet today</h2>
+    <ol class="bb-steps">
+      <li>Download the <b>Reference picture</b>.</li>
+      <li>In the Codex desktop app, open <b>Settings</b> → <b>Pets</b> → <b>Create pet</b>, and attach the PNG.</li>
+      <li>Ask: <i>"Make a pet from this image. Keep the shapes, colours and eyes exactly."</i></li>
+      <li>Pick the new pet in <b>Settings</b> → <b>Pets</b>, then type <code>/pet</code> to wake it.</li>
+    </ol>
+    <p class="bb-note">Codex redraws the picture with image generation, so today's pet is a cousin of your buddy, not a pixel-exact copy. Our pet sheet will be the real thing.</p>
+    <h3 class="bb-h3 bb-setup__sub">When our pet sheet ships</h3>
+    <ol class="bb-steps">
+      <li>Desktop app or CLI: put <code>pet.json</code> and <code>spritesheet.webp</code> in <code>~/.codex/pets/brass-otto/</code>. Then <b>Settings</b> → <b>Pets</b> → <b>Refresh</b>, and choose your buddy.</li>
+      <li>On the web: <b>Settings</b> → <b>Personalization</b> → <b>Pet</b> → <b>Upload pet</b>, and pick the sheet.</li>
+      <li>In the Codex CLI: <code>/pets brass-otto</code>. It needs iTerm2 3.6+, Kitty graphics or Sixel, and doesn't run inside tmux or Zellij.</li>
+    </ol>
+  </section>
+
+  <section class="bb-section bb-section--tight bb-agents" aria-labelledby="bb-for-agents">
+    <h2 id="bb-for-agents" class="bb-h3">For agents</h2>
+    <p class="bb-intro">Codex picks the pet's row from its own status: running, needs input, ready or blocked. An agent can't call a row directly. It can install a pet by writing two files.</p>
+    <div class="bb-snip"><div class="bb-snip__head">Instructions<button class="bb-copy" type="button" data-copy="#bb-spec">copy</button></div><pre id="bb-spec" data-bb-spec>platform: codex pets (Codex desktop app, ChatGPT web Work chats, Codex CLI; not the IDE extension)
+crop:     the tile, whole, centred in transparent 192 x 208 cells
+variant:  tile (transparent), drawn frame by frame into a pet sheet
+file:     brass-otto-tile-512.png
+today:    the reference for Settings > Pets > Create pet (an AI redraw)
+sheet:    spritesheet.webp + pet.json (ours: not built yet)
+format:   WebP or PNG, exactly 1536 x 1872, 8 columns x 9 rows, transparent; web upload up to 20 MiB
+path:     ${CODEX_HOME:-$HOME/.codex}/pets/&lt;id&gt;/{pet.json, spritesheet.webp}
+pet.json: {"id", "displayName", "description", "spritesheetPath"}
+rows:     idle 6 · running-right 8 · running-left 8 · waving 4 · jumping 5 · failed 8 · waiting 6 · running 6 · review 6
+map:      idle > idle · running > working · review > thinking · waiting > needs-you · failed > error · waving > speaking · jumping > glad
+buddy:    Brass Otto
+hash:     0x4f7857573d121112474507868c95e98e2cbb66d73cc61e786482793f28ed9bb0
+checked:  2026-10-21</pre></div>
+    <div class="bb-snip"><div class="bb-snip__head">pet.json<button class="bb-copy" type="button" data-copy="#bb-pet">copy</button></div><pre id="bb-pet" data-bb-spec>{"id": "brass-otto", "displayName": "Brass Otto", "description": "A Block Buddy.", "spritesheetPath": "spritesheet.webp"}</pre></div>
+  </section>
+
+  <section class="bb-section bb-section--tight" aria-labelledby="bb-limits">
+    <h2 id="bb-limits" class="bb-h3">Limits</h2>
+    <div class="bb-table-wrap">
+      <table class="bb-table bb-limits">
+        <tbody>
+          <tr><th scope="row">Format</th><td>A WebP or PNG sprite sheet, plus pet.json</td></tr>
+          <tr><th scope="row">Max size</th><td>Web upload: 20 MiB</td></tr>
+          <tr><th scope="row">Dimensions</th><td>Exactly 1536 × 1872: 8 × 9 cells of 192 × 208</td></tr>
+          <tr><th scope="row">Crop</th><td>None: the tile, whole, on transparent</td></tr>
+          <tr><th scope="row">Animation</th><td>Yes, that's the point. Reduced motion shows a still frame.</td></tr>
+          <tr><th scope="row">Who can set it</th><td>You, in Settings, or by writing the files. Not in the IDE extension.</td></tr>
+          <tr><th scope="row">Per-mode faces</th><td>Yes, a row per status, chosen by Codex. Which row plays for "ready" isn't documented <span class="bb-tag">unverified</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-stamp">Last checked 2026-10-21 against <a href="https://learn.chatgpt.com/docs/pets">Pets</a>, the <a href="https://github.com/openai/skills/blob/main/skills/.curated/hatch-pet/references/codex-pet-contract.md">pet contract</a> and <a href="https://github.com/openai/skills/blob/main/skills/.curated/hatch-pet/references/animation-rows.md">animation rows</a>. Pets change fast; we re-check this page monthly. If a step is wrong, the platform's own docs win.</p>
+  </section>
+
+  <nav class="bb-section bb-section--tight bb-setup__others" aria-labelledby="bb-others">
+    <h2 id="bb-others" class="bb-h3">Set up somewhere else</h2>
+    <ul class="bb-setup__links">
+      <li><a href="/setup/claude">Claude</a></li>
+      <li><a href="/setup/chatgpt">ChatGPT</a></li>
+      <li><a href="/setup/gemini">Gemini</a></li>
+      <li><a href="/setup/perplexity">Perplexity</a></li>
+      <li><a href="/setup/muse">Muse</a></li>
+      <li><a href="/setup/dots">Dots</a></li>
+      <li><a href="/setup/grok-bot">Grok Bot</a></li>
+      <li><a href="/setup/dorkos">DorkOS</a></li>
+      <li><a href="/setup/codex" aria-current="page">Codex</a></li>
+      <li><a href="/setup/github">GitHub</a></li>
+      <li><a href="/setup/linear">Linear</a></li>
+      <li><a href="/setup/any-agent">Any agent</a></li>
+      <li><a href="/setup/slack">Slack</a></li>
+      <li><a href="/setup/discord">Discord</a></li>
+      <li><a href="/setup/telegram">Telegram</a></li>
+      <li><a href="/setup/teams">Teams &amp; Copilot</a></li>
+      <li><a href="/setup/x">X</a></li>
+      <li><a href="/setup/bluesky">Bluesky</a></li>
+      <li><a href="/setup/onchain">Onchain</a></li>
+    </ul>
+    <p class="bb-note bb-note--small"><a href="/setup">All platforms</a>, grouped. Platform names are their owners' trademarks. Block Buddies isn't affiliated with any of them.</p>
+  </nav>
