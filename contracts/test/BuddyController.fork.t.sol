@@ -59,8 +59,8 @@ contract BuddyControllerForkTest is Test {
     address bob = makeAddr("bob");
     address relayer = makeAddr("relayer");
 
-    bytes32 immutable DOMAINS_HASH = sha256("01M560EBK9KE4GXVC299ZMK3P6");
-    bytes32 immutable CODY_HASH = sha256("01M50863DN00K3ZHNYBGCJR1P1"); // bound to #20 in phase 1
+    bytes32 immutable AGENT = sha256("01SAMPLE000000000000000001");
+    bytes32 constant PHASE_1_AGENT = 0x4b2102c2a89fbd47708c809c122bc1d9ff8200652bd15875c34849fe7f2e51f5; // what #20 was bound to in phase 1
     bytes32 constant SK = bytes32(uint256(0x5eed));
 
     function setUp() public {
@@ -123,14 +123,14 @@ contract BuddyControllerForkTest is Test {
     }
 
     function test_relayedAgentMintBindsAndSetsStatusKey() public {
-        uint256 id = _relay(1, alice, DOMAINS_HASH, SK);
+        uint256 id = _relay(1, alice, AGENT, SK);
         assertEq(TOKEN.ownerOf(id), alice);
         (bytes32 a, bool aSet) = _param(id, "agent");
         assertTrue(aSet);
-        assertEq(a, DOMAINS_HASH);
+        assertEq(a, AGENT);
         (bytes32 s,) = _param(id, "statusKey");
         assertEq(s, SK);
-        (uint256 bound, bool isBound) = ctrl.tokenOfAgent(DOMAINS_HASH);
+        (uint256 bound, bool isBound) = ctrl.tokenOfAgent(AGENT);
         assertTrue(isBound);
         assertEq(bound, id);
         assertEq(ctrl.genesisMinted(alice), 0, "agent mints don't count toward the Genesis cap");
@@ -138,20 +138,20 @@ contract BuddyControllerForkTest is Test {
 
     function test_directMintAgent() public {
         uint256 dl = block.timestamp + 60;
-        bytes memory sig = _attest(1, bob, DOMAINS_HASH, 0, dl);
+        bytes memory sig = _attest(1, bob, AGENT, 0, dl);
         vm.prank(bob);
-        uint256 id = ctrl.mintAgent(DOMAINS_HASH, 0, dl, sig);
+        uint256 id = ctrl.mintAgent(AGENT, 0, dl, sig);
         assertEq(TOKEN.ownerOf(id), bob);
         (bytes32 a,) = _param(id, "agent");
-        assertEq(a, DOMAINS_HASH);
+        assertEq(a, AGENT);
     }
 
     function test_directMintAgent_sigForOtherCallerFails() public {
         uint256 dl = block.timestamp + 60;
-        bytes memory sig = _attest(1, bob, DOMAINS_HASH, 0, dl);
+        bytes memory sig = _attest(1, bob, AGENT, 0, dl);
         vm.prank(alice);
         vm.expectRevert(BuddyController.BadSignature.selector);
-        ctrl.mintAgent(DOMAINS_HASH, 0, dl, sig);
+        ctrl.mintAgent(AGENT, 0, dl, sig);
     }
 
     // ── EIP-712, attester, replay, deadline ────────────────────────────────────
@@ -177,16 +177,16 @@ contract BuddyControllerForkTest is Test {
 
     function test_rejectsTamperedArgs() public {
         uint256 dl = block.timestamp + 60;
-        bytes memory sig = _attest(1, alice, DOMAINS_HASH, SK, dl);
+        bytes memory sig = _attest(1, alice, AGENT, SK, dl);
         vm.expectRevert(BuddyController.BadSignature.selector);
-        ctrl.mintFor(bob, 1, DOMAINS_HASH, SK, dl, sig); // other recipient
+        ctrl.mintFor(bob, 1, AGENT, SK, dl, sig); // other recipient
         vm.expectRevert(BuddyController.BadSignature.selector);
-        ctrl.mintFor(alice, 1, CODY_HASH, SK, dl, sig); // other agent
+        ctrl.mintFor(alice, 1, PHASE_1_AGENT, SK, dl, sig); // other agent
         vm.expectRevert(BuddyController.BadSignature.selector);
-        ctrl.mintFor(alice, 1, DOMAINS_HASH, bytes32(uint256(1)), dl, sig); // other status key
+        ctrl.mintFor(alice, 1, AGENT, bytes32(uint256(1)), dl, sig); // other status key
         vm.expectRevert(BuddyController.BadSignature.selector);
-        ctrl.mintFor(alice, 1, DOMAINS_HASH, SK, dl + 1, sig); // other deadline
-        ctrl.mintFor(alice, 1, DOMAINS_HASH, SK, dl, sig); // the real one still works
+        ctrl.mintFor(alice, 1, AGENT, SK, dl + 1, sig); // other deadline
+        ctrl.mintFor(alice, 1, AGENT, SK, dl, sig); // the real one still works
     }
 
     function test_rejectsReplay() public {
@@ -224,9 +224,9 @@ contract BuddyControllerForkTest is Test {
 
     function test_kindValidation() public {
         uint256 dl = block.timestamp + 60;
-        bytes memory sig = _attest(0, alice, DOMAINS_HASH, 0, dl);
+        bytes memory sig = _attest(0, alice, AGENT, 0, dl);
         vm.expectRevert(BuddyController.BadKind.selector);
-        ctrl.mintFor(alice, 0, DOMAINS_HASH, 0, dl, sig);
+        ctrl.mintFor(alice, 0, AGENT, 0, dl, sig);
         sig = _attest(1, alice, 0, 0, dl);
         vm.expectRevert(BuddyController.BadKind.selector);
         ctrl.mintFor(alice, 1, 0, 0, dl, sig);
@@ -252,15 +252,15 @@ contract BuddyControllerForkTest is Test {
         vm.expectRevert(BuddyController.GenesisCapReached.selector);
         ctrl.mintFor(alice, 0, 0, 0, dl, sig);
         // an agent mint is still open to a capped wallet
-        _relay(1, alice, DOMAINS_HASH, 0);
+        _relay(1, alice, AGENT, 0);
     }
 
     function test_onePerAgent() public {
-        _relay(1, alice, DOMAINS_HASH, 0);
+        _relay(1, alice, AGENT, 0);
         uint256 dl = block.timestamp + 60;
-        bytes memory sig = _attest(1, bob, DOMAINS_HASH, 0, dl);
+        bytes memory sig = _attest(1, bob, AGENT, 0, dl);
         vm.expectRevert(BuddyController.AgentAlreadyBound.selector);
-        ctrl.mintFor(bob, 1, DOMAINS_HASH, 0, dl, sig);
+        ctrl.mintFor(bob, 1, AGENT, 0, dl, sig);
     }
 
     function test_dailyRelayCap() public {
@@ -294,7 +294,7 @@ contract BuddyControllerForkTest is Test {
         vm.expectRevert(BuddyController.Paused.selector);
         ctrl.mint();
         vm.expectRevert(BuddyController.Paused.selector);
-        ctrl.mintAgent(DOMAINS_HASH, 0, dl, sig);
+        ctrl.mintAgent(AGENT, 0, dl, sig);
         vm.expectRevert(BuddyController.Paused.selector);
         ctrl.setStatusKeyFor(0, SK, dl, sig);
         vm.prank(owner);
@@ -316,15 +316,15 @@ contract BuddyControllerForkTest is Test {
     // ── write-once agent ───────────────────────────────────────────────────────
 
     function test_ownerCannotOverwriteAgent() public {
-        uint256 id = _relay(1, alice, DOMAINS_HASH, 0);
+        uint256 id = _relay(1, alice, AGENT, 0);
         vm.startPrank(owner);
         bytes4 notAuth = bytes4(keccak256("NotParamAuthorized()"));
         vm.expectRevert(notAuth);
-        TOKEN.configureTokenParam(id, "agent", CODY_HASH);
+        TOKEN.configureTokenParam(id, "agent", PHASE_1_AGENT);
         vm.expectRevert(notAuth);
-        TOKEN.configureTokenParam(20, "agent", DOMAINS_HASH); // phase-1 binding, now frozen too
+        TOKEN.configureTokenParam(20, "agent", AGENT); // phase-1 binding, now frozen too
         vm.expectRevert(bytes4(keccak256("SchemaGoverned()")));
-        TOKEN.setTokenParam(20, "agent", DOMAINS_HASH);
+        TOKEN.setTokenParam(20, "agent", AGENT);
         vm.stopPrank();
     }
 
@@ -334,24 +334,24 @@ contract BuddyControllerForkTest is Test {
         vm.startPrank(owner);
         TOKEN.setParamSchema("agent", UINT256_RANGE, AUTH_CREATOR, address(0), 0, 0, 0, none);
         vm.expectRevert(BuddyController.AgentWriteForbidden.selector);
-        TOKEN.configureTokenParam(20, "agent", DOMAINS_HASH);
+        TOKEN.configureTokenParam(20, "agent", AGENT);
         vm.expectRevert(BuddyController.AgentWriteForbidden.selector);
-        TOKEN.configureTokenParam(0, "agent", DOMAINS_HASH); // even on an unbound Genesis token
+        TOKEN.configureTokenParam(0, "agent", AGENT); // even on an unbound Genesis token
         vm.stopPrank();
     }
 
     function test_controllerCannotWriteAgentTwice() public {
-        uint256 id = _relay(1, alice, DOMAINS_HASH, 0);
+        uint256 id = _relay(1, alice, AGENT, 0);
         vm.prank(address(ctrl));
         vm.expectRevert(BuddyController.AgentWriteForbidden.selector);
-        TOKEN.configureTokenParam(id, "agent", CODY_HASH);
+        TOKEN.configureTokenParam(id, "agent", PHASE_1_AGENT);
     }
 
     function test_importLegacyBinding() public {
         (bytes32 onchain,) = _param(20, "agent");
-        assertEq(onchain, CODY_HASH, "phase-1 #20 is cody-p-grammer");
+        assertEq(onchain, PHASE_1_AGENT, "phase-1 #20 keeps its agent");
         ctrl.importBinding(20);
-        (uint256 id, bool bound) = ctrl.tokenOfAgent(CODY_HASH);
+        (uint256 id, bool bound) = ctrl.tokenOfAgent(PHASE_1_AGENT);
         assertTrue(bound);
         assertEq(id, 20);
         vm.expectRevert(BuddyController.AgentAlreadyBound.selector);
@@ -359,9 +359,9 @@ contract BuddyControllerForkTest is Test {
         vm.expectRevert(BuddyController.AgentNotSet.selector);
         ctrl.importBinding(0);
         uint256 dl = block.timestamp + 60;
-        bytes memory sig = _attest(1, alice, CODY_HASH, 0, dl);
+        bytes memory sig = _attest(1, alice, PHASE_1_AGENT, 0, dl);
         vm.expectRevert(BuddyController.AgentAlreadyBound.selector);
-        ctrl.mintFor(alice, 1, CODY_HASH, 0, dl, sig);
+        ctrl.mintFor(alice, 1, PHASE_1_AGENT, 0, dl, sig);
     }
 
     // ── statusKey ──────────────────────────────────────────────────────────────
@@ -407,7 +407,7 @@ contract BuddyControllerForkTest is Test {
     }
 
     function test_transferClearsStatusKey() public {
-        uint256 id = _relay(1, alice, DOMAINS_HASH, SK);
+        uint256 id = _relay(1, alice, AGENT, SK);
         vm.prank(alice);
         TOKEN.transferFrom(alice, alice, id); // self-transfer keeps it
         (bytes32 s,) = _param(id, "statusKey");
@@ -421,7 +421,7 @@ contract BuddyControllerForkTest is Test {
         (s,) = _param(id, "statusKey");
         assertEq(s, bytes32(0));
         (bytes32 a,) = _param(id, "agent");
-        assertEq(a, DOMAINS_HASH, "agent binding survives transfer");
+        assertEq(a, AGENT, "agent binding survives transfer");
         vm.expectRevert(BuddyController.BadSignature.selector); // old owner's sig is dead
         ctrl.setStatusKeyFor(id, bytes32(uint256(9)), dl, staleSig);
         vm.prank(alice);
@@ -444,7 +444,7 @@ contract BuddyControllerForkTest is Test {
         vm.expectRevert(BuddyController.OnlyToken.selector);
         ctrl.onTokenTransfer(0, alice, bob, alice, 1);
         vm.expectRevert(BuddyController.OnlyToken.selector);
-        ctrl.onParamConfigured(0, "agent", DOMAINS_HASH, address(ctrl), 0, address(0));
+        ctrl.onParamConfigured(0, "agent", AGENT, address(ctrl), 0, address(0));
     }
 
     function test_onlyControllerMintsOnToken() public {
