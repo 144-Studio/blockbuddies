@@ -29,12 +29,14 @@ npm run check --prefix packages/blockbuddies
 
 npm ci --ignore-scripts --prefix apps/claim-api
 node apps/claim-api/test.mjs --pure
+node --test apps/claim-api/client.test.mjs        # the site's claim and link code against the service
 node apps/site/build.mjs --changed    # lists every file that differs from v1.8.5
 node apps/site/checks/addresses.mjs   # no published address stops working
 node apps/site/checks/seo.mjs         # titles, share tags and the sitemap
 node --test apps/site/checks/checks.test.mjs      # if you changed the checks
 npm ci --ignore-scripts --prefix apps/site/checks
 node apps/site/checks/a11y.mjs        # accessibility, in your own Chrome
+node --test apps/claim-api/pages.test.mjs         # claiming and linking on the built pages, in your own Chrome
 
 npm ci --ignore-scripts --prefix apps/site/next   # the documentation pages in Next.js, not published yet
 npm test --prefix apps/site/next
@@ -42,7 +44,7 @@ npm run build --prefix apps/site/next
 npm run compare --prefix apps/site/next           # after a build: the same words as in apps/site/public
 ```
 
-Never run `apps/claim-api/test.mjs --live`: with the real settings loaded, it makes a real claim.
+Never run `apps/claim-api/test.mjs` with `--mint-a-real-token`: with the real settings loaded, it makes a real claim.
 
 CI also checks that every copy of `genome.js` and `names.js` matches the package. For contracts, see `contracts/README.md`.
 
