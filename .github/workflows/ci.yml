@@ -78,6 +78,8 @@ jobs:
           cmp packages/blockbuddies/src/names.js apps/site/public/vendor/names.js
           cmp packages/blockbuddies/src/names.js apps/names/names.js
           cmp packages/blockbuddies/src/names.js apps/fn-card/card/vendor/names.js
+      - name: the two name filter copies match, except for where they import names.js from
+        run: sed "s#'../card/vendor/names.js'#'./names.js'#" apps/fn-card/lib/name.mjs | cmp - apps/site/public/vendor/name.mjs
       - run: npm ci --ignore-scripts --prefix apps/claim-api
       - run: node apps/claim-api/test.mjs --pure
       - run: node apps/site/build.mjs --changed

@@ -8,9 +8,10 @@ node apps/site/build.mjs --changed                # writes apps/site/dist
 ```
 
 The build copies `public/`, bundles the claim service into `dist/api/`, and compares every file with
-`v1.8.5.sha256`. `--changed` lists what differs, and fails only if a published image changed or is missing. Without it,
-any difference fails. The list includes everything changed since v1.8.5, live or not, so read it for files you didn't mean
-to change.
+`v1.8.5.sha256`. `--changed` lists what differs, and fails only if a published image or a claim
+API bundle changed or is missing, if `api/` holds anything else, or if `r/PUBLISHED.json` isn't an exact list of the
+images. Without it, any difference fails. The list includes everything changed since v1.8.5, live or not, so read it for
+files you didn't mean to change.
 
 - `public/r/` holds published image files at permanent addresses. Never change or remove one.
   `public/r/PUBLISHED.json` lists them.
