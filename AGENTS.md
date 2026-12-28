@@ -11,8 +11,8 @@ Rules for people and coding agents. `README.md` says what each folder is; `docs/
 
 ## Take care
 
-- `apps/site/public` holds the finished pages. Edit them directly, except the 22 documentation pages: those are built from
-  `apps/site/next/content`. Until the old copies are removed, change both.
+- `apps/site/public` holds the finished pages. Edit them directly. The 22 documentation pages aren't there: they're built
+  from `apps/site/next/content`.
 - The site has its own copy of the renderer in `apps/site/public/vendor`. A package change doesn't reach the site by itself.
 - `apps/claim-api` imports `../fn-card` and `../names`. Moving them changes the built files.
 - The claim service is for a testnet only and must refuse any other chain.
@@ -43,7 +43,6 @@ node --test apps/claim-api/pages.test.mjs         # claiming and linking on the 
 # the documentation pages in Next.js, on their own and then joined to the site step by step
 npm test --prefix apps/site/next
 npm run build --prefix apps/site/next
-npm run compare --prefix apps/site/next           # after a build: the same words as in apps/site/public
 node apps/site/build.mjs --changed --without-next
 node apps/site/join.mjs                           # after both builds: the whole site with those pages, in apps/site/joined
 node --test apps/site/checks/policy.test.mjs apps/site/join.test.mjs

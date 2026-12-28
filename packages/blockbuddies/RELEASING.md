@@ -43,8 +43,8 @@ Remove the worktree with `git worktree remove ../block-buddies-release/X.Y.Z`, f
 
 ## After it's on npm
 
-The site names the version in its install commands: `docs.html`, `agents.html` and `llms.txt` in `apps/site/public`, and
-`docs.html` and `agents.html` in `apps/site/next/content`. Change them in the next site release.
+The site names the version in its install commands: `llms.txt` in `apps/site/public`, and `docs.html` and
+`agents.html` in `apps/site/next/content`. Change them in the next site release.
 
 ## Name lists
 
