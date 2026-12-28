@@ -1,5 +1,5 @@
 // Renderer 1.10 mouth tests (ported from the build/mouth/ prototype, run against render.js + mouth.js as shipped).
-//   node build/mouth-test.mjs [buddies=1000]        (zero dependencies; the collision sweep uses worker threads)
+//   node test/mouth.test.mjs [buddies=1000]        (zero dependencies; the collision sweep uses worker threads)
 // Designer sign-off: a mouth only while speaking (its pauses and its still show the closed personality line); every
 // other mode, mood and celebrate byte-identical to 1.8.2; one ink colour, O/U a ring; quiet talkers (no visible mouth
 // motion) bounce 1.5% on every syllable, everyone else 3% on stressed syllables only.
@@ -51,10 +51,7 @@ if (!isMainThread) {
   }
   parentPort.postMessage(res);
 } else {
-  let failed = 0, passed = 0, skipped = 0;
-  // The published-GIF test needs the name lists (src/names.js) through anim.mjs -> export.mjs.
-  const { existsSync } = await import('node:fs'), HAS_NAMES = existsSync(new URL('../src/names.js', import.meta.url));
-  const NO_NAMES = async name => { skipped++; console.log(`skip ${name}\n     test/names.js not present (the frozen name lists are kept out of the public repo)`); };
+  let failed = 0, passed = 0;
   const test = async (name, fn) => { try { const note = await fn(); passed++; console.log(`ok   ${name}${note ? `  (${note})` : ''}`); } catch (e) { failed++; console.log(`FAIL ${name}\n     ${e.message}`); } };
   const assert = (c, msg) => { if (!c) throw new Error(msg); };
   const EXPRS = [...STATES.map(state => ({ state })), ...MOODS.map(mood => ({ mood })), { event: 'celebrate' }];
@@ -346,7 +343,7 @@ if (!isMainThread) {
     }
     return `${n} renders`;
   });
-  await (HAS_NAMES ? test : NO_NAMES)('1.10.2 /r/1.9.0 speaking loop is frozen: re-rendered 3 s loops re-encode to the published bytes (pad-speaking-128/256.gif sha256, 8 buddies; frame 0 == the speaking still)', async () => {
+  await test('1.10.2 /r/1.9.0 speaking loop is frozen: re-rendered 3 s loops re-encode to the published bytes (pad-speaking-128/256.gif sha256, 8 buddies; frame 0 == the speaking still)', async () => {
     const { readFileSync, readdirSync } = await import('node:fs');
     const A = await import('./anim.mjs'), { encodeGIF } = await import('./gif.js');
     const D = new URL('./published/r/1.9.0/av/', import.meta.url), hs = readdirSync(D).sort();
@@ -577,6 +574,6 @@ if (!isMainThread) {
     assert(!bad.length, `${bad.length} problems, e.g.\n     ${bad.slice(0, 8).join('\n     ')}`);
     return `${places} buddy-sizes; a speaking mouth in ${((full / places) * 100).toFixed(1)}%; no room: ${SIZES.map(z => `${z}px ${(((none[z] || 0) / N) * 100).toFixed(1)}%`).join(', ')}`;
   });
-  console.log(`\n${passed} passed, ${failed} failed${skipped ? `, ${skipped} skipped` : ''}`);
+  console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
 }

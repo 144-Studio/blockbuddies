@@ -1,5 +1,5 @@
-// Block Buddies names v1 (FROZEN v1 2026-10-21): tests and freeze guards. A failing pin means identity changed: do not re-pin, make a v2.  Run: node test.mjs  (Node 18+)
-// Imports build/genome.js for the round trip only; names.js itself has no imports.
+// Block Buddies names v1 (FROZEN v1 2026-10-21): tests and freeze guards. A failing pin means identity changed: do not re-pin, make a v2.  Run: npm run test:names
+// Imports src/genome.js for the round trip only; names.js itself has no imports.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import * as N from '../../src/names.js';

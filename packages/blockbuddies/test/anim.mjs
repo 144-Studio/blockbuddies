@@ -34,7 +34,6 @@ import * as R10 from '../src/render.js';
 import { mouthStyle, sequence, LOOP_MS, LOOP_WINDOWS } from '../src/mouth.js';
 import { Raster } from './raster.js';
 import { pixels as pixels18 } from './export.mjs';
-import { pixels as speakingPixels } from './export-speaking-1.10.mjs';
 import { seams } from './seam-check.mjs';
 
 export const ANIM_VERSION = '1.9.0';
@@ -48,6 +47,12 @@ const isSpeak = mode => mode === 'speaking';
 /** draw(ctx, g, opts) / frame(g, opts) for a mode. */
 export const draw = (ctx, g, o, mode) => (isSpeak(mode) ? R10.draw(ctx, g, o) : draw18(ctx, g, o));
 export const frame = (g, o, mode) => (isSpeak(mode) ? R10.frame(g, o) : frame18(g, o));
+/** 1.10's speaking still, drawn as pixels() in export.mjs draws the others. */
+function speakingPixels(g, crop, px) {
+  const c = new Raster(px, px);
+  R10.draw(c, g, { size: px, crop, scheme: 'light', ...R10.stillOptions('speaking') });
+  return c.rgba();
+}
 /** A mode's still pixels at a crop and size: frame 0 of its loop. speaking: 1.10's speaking still (the closed line). */
 export const stillPixels = (g, crop, mode, px) => (isSpeak(mode) ? speakingPixels(g, crop, px) : pixels18(g, crop, mode, px));
 
