@@ -1,5 +1,5 @@
 // Tests for join.mjs on the real builds: a page or file that isn't as expected stops the join, and changes nothing.
-//   node apps/site/build.mjs --changed && npm run build --prefix apps/site/next     (first)
+//   node apps/site/build.mjs --changed --without-next && npm run build --prefix apps/site/next     (first)
 //   node --test apps/site/join.test.mjs
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,7 +9,6 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { files } from './checks/pages.mjs';
 import { NAME_FORM, joinPages } from './join.mjs';
-import { NEXT_LIVE } from './next/pages.mjs';
 
 const at = (dir) => fileURLToPath(new URL(dir, import.meta.url));
 let dir;
@@ -36,8 +35,7 @@ function joined(change = {}) {
 }
 const add = (text) => (html) => html.replace('</main>', `${text}</main>`);
 
-test('while the setting is off, the built site has nothing from Next.js', () => {
-  if (NEXT_LIVE) return;
+test('without the new pages, the built site has nothing from Next.js', () => {
   const now = files(at('./dist'));
   assert.ok(now.includes('/setup/index.html') && !now.includes('/setup.html') && !now.some((f) => f.startsWith('/_next/')));
 });

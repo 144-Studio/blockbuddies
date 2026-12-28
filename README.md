@@ -19,6 +19,7 @@ npm test --prefix packages/blockbuddies
 
 npm ci --ignore-scripts --prefix apps/claim-api
 node apps/claim-api/test.mjs --pure
+npm ci --ignore-scripts --prefix apps/site/next
 node apps/site/build.mjs --changed
 ```
 
@@ -29,7 +30,9 @@ The genome (v1) and the names (v1) are frozen: a change to either would change b
 
 ## License
 
-- **Code:** [MIT](LICENSE). That covers the package, website, claim service, contracts and word lists.
+- **Code:** [MIT](LICENSE). That covers the package, website, claim service, contracts and word lists, except
+  `policy.mjs` and `policy.test.mjs` in `apps/site/checks`: they come from Avatar Spec, under
+  [Apache 2.0](apps/site/checks/LICENSE-avatar-spec.txt).
 - **Art** (the buddies the code draws): [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - **Not covered by either:** the Block Buddies name, wordmark and logo, and the ABX name and mark. See
   [`TRADEMARKS.md`](packages/blockbuddies/TRADEMARKS.md).

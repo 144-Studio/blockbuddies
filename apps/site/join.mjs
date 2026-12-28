@@ -1,9 +1,10 @@
 // Puts the pages from next/ into the built site, each with a security policy of its own.
 //
-//   node apps/site/join.mjs     from dist/ and next/out/ into apps/site/joined, a copy to check. dist/ isn't changed
+// While NEXT_LIVE in next/pages.mjs is on, build.mjs does this itself, into dist/. To check a join step by step:
 //
-// While NEXT_LIVE in next/pages.mjs is on, build.mjs joins the pages into dist/ itself. It's off, so the site is the
-// same with or without this file.
+//   node apps/site/build.mjs --changed --without-next
+//   npm run build --prefix apps/site/next
+//   node apps/site/join.mjs     from dist/ and next/out/ into apps/site/joined, a copy to check. dist/ isn't changed
 
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -119,7 +120,7 @@ export function joinPages(dist, next, out) {
 
 /** Joins, says what happened, and gives whether it worked. */
 export function report(dist, next, out) {
-  const missing = [[dist, 'node apps/site/build.mjs --changed'], [next, 'npm run build --prefix apps/site/next']].filter(([dir]) => !existsSync(dir)).map(([dir, how]) => `${dir} isn't built. Run: ${how}`);
+  const missing = [[dist, 'node apps/site/build.mjs --changed --without-next'], [next, 'npm run build --prefix apps/site/next']].filter(([dir]) => !existsSync(dir)).map(([dir, how]) => `${dir} isn't built. Run: ${how}`);
   const { problems, summary } = missing.length ? { problems: missing } : joinPages(dist, next, out);
   for (const p of problems.slice(0, 50)) console.error(`  ${p}`);
   console.log(problems.length ? `join: ${problems.length} problem(s)` : `join: ${summary}`);

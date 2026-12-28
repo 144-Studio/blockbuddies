@@ -23,8 +23,9 @@ mkdirSync(join(dist, 'api'), { recursive: true });
 const API = ['claim.mjs', 'link.mjs', 'name.mjs'];
 for (const f of API) cpSync(join(api, '.deploy/api', f), join(dist, 'api', f));
 
-// The documentation pages from Next.js, once they're live: built here, so the pages, their hashes and vercel.json are one build.
-if (NEXT_LIVE) {
+// The documentation pages from Next.js: built here, so the pages, their hashes and vercel.json are one build. --without-next
+// leaves them out, for the checks that join them step by step.
+if (NEXT_LIVE && !process.argv.includes('--without-next')) {
   const next = join(here, 'next');
   rmSync(join(next, 'out'), { recursive: true, force: true });
   execFileSync('npm', ['run', 'build'], { cwd: next, stdio: 'inherit' });
