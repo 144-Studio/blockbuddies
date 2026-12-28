@@ -1,6 +1,8 @@
 // node test.mjs         claim server tests against an anvil FORK of Base Sepolia (anvil's own test keys only)
 // node test.mjs --pure  only the tests that need no chain. CI runs these
-// node test.mjs --live  NOT read-only. With the real BB_* settings loaded, it claims a name on Base Sepolia and mints a token
+// node test.mjs --live  two lookups against the real Base Sepolia. Reads only: it never loads a key or sends a claim
+// node test.mjs --live --mint-a-real-token   also makes ONE REAL CLAIM with the real BB_* keys: it mints a token and uses up a
+//                       name (BB_LIVE_NAME). Maintainers only, as part of a claim release
 //
 // The fork: impersonate the controller owner, setAttester → an anvil test key, fund an anvil-key relayer from anvil
 // account 0, then drive the real handlers (lib/service.mjs) with Request objects. Nothing here reads the keychain.
@@ -21,7 +23,8 @@ import { ed25519 } from '@noble/curves/ed25519';
 import { LINK_DOMAIN, linkMessage, parseLinkMessage, parseLinkCode, makeLinkCode, isoOf, parseIso, strictPub, strictVerify, encodeTrailer, parseTrailer, readConsentTx } from './lib/link.mjs';
 
 const here = new URL('./', import.meta.url).pathname;
-const LIVE = process.argv.includes('--live');
+const LIVE = process.argv.includes('--live'), MINT = process.argv.includes('--mint-a-real-token');
+if (MINT && !LIVE) { console.error('--mint-a-real-token only works with --live'); process.exit(1); }
 let n = 0, fails = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log('FAIL', m); } };
 const section = s => console.log(`-- ${s}`);
@@ -185,6 +188,19 @@ section('link: pure');
   }
 }
 
+// ---- --live alone reads and never claims, and never sees a key. These handlers are stand-ins.
+section('live: reads only without the second flag');
+for (const mint of [false, true]) {
+  const seen = { env: null, name: 0, claim: 0 };
+  const make = env => { seen.env = env; return {
+    name: async () => { seen.name++; return Response.json({ owned: true, tokenId: 12 }); },
+    claim: async () => { seen.claim++; return Response.json({ code: 'PAUSED' }, { status: 503 }); },
+  }; };
+  await live({ mint, make, env: { BB_CHAIN_ID: '84532', BB_RPC_URL: 'http://127.0.0.1:1', BB_ATTESTER_KEY: 'stand-in 1', BB_RELAYER_KEY: 'stand-in 2', BB_LINK_RELAYER_KEY: 'stand-in 3' }, print: () => {} });
+  ok(seen.name === 2 && seen.claim === (mint ? 1 : 0), `live, mint ${mint}: ${JSON.stringify(seen)}`);
+  ok(Object.keys(seen.env).some(k => /KEY/.test(k)) === mint, `live, mint ${mint}: keys passed on`);
+}
+
 // ================================================================ processes
 const procs = [];
 function anvil(args, port) {
@@ -199,7 +215,7 @@ async function waitRpc(url, ms = 60_000) {
   for (;;) { try { return await c.getChainId(); } catch { if (Date.now() - t > ms) throw new Error('anvil did not start'); await new Promise(r => setTimeout(r, 250)); } }
 }
 
-if (process.argv.includes("--pure")) {} else if (LIVE) await live(); else await fork();
+if (process.argv.includes("--pure")) {} else if (LIVE) await live({ mint: MINT }); else await fork();
 
 async function fork() {
   // Fork from the deployment's RPC (BB_RPC_URL = publicnode): it serves a full-window getLogs. Through a
@@ -1105,23 +1121,24 @@ async function fork() {
   ok(first && first.body.tx, 'had a mint');
 }
 
-// ================================================================ live (two lookups, then a REAL claim, which mints if the name is free and the relayer is funded)
-async function live() {
-  const env = process.env;
-  const h = makeHandlers(env);
+// ================================================================ live (two lookups; with mint, then a REAL claim, which mints if the name is free and the relayer is funded)
+async function live({ mint, env = process.env, make = makeHandlers, print = console.log }) {
+  const h = make(mint ? env : { BB_CHAIN_ID: env.BB_CHAIN_ID, BB_RPC_URL: env.BB_RPC_URL });
   const r1 = await getName(h, 'Trench Trawler');
   ok(r1.status === 200 && r1.body.owned && r1.body.tokenId === 12, `live owned: ${JSON.stringify(r1.body)}`);
-  const NAME = process.env.BB_LIVE_NAME || 'testnet pebble';
+  const NAME = env.BB_LIVE_NAME || 'testnet pebble';
   const r2 = await getName(h, NAME);
-  console.log('live name:', JSON.stringify(r2.body));
+  print('live name:', JSON.stringify(r2.body));
+  ok(r2.status === 200, 'live lookup');
+  if (!mint) return;
   const to = privateKeyToAccount(`0x${[...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, '0')).join('')}`).address;
   const c = await postClaim(h, { name: NAME, to });
-  console.log('live claim:', c.status, JSON.stringify(c.body), 'to', to);
-  console.log('live log codes:', JSON.stringify(logs.filter(l => l.startsWith('[claim-api]'))));
+  print('live claim:', c.status, JSON.stringify(c.body), 'to', to);
+  print('live log codes:', JSON.stringify(logs.filter(l => l.startsWith('[claim-api]'))));
   ok(!logs.some(l => /config/.test(l)), 'live config accepted (chain id, attester key derives to attester())');
   if (c.status === 200) {
     const after = await getName(h, { n: NAME, fresh: c.body.tx });
-    console.log('live after:', after.cache, JSON.stringify(after.body));
+    print('live after:', after.cache, JSON.stringify(after.body));
     ok(after.body.owned && after.body.owner === to, 'live owner reported');
   }
   const all = [...bodies, ...logs].join('\n');

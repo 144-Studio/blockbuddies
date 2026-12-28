@@ -82,6 +82,7 @@ jobs:
         run: sed "s#'../card/vendor/names.js'#'./names.js'#" apps/fn-card/lib/name.mjs | cmp - apps/site/public/vendor/name.mjs
       - run: npm ci --ignore-scripts --prefix apps/claim-api
       - run: node apps/claim-api/test.mjs --pure
+      - run: node --test apps/claim-api/client.test.mjs
       - run: node apps/site/build.mjs --changed
       - run: node --test apps/site/checks/checks.test.mjs
       - run: node apps/site/checks/addresses.mjs
@@ -89,6 +90,8 @@ jobs:
       - run: npm ci --ignore-scripts --prefix apps/site/checks
       - name: accessibility, in the runner's own Chrome
         run: node apps/site/checks/a11y.mjs
+      - name: claiming a name and linking an agent, in the runner's own Chrome
+        run: node --test --test-timeout=60000 apps/claim-api/pages.test.mjs
 
   docs:
     name: docs pages (built, not published)

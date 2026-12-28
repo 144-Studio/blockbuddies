@@ -13,6 +13,10 @@ API bundle changed or is missing, if `api/` holds anything else, or if `r/PUBLIS
 images. Without it, any difference fails. The list includes everything changed since v1.8.5, live or not, so read it for
 files you didn't mean to change.
 
+A claim release updates the bundle lines in `v1.8.5.sha256` in the same pull request. CI can't tell a planned change there
+from a mistake, so any pull request that touches those lines needs approval from the claim service's maintainer and a
+security review before it merges.
+
 - `public/r/` holds published image files at permanent addresses. Never change or remove one.
   `public/r/PUBLISHED.json` lists them.
 - `public/vendor/` is the copy of the renderer, names and exporters that the pages load.

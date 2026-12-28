@@ -28,11 +28,17 @@ Set these in the host's environment, never in a file here.
 ```sh
 npm ci --ignore-scripts
 node test.mjs --pure   # no chain
+node --test client.test.mjs   # the website's claim and link code against this service. No chain, no browser
+node --test pages.test.mjs    # the real pages in your own Chrome, against this service on a stand-in chain
 node test.mjs          # needs anvil (Foundry); forks Base Sepolia with anvil's test keys
 node bundle.mjs        # writes .deploy/api, one self-contained file per route
 ```
 
-**Don't use `node test.mjs --live` as a check.** With the real settings loaded, it makes a real claim: it mints a token on
-Base Sepolia and uses up a name.
+`pages.test.mjs` needs a built site (`node apps/site/build.mjs --changed`) and `npm ci --ignore-scripts` in
+`apps/site/checks`. `test-chain.mjs` is its stand-in chain.
+
+`node test.mjs --live` looks up two names on the real Base Sepolia and only reads. **Never add `--mint-a-real-token` as a
+check:** with the real settings loaded it makes a real claim, which mints a token and uses up a name. Maintainers run it for
+a claim release.
 
 Run `bundle.mjs` from this folder. The bundles record module paths relative to where it runs.

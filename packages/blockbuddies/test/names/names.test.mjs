@@ -26,7 +26,7 @@ const GOLDEN = [                       // [name, nameHash(name)]
   ['Block Buddies', '0xa3916df4bee87fa038ccdf26a48c844d88a22a38f24f6f93dc9696a761c8083c'],
   ['ロボ', '0xc98f14bac31961a8df4e01558e8c70724b13173fa74df63488519a5b147b6c47'],
   ['🤖', '0x8ad614fe5388e3359a6fc797171ba6eb7ed3c57591d9a4232dbf1dce9b260438'],
-  ['Trench Trawler', '0xc142dbcccf64a86e52a8db0cf89b652705037cccee2b6087338ea15496d51720'], // cody-p-grammer's default
+  ['Trench Trawler', '0xc142dbcccf64a86e52a8db0cf89b652705037cccee2b6087338ea15496d51720'],
 ];
 
 // ---------------------------------------------------------------- FREEZE (names v1, 2026-10-21)
@@ -52,9 +52,9 @@ const FROZEN = {
   eq(sha([...N.BAD_PAIRS].sort().join('|')), FROZEN.badPairs, 'FROZEN blocked pairs');
   eq(JSON.stringify(N.OVERRIDES), '{}', 'FROZEN OVERRIDES is empty (each later addition updates this test and NAMES.md)');
   ok(N.NAMES_VERSION_LABEL.includes('FROZEN'), 'version label says FROZEN');
-  for (const [id, want] of [['01M50863DN00K3ZHNYBGCJR1P1', 'Trench Trawler'], ['01M50ZCM5KZF236JGK50H6HFJM', 'Core Sloth'],
-    ['01KJC0PNJC4PC1JXSXT0J3R0TV', 'Polar Sarge'], ['01M3MXFBH3GV2STGTJSG6Q0SV2', 'Booster Quest'], ['01M560EBK9KE4GXVC299ZMK3P6', 'Lucid Volt']])
-    eq(N.nicknameForId(id), want, `testnet v2 Named default for ${id}`);
+  for (const [id, want] of [['01SAMPLE000000000000000001', 'Zoomy Cobbler'], ['01SAMPLE000000000000000002', 'Rift Boxo'],
+    ['01SAMPLE000000000000000003', 'Glacial Mobbit'], ['01SAMPLE000000000000000004', 'Jingle Canopus'], ['01SAMPLE000000000000000005', 'Keycap Orca']])
+    eq(N.nicknameForId(id), want, `FROZEN nickname for ${id}`);
   for (const g of ['Sheer Churro', 'Robust Trike', 'Island Fader', 'Wedge Jix', 'Realm Kex', 'Gritty Sphinx', 'Dapper Lesath',
     'Ellipse Zook', 'Storm Tango', 'Folk Lobbit', 'Backup Scarab', 'Spiffy Cogkin']) ok(N.isGenerated(g), `testnet v2 Genesis "${g}" is still generated`);
   for (const w of ['zib', 'zub', 'zobo', 'kox', 'zex', 'zux']) ok(!N.LIST_B.includes(w), `"${w}" was swapped out before the freeze`);
@@ -108,16 +108,16 @@ eq(Object.keys(N.OVERRIDES).length, 0, 'no overrides at freeze');
 
 // ---------------------------------------------------------------- determinism
 section('determinism');
-const h0 = genomeHashFromId('01M50863DN00K3ZHNYBGCJR1P1');
+const h0 = genomeHashFromId('01SAMPLE000000000000000001');
 eq(N.nickname(h0), N.nickname(h0), 'nickname(hash) is stable');
 eq(N.nickname(h0), N.nickname(h0.toUpperCase().replace('0X', '0x')), 'hash case does not matter');
-eq(N.nicknameForId('01M50863DN00K3ZHNYBGCJR1P1'), N.nickname(h0), 'nicknameForId = nickname(genome hashFromId)');
+eq(N.nicknameForId('01SAMPLE000000000000000001'), N.nickname(h0), 'nicknameForId = nickname(genome hashFromId)');
 for (const s of ['', 'a', 'buddy-7', 'Ünïcødé ✓ 🤖', 'x'.repeat(200)]) eq(N.sha256Hex(s), genomeSha(s), `sha256 matches genome.js for ${JSON.stringify(s.slice(0, 12))}`);
 for (const label of ['nickname', 'bb.hue', 'variant-accent']) {
   const r1 = N.stream(h0, label), r2 = genomeStream(h0, label);
   ok([0, 1, 2, 3, 4].every(() => r1() === r2()), `stream("${label}") matches genome.js byte for byte`);
 }
-ok(N.nickname(h0) !== N.nickname(genomeHashFromId('01M50ZCM5KZF236JGK50H6HFJM')), 'different agents, different nicknames');
+ok(N.nickname(h0) !== N.nickname(genomeHashFromId('01SAMPLE000000000000000002')), 'different agents, different nicknames');
 let genFp = '';
 for (let i = 0; i < 10000; i++) genFp += N.nicknameForId(`buddy-${i}`) + '\n';
 const genPin = sha(genFp).slice(0, 16);
@@ -189,8 +189,8 @@ ok(assigned[0].hash !== assigned[2].hash, 'and so a different buddy');
 // ---------------------------------------------------------------- golden vectors
 section('nameHash golden vectors');
 eq(GOLDEN.length, 10, '10 golden vectors pinned');
-eq(N.nicknameForId('01M50863DN00K3ZHNYBGCJR1P1'), 'Trench Trawler', 'cody-p-grammer default nickname');
-eq(N.nicknameForId('01M50ZCM5KZF236JGK50H6HFJM'), 'Core Sloth', 'designer default nickname');
+eq(N.nicknameForId('01SAMPLE000000000000000001'), 'Zoomy Cobbler', 'first sample id nickname');
+eq(N.nicknameForId('01SAMPLE000000000000000002'), 'Rift Boxo', 'second sample id nickname');
 for (const [n, h] of GOLDEN) eq(N.nameHash(n), h, `nameHash("${n}")`);
 
 // ---------------------------------------------------------------- round trip with genome.js
@@ -201,8 +201,8 @@ for (let i = 0; i < 300; i++) {
   if (g.v === 1 && g.hash === h && traitLine(g) && JSON.stringify(genome(N.nameHash(name.toLowerCase() + '!')).features) === JSON.stringify(g.features)) rt++;
 }
 eq(rt, 300, 'genome(nameHash(nickname)) works and any spelling gives the same buddy');
-const ex = N.nicknameForId('01M50863DN00K3ZHNYBGCJR1P1');
-console.log(`  cody-p-grammer -> "${ex}" -> ${traitLine(genome(N.nameHash(ex)))}`);
+const ex = N.nicknameForId('01SAMPLE000000000000000001');
+console.log(`  a sample id -> "${ex}" -> ${traitLine(genome(N.nameHash(ex)))}`);
 
 // ---------------------------------------------------------------- distribution and collisions
 section('distribution over 1,000,000 samples');
