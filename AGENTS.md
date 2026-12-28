@@ -20,10 +20,11 @@ Rules for people and coding agents. `README.md` says what each folder is; `docs/
 
 ## Check your change
 
-Run what you touched, from the repo root:
+You need Node 22.18 or later, Chrome for the accessibility check, and Foundry 1.7.1 for the contracts. Run what you touched,
+from the repo root:
 
 ```sh
-npm test --prefix packages/blockbuddies
+npm test --prefix packages/blockbuddies          # several minutes
 npm run check --prefix packages/blockbuddies
 
 npm ci --ignore-scripts --prefix apps/claim-api
@@ -31,6 +32,9 @@ node apps/claim-api/test.mjs --pure
 node apps/site/build.mjs --changed    # lists every file that differs from v1.8.5
 node apps/site/checks/addresses.mjs   # no published address stops working
 node apps/site/checks/seo.mjs         # titles, share tags and the sitemap
+node --test apps/site/checks/checks.test.mjs      # if you changed the checks
+npm ci --ignore-scripts --prefix apps/site/checks
+node apps/site/checks/a11y.mjs        # accessibility, in your own Chrome
 
 npm ci --ignore-scripts --prefix apps/site/next   # the documentation pages in Next.js, not published yet
 npm test --prefix apps/site/next
@@ -38,7 +42,9 @@ npm run build --prefix apps/site/next
 npm run compare --prefix apps/site/next           # after a build: the same words as in apps/site/public
 ```
 
-For contracts, see `contracts/README.md`.
+Never run `apps/claim-api/test.mjs --live`: with the real settings loaded, it makes a real claim.
+
+CI also checks that every copy of `genome.js` and `names.js` matches the package. For contracts, see `contracts/README.md`.
 
 ## Pull requests
 

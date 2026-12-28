@@ -25,7 +25,8 @@ The move must not break these:
 | 4. Next.js for every page | Looser on every page, including the claim flow | Included |
 
 With stable settings, a static Next.js page contains inline scripts, which today's policy blocks. Fumadocs' ready-made
-interface also needs inline style attributes. Avatar Spec measured both in a real browser.
+interface also needs inline style attributes. [Avatar Spec](https://avatarspec.org), a site with the same setup, measured
+both in a real browser.
 
 ## Decision
 

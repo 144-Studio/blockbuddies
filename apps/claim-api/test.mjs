@@ -1,5 +1,6 @@
-// node claim-api/test.mjs        claim server tests against an anvil FORK of Base Sepolia (anvil's own test keys only)
-// node claim-api/test.mjs --live  one read-only live check against Base Sepolia with BB_* env vars (see README)
+// node test.mjs         claim server tests against an anvil FORK of Base Sepolia (anvil's own test keys only)
+// node test.mjs --pure  only the tests that need no chain. CI runs these
+// node test.mjs --live  NOT read-only. With the real BB_* settings loaded, it claims a name on Base Sepolia and mints a token
 //
 // The fork: impersonate the controller owner, setAttester → an anvil test key, fund an anvil-key relayer from anvil
 // account 0, then drive the real handlers (lib/service.mjs) with Request objects. Nothing here reads the keychain.
@@ -1104,7 +1105,7 @@ async function fork() {
   ok(first && first.body.tx, 'had a mint');
 }
 
-// ================================================================ live (read-only + one claim if the relayer is funded)
+// ================================================================ live (two lookups, then a REAL claim, which mints if the name is free and the relayer is funded)
 async function live() {
   const env = process.env;
   const h = makeHandlers(env);
