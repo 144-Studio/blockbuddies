@@ -1,5 +1,5 @@
 // Text in ?name= and in the name field must only ever be a name. Opens all 20 setup pages from Next.js in Chrome, with
-// their security policy and without it, so the policy isn't what keeps the text harmless.
+// their security policy and without it, so the policy isn't what keeps the text harmless. Also presses the buttons on /docs.
 //   node apps/site/join.mjs                                      (first)
 //   node --test apps/site/checks/names.browser.test.mjs          (set CHROME for another Chromium)
 import test, { after, before } from 'node:test';
@@ -125,4 +125,27 @@ test('the policy stops an added script on every new page, and without it the sam
     }
     await page.close();
   }
+});
+
+test('the state buttons on /docs keep their names when pressed, and a copy button still says it copied', async () => {
+  const page = await browser.newPage(), site = sites['with the policy'];
+  await page.clock.install();
+  await page.goto(`${site.origin}/docs`);
+  const states = page.locator('[data-bb-canvas-states] button');
+  const names = ['thinking', 'working', 'speaking', 'needs-you', 'idle'];
+  await states.last().waitFor();
+  for (const [i, name] of names.entries()) {
+    await states.nth(i).click();
+    assert.deepEqual(await states.allTextContents(), names, `after pressing ${name}`);
+    await page.clock.runFor(2000); // a copy button's text changes back after 1.4 seconds
+    assert.deepEqual(await states.allTextContents(), names, `two seconds after pressing ${name}`);
+    assert.deepEqual(await states.evaluateAll((all) => all.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent)), [name]);
+  }
+  await page.goto(`${site.origin}/setup/x`);
+  const copy = page.locator('.bb-copy[data-copy="#bb-spec"]');
+  await copy.click();
+  await page.waitForFunction(() => ['copied', 'select + copy'].includes(document.querySelector('.bb-copy[data-copy="#bb-spec"]').textContent));
+  await page.clock.runFor(2000);
+  assert.equal(await copy.textContent(), 'copy');
+  await page.close();
 });
