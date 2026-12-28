@@ -11,7 +11,8 @@ Rules for people and coding agents. `README.md` says what each folder is; `docs/
 
 ## Take care
 
-- `apps/site/public` holds the finished pages. Edit them directly.
+- `apps/site/public` holds the finished pages. Edit them directly, except the 22 documentation pages: those are built from
+  `apps/site/next/content`. Until the old copies are removed, change both.
 - The site has its own copy of the renderer in `apps/site/public/vendor`. A package change doesn't reach the site by itself.
 - `apps/claim-api` imports `../fn-card` and `../names`. Moving them changes the built files.
 - The claim service is for a testnet only and must refuse any other chain.
@@ -30,6 +31,7 @@ npm run check --prefix packages/blockbuddies
 npm ci --ignore-scripts --prefix apps/claim-api
 node apps/claim-api/test.mjs --pure
 node --test apps/claim-api/client.test.mjs        # the site's claim and link code against the service
+npm ci --ignore-scripts --prefix apps/site/next    # the site build includes the documentation pages
 node apps/site/build.mjs --changed    # lists every file that differs from v1.8.5
 node apps/site/checks/addresses.mjs   # no published address stops working
 node apps/site/checks/seo.mjs         # titles, share tags and the sitemap
@@ -38,10 +40,11 @@ npm ci --ignore-scripts --prefix apps/site/checks
 node apps/site/checks/a11y.mjs        # accessibility, in your own Chrome
 node --test apps/claim-api/pages.test.mjs         # claiming and linking on the built pages, in your own Chrome
 
-npm ci --ignore-scripts --prefix apps/site/next   # the documentation pages in Next.js, not published yet
+# the documentation pages in Next.js, on their own and then joined to the site step by step
 npm test --prefix apps/site/next
 npm run build --prefix apps/site/next
 npm run compare --prefix apps/site/next           # after a build: the same words as in apps/site/public
+node apps/site/build.mjs --changed --without-next
 node apps/site/join.mjs                           # after both builds: the whole site with those pages, in apps/site/joined
 node --test apps/site/checks/policy.test.mjs apps/site/join.test.mjs
 node --test apps/site/checks/names.browser.test.mjs   # after a join: hostile names, in your own Chrome

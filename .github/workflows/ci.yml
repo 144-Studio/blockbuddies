@@ -83,6 +83,7 @@ jobs:
       - run: npm ci --ignore-scripts --prefix apps/claim-api
       - run: node apps/claim-api/test.mjs --pure
       - run: node --test apps/claim-api/client.test.mjs
+      - run: npm ci --ignore-scripts --prefix apps/site/next
       - run: node apps/site/build.mjs --changed
       - run: node --test apps/site/checks/checks.test.mjs
       - run: node apps/site/checks/addresses.mjs
@@ -94,6 +95,7 @@ jobs:
         run: node --test --test-timeout=60000 apps/claim-api/pages.test.mjs
 
   docs:
+    # The pages are published now. The name stays: main's rules require this check by name.
     name: docs pages (built, not published)
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -120,9 +122,9 @@ jobs:
           rm -rf .next
           npm run build
           diff -r "$RUNNER_TEMP/first" out
-      # The whole site with these pages in it, as it would be served. The setting that publishes them is off.
+      # The site without these pages, then the pages joined to it step by step.
       - run: npm ci --ignore-scripts --prefix ../../claim-api
-      - run: node ../build.mjs --changed
+      - run: node ../build.mjs --changed --without-next
       - name: the pages join the site, each with its own security policy
         run: node ../join.mjs
       - run: node --test ../checks/policy.test.mjs ../join.test.mjs
@@ -131,6 +133,10 @@ jobs:
         run: node ../checks/a11y.mjs joined
       - name: text in a name is only ever text, with the policy and without it
         run: node --test --test-timeout=300000 ../checks/names.browser.test.mjs
+      - name: the site as it is published is the one checked above
+        run: |
+          node ../build.mjs --changed
+          diff -r ../dist ../joined
 
   contracts:
     name: contracts

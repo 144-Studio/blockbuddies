@@ -3,9 +3,8 @@
 **Goal:** the documentation pages, at the same addresses, built with Next.js and Fumadocs. The claim pages stay as they
 are, and the documentation pages gain the most: a shared source, navigation and search.
 
-**Status:** steps 1 to 5 are in place. All 22 pages are built in `apps/site/next` and CI checks the whole site with them in
-it, but none has moved: the setting is off, and the live site still comes from `apps/site/public`. The reasons are in
-[the decision record](adr/0001-nextjs-and-fumadocs.md).
+**Status:** steps 1 to 6 are in place. The setting is on, so the next deploy serves all 22 pages from `apps/site/next`. The
+reasons are in [the decision record](adr/0001-nextjs-and-fumadocs.md).
 
 ## What moves
 
@@ -16,8 +15,7 @@ it, but none has moved: the setting is off, and the live site still comes from `
 | The claim service at `/api/name`, `/api/claim` and `/api/link` | No change | No change |
 | Everything else: `/r/`, `/og/`, `/assets/`, `/vendor/`, `/setup/*.md`, `llms.txt`, icons | Copied as it is | No change |
 
-One script, `apps/site/join.mjs`, joins the two sets of files. While the setting is off, it writes a copy to check, and
-`apps/site/dist` stays as it is.
+One script, `apps/site/join.mjs`, joins the two sets of files when the site is built.
 
 **Every link on a new page loads the next page in full.** Next.js can change pages without a reload, and the browser
 would then keep the first page's policy. It also means that today's page scripts run as they do now. The build fails if
@@ -42,6 +40,9 @@ our code uses Next.js's own link component.
 
 Each address gets exactly one policy, and an address without a rule of its own gets today's. The build takes the hashes
 from the finished HTML, and fails on an inline script or style with no hash, or an `on…=` attribute.
+
+**An address with an encoded letter**, such as `/doc%73`, gets the site's standard policy. That's stricter than the page's
+own, so the page may not work fully there. Nothing links to such an address.
 
 ## Steps
 
@@ -68,7 +69,7 @@ Each step is its own pull request. The live site doesn't change before step 6.
 | JavaScript off | All text is readable |
 | Preview | Each address sends exactly one policy, the right one |
 | Search tags and accessibility | Same tags, no new problems |
-| Reloading just after a jump to a section | The page stays at that section. In tests, a new page rarely went back to the top: find the cause and fix it, or show that today's pages do it too |
+| Reloading just after a jump to a section | The page stays at that section, as on the old pages. In both, Chrome can go back to the top if the reload starts in the same instant as the jump |
 | The host's settings | Nothing adds code to our files, such as the host's own toolbar |
 | Right after the deploy | Every script file served is the one that was built. If one isn't, go back |
 
