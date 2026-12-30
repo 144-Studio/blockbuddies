@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { checkAddresses, checkLive, collect, compareBuilds, count, merge, redirect } from './addresses.mjs';
 import { checkSeo, compareTags, docsTags } from './seo.mjs';
+import { ROUTES, SERVICE, serviceProblems } from './service.mjs';
 
 const O = 'https://x.test';
 const RULES = [
@@ -13,6 +14,7 @@ const RULES = [
   { source: '/buddy', has: [{ type: 'query', key: 'name', value: '^\\s*[hH][iI](?: |\\+|%20|-)[yY][oO]\\s*$' }], destination: '/b/hi-yo' },
   { source: '/old', destination: '/docs' },
 ];
+const PASSED_ON = [{ source: '/api/name', destination: 'https://service.x.test/api/name' }];
 const html = (path, title, body = '') => `<!doctype html><html lang="en"><head><title>${title}</title><meta name="description" content="About"><link rel="canonical" href="${O}${path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="X"><meta property="og:title" content="${title}"><meta property="og:description" content="About">
 <meta property="og:url" content="${O}${path}"><meta property="og:image" content="${O}/card.png?v=1"><meta property="og:image:alt" content="A card"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="${O}/card.png?v=1">
@@ -25,12 +27,11 @@ const SITE = {
   'setup/slack.md': '# Slack',
   'b/hi-yo.html': html('/b/hi-yo', 'Hi Yo'),
   '404.html': '<html lang="en"><head><title>Not found</title><meta name="robots" content="noindex"></head></html>',
-  'api/name.mjs': '1',
   'assets/app.js': '1',
   'card.png': 'x',
   'sitemap.xml': `<urlset>${['/', '/docs', '/setup', '/setup/slack', '/b/hi-yo', '/setup/slack.md'].map((p) => `<url><loc>${O}${p}</loc></url>`).join('')}</urlset>`,
   'robots.txt': `Sitemap: ${O}/sitemap.xml\n`,
-  'vercel.json': JSON.stringify({ redirects: RULES }),
+  'vercel.json': JSON.stringify({ redirects: RULES, rewrites: PASSED_ON }),
 };
 const opts = { origin: O, keep: (p) => !/^\/assets\/|^\/vercel\.json$/.test(p) };
 
@@ -74,11 +75,11 @@ test('an unchanged build, and one that only adds, pass', (t) => {
 test('a lost page, link target, file or redirect fails', (t) => {
   const list = collect(lay(t), opts);
   const lost = (change) => checkAddresses(lay(t, change), list, opts).map((p) => p.split(': ')[0]);
-  const routes = (redirects) => ({ 'vercel.json': JSON.stringify({ redirects }) });
+  const routes = (redirects, rewrites = PASSED_ON) => ({ 'vercel.json': JSON.stringify({ redirects, rewrites }) });
   assert.deepEqual(lost({ 'setup/slack.html': null }), ['/setup/slack']);
   assert.deepEqual(lost({ 'docs.html': SITE['docs.html'].replace('id="core"', 'id="cores"') }), ['/docs#core']);
   assert.deepEqual(lost({ 'setup/slack.md': null }), ['/setup/slack.md']);
-  assert.deepEqual(lost({ 'api/name.mjs': null }), ['/api/name']);
+  assert.deepEqual(lost(routes(RULES, [])), ['/api/name']);
   assert.deepEqual(lost(routes(RULES.slice(0, 2))), ['/old']);
   assert.deepEqual(lost(routes([...RULES.slice(0, 2), { source: '/old', destination: '/setup' }])), ['/old']);
   assert.deepEqual(lost({ 'b/hi-yo.html': null }), ['/b/hi-yo', '/buddy?name=hi+yo']);
@@ -86,7 +87,7 @@ test('a lost page, link target, file or redirect fails', (t) => {
 
 test('a page may move behind a redirect if its link targets move with it', (t) => {
   const list = collect(lay(t), opts);
-  const moved = (body) => ({ 'setup/slack.html': null, 'guides/slack.html': html('/guides/slack', 'Slack', body), 'vercel.json': JSON.stringify({ redirects: [...RULES, { source: '/setup/slack', destination: '/guides/slack' }] }) });
+  const moved = (body) => ({ 'setup/slack.html': null, 'guides/slack.html': html('/guides/slack', 'Slack', body), 'vercel.json': JSON.stringify({ redirects: [...RULES, { source: '/setup/slack', destination: '/guides/slack' }], rewrites: PASSED_ON }) });
   assert.deepEqual(checkAddresses(lay(t, moved('<p id="files"></p>')), list, opts), []);
   assert.equal(checkAddresses(lay(t, moved('')), list, opts).length, 1);
 });
@@ -111,6 +112,19 @@ test('checks a running site, and reports a request that fails', async () => {
   const fetch = async (url) => (answers[new URL(url).pathname] ?? (() => new Response('', { status: 404 })))();
   assert.deepEqual((await checkLive(O, list, { fetch })).map((p) => p.split(': ').slice(0, 2).join(': ')), [
     '/#gone: not on the page', '/api/gone: 404', '/b.json: 404', '/bad: 404 , not a permanent redirect to /', '/down: request failed', '/moved: 308', '/soft: 307 /, not a permanent redirect to /']);
+});
+
+test('only the three claim service addresses are passed on, only to the service', () => {
+  const rewrites = ROUTES.map((source) => ({ source, destination: SERVICE + source }));
+  const headers = [{ source: '/(.*)', headers: [{ key: 'X-A', value: '1' }] }, { source: '/api/(.*)', headers: [{ key: 'x-vercel-enable-rewrite-caching', value: '0' }] }];
+  const problems = (change = {}, files = ['/index.html', '/apis.html']) => serviceProblems({ cleanUrls: true, headers, redirects: [], rewrites, ...change }, files).join('\n');
+  assert.equal(problems(), '');
+  const one = (change) => [{ ...rewrites[0], ...change }, ...rewrites.slice(1)];
+  for (const wrong of [undefined, [], rewrites.slice(1), [...rewrites, { source: '/x', destination: 'https://x.test' }], one({ destination: 'https://x.test/api/claim' }), one({ destination: `${SERVICE}/api/link` }), one({ source: '/api/:path*' }), one({ has: [{ type: 'host', value: 'x.test' }] })]) assert.match(problems({ rewrites: wrong }), /the rewrites must be exactly/);
+  for (const wrong of [undefined, headers.slice(0, 1), [...headers, headers[1]], [headers[0], { ...headers[1], headers: [{ key: 'x-vercel-enable-rewrite-caching', value: '1' }] }]]) assert.match(problems({ headers: wrong }), /must not be kept/);
+  assert.match(problems({ functions: {} }), /functions isn't a setting/);
+  assert.match(problems({ routes: [] }), /routes isn't a setting/);
+  assert.match(problems({}, ['/api/claim.mjs']), /\/api\/claim\.mjs: the claim service isn't part/);
 });
 
 const seo = (t, change) => checkSeo(lay(t, change), { origin: O, listedFiles: ['/setup/slack.md'] });

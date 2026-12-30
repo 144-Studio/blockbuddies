@@ -31,7 +31,8 @@ node test.mjs --pure   # no chain
 node --test client.test.mjs   # the website's claim and link code against this service. No chain, no browser
 node --test pages.test.mjs    # the real pages in your own Chrome, against this service on a stand-in chain
 node test.mjs          # needs anvil (Foundry); forks Base Sepolia with anvil's test keys
-node bundle.mjs        # writes .deploy/api, one self-contained file per route
+node bundle.mjs        # writes .deploy, the whole upload: one self-contained file per route, and vercel.json
+node --test upload.test.mjs   # after bundle.mjs: the upload holds exactly the approved files
 ```
 
 `pages.test.mjs` needs a built site (`node apps/site/build.mjs --changed`) and `npm ci --ignore-scripts` in
@@ -42,3 +43,14 @@ check:** with the real settings loaded it makes a real claim, which mints a toke
 a claim release.
 
 Run `bundle.mjs` from this folder. The bundles record module paths relative to where it runs.
+
+## Deploy
+
+The service is deployed on its own, at `claims.blockbuddies.io`, and the site sends its three `/api/` addresses there.
+Maintainers upload `.deploy` as it is.
+
+`approved.sha256` lists the three built files. `bundle.mjs` fails if one differs. A claim release updates the list in the
+same pull request. CI can't tell a planned change there from a mistake, so any pull request that touches it needs approval
+from the claim service's maintainer and a security review before it merges.
+
+`vercel.json` sets the time limits and the same security headers as the site.

@@ -20,7 +20,7 @@ const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-pra
  *  `drop` names headers to leave out, to test a page without them. */
 export async function serve(dist, { drop = [] } = {}) {
   const rules = existsSync(join(dist, 'vercel.json')) ? JSON.parse(readFileSync(join(dist, 'vercel.json'), 'utf8')).headers ?? [] : [];
-  const at = new Map(files(dist).filter((f) => !f.startsWith('/api/')).map((f) => [address(f), f]));
+  const at = new Map(files(dist).map((f) => [address(f), f]));
   const server = createServer((req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     const file = at.get(path) ?? '/404.html';

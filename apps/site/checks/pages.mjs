@@ -13,8 +13,8 @@ export function files(dir, at = '/') {
     .flatMap((e) => (e.isDirectory() ? files(dir, `${at}${e.name}/`) : [at + e.name])).sort(byName);
 }
 
-// The host drops `.html` and `/index` (cleanUrls), and serves api/name.mjs at /api/name.
-export const address = (file) => file.replace(/^(\/api\/[^/]+)\.mjs$/, '$1').replace(/\.html$/, '').replace(/\/index$/, '') || '/';
+// The host drops `.html` and `/index` (cleanUrls).
+export const address = (file) => file.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
 
 /** Every page: address to HTML. The 404 page has no address of its own. */
 export const pages = (dist) => new Map(files(dist).filter((f) => f.endsWith('.html') && f !== '/404.html')

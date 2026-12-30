@@ -15,7 +15,10 @@ import { fileURLToPath } from 'node:url';
 import { address, attrs, byName, decode, files, idsIn, pages } from './pages.mjs';
 
 const sorted = (entries) => Object.fromEntries([...entries].sort(([a], [b]) => byName(a, b)));
-const rules = (dist) => (existsSync(join(dist, 'vercel.json')) ? JSON.parse(readFileSync(join(dist, 'vercel.json'), 'utf8')).redirects ?? [] : []);
+const host = (dist) => (existsSync(join(dist, 'vercel.json')) ? JSON.parse(readFileSync(join(dist, 'vercel.json'), 'utf8')) : {});
+const rules = (dist) => host(dist).redirects ?? [];
+/** The addresses the site passes on to the claim service. service.mjs checks where they go. */
+const passedOn = (dist) => (host(dist).rewrites ?? []).map((r) => r.source);
 
 /** Where `rules` send a request, or null. The first match wins, as on the host. Knows the rules this site uses: a fixed
  *  path or `/:path*`, with at most one `has` on the host or on a query value. Anything else throws. */
@@ -68,7 +71,7 @@ export function collect(dist, { origin, keep = () => true }) {
   });
   return {
     pages: sorted([...targets].map(([p, ids]) => [p, [...ids].sort(byName)])),
-    files: files(dist).filter((f) => !f.endsWith('.html') && keep(f)).map(address).sort(byName),
+    files: [...files(dist).filter((f) => !f.endsWith('.html') && keep(f)).map(address), ...passedOn(dist)].sort(byName),
     redirects: sorted(redirects),
   };
 }
@@ -77,7 +80,7 @@ export function collect(dist, { origin, keep = () => true }) {
 export function checkAddresses(dist, list, { origin }) {
   const problems = [];
   const html = pages(dist);
-  const served = new Set(files(dist).map(address));
+  const served = new Set([...files(dist).map(address), ...passedOn(dist)]);
   const now = rules(dist);
   for (const [p, ids] of Object.entries(list.pages)) {
     const to = redirect(now, p, origin) ?? p;
